@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f1ff">
+<title>MS. MISSION SELECTION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f4f1ff;
+  --surface:#ffffff;
+  --text:#19152b;
+  --muted:#817b96;
+  --line:#e2ddf0;
+  --accent:#7655ff;
+  --cyan:#12c9db;
+  --card:#ece8fa;
+  --dark:#21183d;
+  --shadow:0 12px 35px rgba(75,48,145,.08);
+}
+
+body.dark{
+  --bg:#11101b;
+  --surface:#1d1a2b;
+  --text:#f6f3ff;
+  --muted:#aaa3c0;
+  --line:#373149;
+  --accent:#a58aff;
+  --cyan:#39d9ed;
+  --card:#272238;
+  --dark:#0b0913;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  transition:.3s;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  letter-spacing:-1px;
+  font-size:19px;
+}
+
+.brand-icon{
+  color:var(--accent);
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:25px;
+  letter-spacing:-2px;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-label{
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.theme-btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:30px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:12px;
+  transition:.2s;
+}
+
+.theme-btn:hover{
+  border-color:var(--accent);
+}
+
+/* HERO */
+
+.hero{
+  padding:76px 0 65px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:-100px;
+  top:-100px;
+  background:radial-gradient(circle,#9b7aff35,transparent 70%);
+  pointer-events:none;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  left:30%;
+  bottom:-200px;
+  background:radial-gradient(circle,#12c9db25,transparent 70%);
+  pointer-events:none;
+}
+
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:32px;
+  position:relative;
+  z-index:1;
+}
+
+.eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.live{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.dot{
+  height:8px;
+  width:8px;
+  background:#20c997;
+  border-radius:50%;
+  box-shadow:0 0 12px #20c997;
+}
+
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(55px,10vw,125px);
+  line-height:.88;
+  letter-spacing:-7px;
+  text-transform:uppercase;
+  position:relative;
+  z-index:1;
+}
+
+.hero-title .second{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  color:var(--muted);
+}
+
+.hero-title .second span{
+  background:linear-gradient(100deg,var(--accent),var(--cyan));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-title .symbol{
+  color:var(--cyan);
+  font-size:.65em;
+  letter-spacing:0;
+}
+
+.hero-bottom{
+  margin-top:40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:25px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-description{
+  max-width:430px;
+  font-size:15px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.hero-description strong{
+  color:var(--text);
+}
+
+.start-btn{
+  background:linear-gradient(110deg,var(--accent),#9272ff);
+  color:#fff;
+  padding:16px 23px;
+  display:inline-flex;
+  align-items:center;
+  gap:22px;
+  font-weight:700;
+  font-size:12px;
+  border-radius:8px;
+  box-shadow:0 8px 25px #7655ff35;
+  transition:.25s;
+}
+
+.start-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #7655ff55;
+}
+
+.start-btn span{font-size:20px}
+
+/* TICKER */
+
+.ticker{
+  background:linear-gradient(100deg,#21183d,#49317e,#146d86);
+  color:#fff;
+  padding:16px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.ticker-inner{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:30px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.ticker b{color:#62edff}
+
+/* PLATFORM SECTION */
+
+.platform-section{
+  padding:75px 0 90px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:35px;
+  gap:20px;
+}
+
+.section-kicker{
+  font-family:'DM Mono',monospace;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px,5vw,55px);
+  line-height:1;
+  letter-spacing:-2px;
+}
+
+.section-title span{
+  color:var(--accent);
+}
+
+.section-count{
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* PLATFORM ROWS */
+
+.platform-list{
+  border-top:1px solid var(--line);
+}
+
+.platform{
+  min-height:105px;
+  display:grid;
+  grid-template-columns:75px 1fr 160px 45px;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+  padding:17px 15px;
+  transition:.25s;
+  position:relative;
+}
+
+.platform:hover{
+  background:var(--card);
+  padding-left:25px;
+}
+
+.platform-number{
+  color:var(--accent);
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+}
+
+.platform-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(20px,3vw,29px);
+  font-weight:700;
+  letter-spacing:-1px;
+}
+
+.platform-type{
+  font-family:'DM Mono',monospace;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.platform-arrow{
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  color:var(--accent);
+  transition:.25s;
+}
+
+.platform:hover .platform-arrow{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+  transform:rotate(45deg);
+}
+
+/* FEATURE STRIP */
+
+.feature{
+  background:linear-gradient(120deg,#21183d,#39265e 55%,#145a70);
+  color:white;
+  padding:55px 45px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  box-shadow:0 18px 45px rgba(65,40,120,.15);
+}
+
+.feature:after{
+  content:"MS";
+  position:absolute;
+  right:20px;
+  bottom:-70px;
+  font-family:'Syne',sans-serif;
+  font-size:220px;
+  font-weight:800;
+  color:#ffffff08;
+  pointer-events:none;
+}
+
+.feature-label{
+  font-family:'DM Mono',monospace;
+  color:#65edff;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:17px;
+}
+
+.feature h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.05;
+  letter-spacing:-2px;
+}
+
+.feature p{
+  color:#d0c9e3;
+  font-size:14px;
+  line-height:1.8;
+  max-width:390px;
+  margin-top:18px;
+}
+
+.feature-mark{
+  justify-self:end;
+  width:145px;
+  height:145px;
+  border:1px solid #ffffff45;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  z-index:1;
+  background:#ffffff0a;
+}
+
+.feature-mark span{
+  background:linear-gradient(135deg,#8d70ff,#31d8e8);
+  color:#fff;
+  height:95px;
+  width:95px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:29px;
+}
+
+/* FOOTER */
+
+.footer{
+  padding:40px 0 25px;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding-bottom:25px;
+  border-bottom:1px solid var(--line);
+}
+
+.footer-brand{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:18px;
+}
+
+.owner{
+  font-family:'DM Mono',monospace;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:10px;
+  padding-top:20px;
+  font-family:'DM Mono',monospace;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+  .navbar{height:68px}
+  .nav-label{display:none}
+  .brand{font-size:14px;gap:7px}
+  .brand-icon{font-size:22px}
+  .hero{padding:60px 0 45px}
+  .hero-title{letter-spacing:-4px}
+  .hero-title .second{gap:10px}
+  .hero-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .platform-section{padding:55px 0}
+  .platform{
+    grid-template-columns:32px 1fr 40px;
+    gap:10px;
+    min-height:88px;
+  }
+  .platform-type{display:none}
+  .platform-name{font-size:19px}
+  .platform-arrow{width:36px;height:36px}
+  .feature{
+    padding:35px 25px;
+    grid-template-columns:1fr;
+  }
+  .feature-mark{
+    justify-self:start;
+    width:100px;
+    height:100px;
+  }
+  .feature-mark span{
+    width:68px;
+    height:68px;
+    font-size:22px;
+  }
+  .footer-top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .footer-bottom{
+    gap:12px;
+    flex-direction:column;
+  }
+  .ticker-inner{
+    justify-content:flex-start;
+    padding-left:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-icon">MS.</span>
+      <span>MISSION SELECTION</span>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-label">✨ STUDY UNIVERSE / 2026</div>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
+        ☾ DARK
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+
+    <div class="hero-top">
+      <div class="eyebrow">🚀 WELCOME TO YOUR NEXT CHAPTER</div>
+      <div class="live">
+        <span class="dot"></span>
+        YOUR JOURNEY STARTS HERE
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      MISSION
+      <div class="second">
+        <span>SELECTION</span>
+        <b class="symbol">↗</b>
+      </div>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-description">
+        One destination. Multiple learning platforms. 📚
+        <strong>Your preparation, your direction, your selection.</strong>
+        Explore the platforms and move one step closer to your goal. 🎯
+      </p>
+
+      <a href="#platforms" class="start-btn">
+        EXPLORE NOW <span>↗</span>
+      </a>
+    </div>
+
+  </header>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>📚 LEARN <b>✦</b></span>
+    <span>🎯 FOCUS <b>✦</b></span>
+    <span>⚡ PREPARE <b>✦</b></span>
+    <span>🏆 ACHIEVE <b>✦</b></span>
+    <span>🚀 YOUR SELECTION <b>✦</b></span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PLATFORMS -->
+  <section class="platform-section" id="platforms">
+
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">01 / CHOOSE YOUR PLATFORM</div>
+        <h2 class="section-title">
+          THE STUDY<br>
+          NETWORK<span>.</span> 📖
+        </h2>
+      </div>
+      <div class="section-count">07 PLATFORMS / 01 MISSION</div>
+    </div>
+
+    <div class="platform-list">
+
+      <a class="platform" href="https://www.pw.live/" target="_blank" rel="noopener">
+        <span class="platform-number">01</span>
+        <span class="platform-name">📘 PHYSICS WALLAH</span>
+        <span class="platform-type">LEARN / PREPARE</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="https://studyapkmod.ai.studio/rwa-v3" target="_blank" rel="noopener">
+        <span class="platform-number">02</span>
+        <span class="platform-name">🎓 RWA</span>
+        <span class="platform-type">LEARN / GROW</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="#" target="_blank" rel="noopener">
+        <span class="platform-number">03</span>
+        <span class="platform-name">📚 VIDYAGRAM</span>
+        <span class="platform-type">LEARN / EXPLORE</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="#" target="_blank" rel="noopener">
+        <span class="platform-number">04</span>
+        <span class="platform-name">🧠 EDUTERIA</span>
+        <span class="platform-type">LEARN / PRACTICE</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="https://futurekul.pwnexus.eu.cc/#/" target="_blank" rel="noopener">
+        <span class="platform-number">05</span>
+        <span class="platform-name">🚀 FUTUREKUL</span>
+        <span class="platform-type">LEARN / ADVANCE</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="#" target="_blank" rel="noopener">
+        <span class="platform-number">06</span>
+        <span class="platform-name">🏆 NEXT TOPPERS</span>
+        <span class="platform-type">LEARN / ACHIEVE</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+      <a class="platform" href="#" target="_blank" rel="noopener">
+        <span class="platform-number">07</span>
+        <span class="platform-name">🔥 MISSION JEET</span>
+        <span class="platform-type">ONE MORE STEP</span>
+        <span class="platform-arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FEATURE -->
+  <section class="feature">
+    <div>
+      <div class="feature-label">✨ YOUR DREAM. YOUR MISSION.</div>
+      <h2>
+        DON'T JUST<br>
+        STUDY. <span style="color:#62edff">RISE.</span> 🚀
+      </h2>
+      <p>
+        Every big achievement begins with a small decision.
+        Stay consistent, keep learning and make your mission count.
+        Your future starts with today's effort. 💫
+      </p>
+    </div>
+
+    <div class="feature-mark">
+      <span>MS.</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        MS. MISSION SELECTION<span style="color:#7655ff">.</span>
+      </div>
+      <div class="owner">MADE WITH ❤️ / OWNER KARAN</div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>YOUR DREAM • YOUR MISSION • YOUR SELECTION</span>
+      <span>© 2026 MISSION SELECTION</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+function toggleTheme(){
+  const body = document.body;
+  const button = document.getElementById("themeToggle");
+
+  body.classList.toggle("dark");
+
+  if(body.classList.contains("dark")){
+    button.innerHTML = "☀ LIGHT";
+    localStorage.setItem("ms-theme","dark");
+    document.querySelector('meta[name="theme-color"]').content="#11101b";
+  }else{
+    button.innerHTML = "☾ DARK";
+    localStorage.setItem("ms-theme","light");
+    document.querySelector('meta[name="theme-color"]').content="#f4f1ff";
+  }
+}
+
+(function(){
+  const savedTheme = localStorage.getItem("ms-theme");
+  const button = document.getElementById("themeToggle");
+
+  if(savedTheme === "dark"){
+    document.body.classList.add("dark");
+    button.innerHTML = "☀ LIGHT";
+    document.querySelector('meta[name="theme-color"]').content="#11101b";
+  }
+})();
+</script>
+
+</body>
+</html>
