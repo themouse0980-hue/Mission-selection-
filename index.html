@@ -123,6 +123,20 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
 .filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .goal-item{display:block;padding:12px;margin-top:9px;background:#1b3153;border-radius:10px;color:white}
+
+/* SELECTION WAY MISSION POPUP */
+.mission-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,8,22,.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mission-popup{width:min(460px,100%);position:relative;overflow:hidden;text-align:center;padding:38px 25px;border-radius:28px;border:1px solid #36d6ff;background:radial-gradient(circle at 50% 0%,#174c79,#101c38 65%,#081326);box-shadow:0 0 35px #24caff44,0 20px 80px #0009;animation:missionEnter .35s ease}
+@keyframes missionEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mission-close{position:absolute;right:15px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid #45658a;background:#172d4c;color:white;font-size:22px}
+.mission-symbol{font-size:55px;margin:12px 0}
+.mission-kicker{font-size:11px;letter-spacing:4px;color:#65ddff;font-weight:bold}
+.mission-popup h2{font-size:clamp(25px,6vw,34px);color:#fff;margin:15px 0}
+.mission-popup p{font-size:14px;margin:0 auto 25px;max-width:330px}
+.mission-line{height:2px;width:75%;margin:20px auto;background:linear-gradient(90deg,transparent,#36dfff,transparent)}
+.mission-start{width:100%;font-size:16px;letter-spacing:1px;padding:17px!important;box-shadow:0 0 22px #25b9ff55}
+.mission-foot{margin-top:18px;color:#7699c1;font-size:10px;letter-spacing:3px}
+
 @media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}.stats{gap:12px}.stat{padding:17px}}
 @media(max-width:430px){.platform-grid{grid-template-columns:1fr}.countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}.timebox strong{font-size:20px}.quiz-card{padding:19px}.ny-year{gap:3px;letter-spacing:0}.ny-clock{width:clamp(76px,19vw,105px);height:clamp(76px,19vw,105px)}}
 </style>
@@ -242,27 +256,33 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 </main>
 </section>
 
+<!-- SELECTION WAY POPUP -->
+<div id="selectionMission" class="mission-overlay hidden" onclick="closeMissionOutside(event)">
+<div class="mission-popup">
+<button class="mission-close" onclick="closeMission()" aria-label="Close">×</button>
+<div class="mission-kicker">MISSION SELECTION PRESENTS</div>
+<div class="mission-symbol">🎯</div>
+<h2>SELECTION WAY</h2>
+<div class="mission-line"></div>
+<p>Your next mission starts here. Get ready to learn, practice and move one step closer to your goal.</p>
+<button class="primary mission-start" onclick="startSelectionWay()">TAP TO START 🚀</button>
+<div class="mission-foot">DREAM • PREPARE • ACHIEVE</div>
+</div>
+</div>
+
 <script>
 const OWNER_PIN="Radha";
 const ownerMode=new URLSearchParams(location.search).get("owner")==="1";
 
-/* QUESTION BANK: BRICS, AWARDS, SPORTS, OLYMPICS,
-   INTERNATIONAL ORGANISATIONS, ISRO AND GLOBAL EVENTS */
-
 const questionBank=[
-/* BRICS */
 {q:"BRICS समूह के मूल पाँच सदस्य देशों में कौन-सा देश शामिल नहीं था?",o:["भारत","ब्राजील","जापान","रूस"],a:2},
 {q:"BRICS का पहला औपचारिक शिखर सम्मेलन किस वर्ष हुआ था?",o:["2001","2009","2012","2015"],a:1},
-{q:"BRICS का New Development Bank मुख्य रूप से किस उद्देश्य से स्थापित किया गया?",o:["विकास परियोजनाओं को वित्त देना","खेल आयोजन करना","सैन्य गठबंधन बनाना","पर्यटन बढ़ाना"],a:0},
 {q:"New Development Bank का मुख्यालय कहाँ है?",o:["नई दिल्ली","बीजिंग","शंघाई","मॉस्को"],a:2},
 {q:"BRICS में 'S' किस देश को दर्शाता है?",o:["स्पेन","सिंगापुर","दक्षिण अफ्रीका","स्वीडन"],a:2},
 {q:"BRICS का पहला शिखर सम्मेलन किस देश में आयोजित हुआ था?",o:["भारत","रूस","चीन","ब्राजील"],a:1},
 {q:"BRICS में 'B' किस देश को दर्शाता है?",o:["बेल्जियम","ब्राजील","बांग्लादेश","बुल्गारिया"],a:1},
 {q:"BRICS का उद्देश्य मुख्य रूप से किससे जुड़ा है?",o:["उभरती अर्थव्यवस्थाओं के बीच सहयोग","केवल खेल प्रतियोगिता","एकल मुद्रा लागू करना","सैन्य प्रशिक्षण"],a:0},
 {q:"BRICS में 'I' किस देश को दर्शाता है?",o:["इंडोनेशिया","ईरान","भारत","इराक"],a:2},
-{q:"BRICS शिखर सम्मेलन में सामान्यतः किस प्रकार के मुद्दों पर चर्चा होती है?",o:["वैश्विक अर्थव्यवस्था और सहयोग","केवल स्कूल परीक्षाएँ","केवल फिल्म पुरस्कार","केवल स्थानीय चुनाव"],a:0},
-
-/* ISRO AND SPACE */
 {q:"ISRO का पूरा नाम क्या है?",o:["Indian Space Research Organisation","International Satellite Research Office","Indian Science Rocket Organisation","Institute of Space Research Operations"],a:0},
 {q:"ISRO का मुख्यालय कहाँ है?",o:["मुंबई","बेंगलुरु","हैदराबाद","नई दिल्ली"],a:1},
 {q:"Chandrayaan-3 ने चंद्रमा पर सफल सॉफ्ट लैंडिंग किस वर्ष की?",o:["2020","2021","2022","2023"],a:3},
@@ -271,8 +291,6 @@ const questionBank=[
 {q:"भारत का पहला मंगल मिशन किस नाम से जाना जाता है?",o:["Gaganyaan","Mangalyaan","Astrosat","Chandrayaan"],a:1},
 {q:"भारत के पहले उपग्रह का नाम क्या था?",o:["आर्यभट्ट","रोहिणी","भास्कर","इनसैट-1A"],a:0},
 {q:"Gaganyaan मिशन का मुख्य उद्देश्य क्या है?",o:["मानव अंतरिक्ष उड़ान क्षमता प्रदर्शित करना","समुद्र की गहराई मापना","मंगल पर रोवर भेजना","सूर्य का तापमान घटाना"],a:0},
-
-/* AWARDS */
 {q:"भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?",o:["पद्म श्री","पद्म भूषण","भारत रत्न","परम वीर चक्र"],a:2},
 {q:"नोबेल पुरस्कार की स्थापना किसके नाम पर हुई?",o:["अल्बर्ट आइंस्टीन","अल्फ्रेड नोबेल","आइज़ैक न्यूटन","मैरी क्यूरी"],a:1},
 {q:"ऑस्कर पुरस्कार मुख्य रूप से किस क्षेत्र से संबंधित हैं?",o:["सिनेमा","खेल","विज्ञान","साहित्य"],a:0},
@@ -281,8 +299,6 @@ const questionBank=[
 {q:"ज्ञानपीठ पुरस्कार किस क्षेत्र में दिया जाता है?",o:["साहित्य","खेल","विज्ञान","संगीत"],a:0},
 {q:"दादासाहेब फाल्के पुरस्कार किस क्षेत्र का प्रमुख सम्मान है?",o:["भारतीय सिनेमा","क्रिकेट","चिकित्सा","पर्यावरण"],a:0},
 {q:"रेमन मैग्सेसे पुरस्कार किस देश के पूर्व राष्ट्रपति के नाम पर है?",o:["फिलीपींस","भारत","जापान","दक्षिण कोरिया"],a:0},
-
-/* SPORTS */
 {q:"क्रिकेट में एक टीम के मैदान पर कितने खिलाड़ी होते हैं?",o:["9","10","11","12"],a:2},
 {q:"फीफा विश्व कप किस खेल से संबंधित है?",o:["हॉकी","फुटबॉल","क्रिकेट","टेनिस"],a:1},
 {q:"थॉमस कप किस खेल की प्रतियोगिता है?",o:["बैडमिंटन","टेनिस","हॉकी","कबड्डी"],a:0},
@@ -291,8 +307,6 @@ const questionBank=[
 {q:"संतोष ट्रॉफी किस खेल से संबंधित है?",o:["फुटबॉल","क्रिकेट","बैडमिंटन","टेनिस"],a:0},
 {q:"विंबलडन किस खेल की प्रसिद्ध प्रतियोगिता है?",o:["टेनिस","हॉकी","गोल्फ","क्रिकेट"],a:0},
 {q:"मेजर ध्यानचंद किस खेल से जुड़े थे?",o:["क्रिकेट","हॉकी","फुटबॉल","टेनिस"],a:1},
-
-/* OLYMPICS */
 {q:"आधुनिक ओलंपिक खेल पहली बार किस वर्ष आयोजित हुए?",o:["1888","1896","1900","1920"],a:1},
 {q:"पहले आधुनिक ओलंपिक खेल किस शहर में हुए?",o:["पेरिस","लंदन","एथेंस","रोम"],a:2},
 {q:"ओलंपिक के प्रतीक में कितने छल्ले होते हैं?",o:["चार","पाँच","छह","सात"],a:1},
@@ -302,8 +316,6 @@ const questionBank=[
 {q:"ओलंपिक खेलों का आयोजन सामान्यतः कितने वर्षों में होता है?",o:["2 वर्ष","3 वर्ष","4 वर्ष","5 वर्ष"],a:2},
 {q:"ओलंपिक ध्वज की पृष्ठभूमि का रंग क्या है?",o:["नीला","सफेद","हरा","पीला"],a:1},
 {q:"शीतकालीन ओलंपिक में मुख्य रूप से किस प्रकार के खेल होते हैं?",o:["बर्फ और हिम से जुड़े खेल","केवल तैराकी","केवल क्रिकेट","केवल फुटबॉल"],a:0},
-
-/* INTERNATIONAL ORGANISATIONS */
 {q:"संयुक्त राष्ट्र संघ (UN) की स्थापना किस वर्ष हुई?",o:["1919","1945","1950","1960"],a:1},
 {q:"संयुक्त राष्ट्र संघ का मुख्यालय कहाँ है?",o:["लंदन","पेरिस","न्यूयॉर्क","जिनेवा"],a:2},
 {q:"WHO का पूरा नाम क्या है?",o:["World Health Organization","World History Office","World Human Organisation","World Housing Organization"],a:0},
@@ -315,8 +327,6 @@ const questionBank=[
 {q:"FAO का मुख्य कार्य किस क्षेत्र से जुड़ा है?",o:["खाद्य और कृषि","अंतरिक्ष","खेल","सिनेमा"],a:0},
 {q:"ILO किस विषय से संबंधित है?",o:["श्रम और कामगारों के अधिकार","पर्यावरण","अंतरिक्ष","पर्यटन"],a:0},
 {q:"विश्व बैंक का मुख्यालय कहाँ है?",o:["वॉशिंगटन डी.सी.","लंदन","पेरिस","जिनेवा"],a:0},
-
-/* GLOBAL EVENTS AND SUMMITS */
 {q:"G20 मुख्य रूप से किससे संबंधित मंच है?",o:["वैश्विक आर्थिक सहयोग","केवल खेल आयोजन","केवल सैन्य अभ्यास","केवल शिक्षा परीक्षा"],a:0},
 {q:"COP सम्मेलन मुख्य रूप से किस विषय पर चर्चा करता है?",o:["जलवायु परिवर्तन","अंतरिक्ष यात्रा","क्रिकेट","फिल्म उद्योग"],a:0},
 {q:"विश्व आर्थिक मंच की वार्षिक बैठक सामान्यतः कहाँ आयोजित होती है?",o:["दावोस","टोक्यो","दिल्ली","काहिरा"],a:0},
@@ -324,9 +334,7 @@ const questionBank=[
 {q:"सार्क (SAARC) का सचिवालय कहाँ स्थित है?",o:["काठमांडू","ढाका","नई दिल्ली","कोलंबो"],a:0}
 ];
 
-let quizQuestions=[];
-let currentQuestion=0;
-let answers=[];
+let quizQuestions=[],currentQuestion=0,answers=[];
 
 function shuffle(arr){
  const a=[...arr];
@@ -337,12 +345,9 @@ function shuffle(arr){
  return a;
 }
 
-/* प्रत्येक प्रयास में 10 अलग प्रश्न */
 function startQuiz(){
- const selected=shuffle(questionBank).slice(0,10);
- quizQuestions=selected.map(q=>{
-  const choices=q.o.map((text,index)=>({text,correct:index===q.a}));
-  const mixed=shuffle(choices);
+ quizQuestions=shuffle(questionBank).slice(0,10).map(q=>{
+  const mixed=shuffle(q.o.map((text,index)=>({text,correct:index===q.a})));
   return {q:q.q,o:mixed.map(x=>x.text),a:mixed.findIndex(x=>x.correct)};
  });
  answers=Array(10).fill(null);
@@ -374,10 +379,7 @@ function renderQuestion(){
   text.textContent=option;
   if(answers[currentQuestion]===index)label.classList.add("selected");
   label.append(radio,letter,text);
-  label.onclick=()=>{
-   answers[currentQuestion]=index;
-   renderQuestion();
-  };
+  label.onclick=()=>{answers[currentQuestion]=index;renderQuestion()};
   area.appendChild(label);
  });
  document.getElementById("nextBtn").textContent=currentQuestion===9?"Submit ✓":"Next →";
@@ -401,15 +403,13 @@ function finishQuiz(){
  const result=document.getElementById("quizResult");
  result.classList.remove("hidden");
  if(score>=5){
-  result.innerHTML=`
-  <div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
+  result.innerHTML=`<div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
   <div class="result-score">${score}/10</div>
   <h2 class="result-pass">MISSION UNLOCKED 🚀</h2>
   <p>मिशन सिलेक्शन में आपका स्वागत है!</p>
   <button class="primary" onclick="visitorSuccess()" style="margin-top:20px">Enter Dashboard →</button>`;
  }else{
-  result.innerHTML=`
-  <div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
+  result.innerHTML=`<div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
   <div class="result-score">${score}/10</div>
   <h2 class="result-fail">MISSION NOT CLEARED</h2>
   <p>Dashboard खोलने के लिए कम-से-कम 5 सही जवाब चाहिए।</p>
@@ -443,7 +443,7 @@ const platforms=[
  {name:"Physics Wallah",logo:"pw.png",url:"https://www.pw.live/",type:"exam"},
  {name:"RWA",logo:"rwa.png",url:"https://www.google.com/search?q=RWA+education+official+website",type:"exam"},
  {name:"Vidyagram",logo:"vg.png",url:"https://www.google.com/search?q=Vidyagram+official+website",type:"learning"},
- {name:"Selection Way",logo:"sw.png",url:"https://www.google.com/search?q=Selection+Way+official+website",type:"exam"},
+ {name:"Selection Way",logo:"sw.png",url:"https://delta-verse.xyz/selectionway",type:"exam",popup:true},
  {name:"Eduteria",logo:"edu.png",url:"https://www.google.com/search?q=Eduteria+official+website",type:"learning"},
  {name:"Futurekul",logo:"fk.png",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",type:"learning"}
 ];
@@ -462,6 +462,7 @@ function renderPlatforms(){
   if(filter==="exam"&&p.type!=="exam")return;
   if(filter==="learning"&&p.type!=="learning")return;
   if(filter==="favorites"&&!favorites.includes(i))return;
+
   const card=document.createElement("div");
   card.className="platform";
   const img=document.createElement("img");
@@ -473,23 +474,33 @@ function renderPlatforms(){
   fallback.textContent=p.name.slice(0,2).toUpperCase();
   img.onerror=()=>{img.style.display="none";fallback.style.display="flex"};
   card.append(img,fallback);
+
   const h=document.createElement("h3");
   h.textContent=p.name;
   card.appendChild(h);
+
   const desc=document.createElement("p");
   desc.textContent=p.type==="exam"?"Exam Preparation":"Learning Platform";
   card.appendChild(desc);
+
   const a=document.createElement("a");
   a.href=p.url;
   a.target="_blank";
   a.rel="noopener";
-  a.textContent="Explore Platform";
-  a.onclick=()=>{
-   visits++;
-   localStorage.setItem("msVisitCount",visits);
-   updateStats();
+  a.textContent=p.popup?"Start Mission":"Explore Platform";
+
+  a.onclick=(event)=>{
+   if(p.popup){
+    event.preventDefault();
+    openSelectionMission();
+   }else{
+    visits++;
+    localStorage.setItem("msVisitCount",visits);
+    updateStats();
+   }
   };
   card.appendChild(a);
+
   const fav=document.createElement("button");
   fav.className="favorite";
   fav.textContent=favorites.includes(i)?"★":"☆";
@@ -505,7 +516,35 @@ function renderPlatforms(){
  });
 }
 
+/* SELECTION WAY POPUP ACTIONS */
+function openSelectionMission(){
+ document.getElementById("selectionMission").classList.remove("hidden");
+ document.body.style.overflow="hidden";
+}
+
+function closeMission(){
+ document.getElementById("selectionMission").classList.add("hidden");
+ document.body.style.overflow="";
+}
+
+function closeMissionOutside(event){
+ if(event.target.id==="selectionMission")closeMission();
+}
+
+function startSelectionWay(){
+ visits++;
+ localStorage.setItem("msVisitCount",visits);
+ updateStats();
+ closeMission();
+ window.open("https://delta-verse.xyz/selectionway","_blank","noopener,noreferrer");
+}
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeMission();
+});
+
 function setFilter(f){filter=f;renderPlatforms()}
+
 function updateStats(){
  document.getElementById("favoriteCount").textContent=String(favorites.length).padStart(2,"0");
  document.getElementById("visitCount").textContent=String(visits).padStart(2,"0");
@@ -567,6 +606,7 @@ function updateCountdown(){
 }
 
 setInterval(updateCountdown,1000);
+
 function initializeDashboard(){
  renderPlatforms();
  renderGoals();
