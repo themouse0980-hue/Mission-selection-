@@ -116,6 +116,13 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .platform:hover{transform:translateY(-5px);border-color:var(--cyan)}
 .logo{width:72px;height:72px;object-fit:contain;background:white;border-radius:17px;padding:7px;margin:0 auto 14px;display:block}
 .fallback{display:none;width:72px;height:72px;border-radius:17px;background:#1d416c;align-items:center;justify-content:center;margin:0 auto 14px;font-weight:bold;font-size:23px}
+
+/* GREEN SERVER LIGHT */
+.server-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:13px;color:#7df5a1;font-size:11px;font-weight:bold;letter-spacing:1.5px}
+.server-dot{width:10px;height:10px;display:inline-block;flex-shrink:0;border-radius:50%;background:#20ef65;box-shadow:0 0 5px #20ef65,0 0 12px #20ef65,0 0 20px #20ef6588;animation:serverBlink 1.25s ease-in-out infinite}
+@keyframes serverBlink{0%,100%{opacity:1;box-shadow:0 0 5px #20ef65,0 0 12px #20ef65,0 0 20px #20ef6588}50%{opacity:.25;box-shadow:0 0 2px #20ef65}}
+@media(prefers-reduced-motion:reduce){.server-dot{animation:none}}
+
 .platform h3{margin-bottom:9px}
 .platform p{font-size:13px;margin-bottom:15px}
 .platform a{display:inline-block;text-decoration:none;background:linear-gradient(110deg,#168eea,#28cbdc);color:white;padding:11px 17px;border-radius:12px;font-weight:bold}
@@ -505,6 +512,21 @@ function renderPlatforms(){
 
   const card=document.createElement("div");
   card.className="platform";
+
+  /* Green blinking server light only for linked platforms */
+  if(!p.coming && p.url){
+   const status=document.createElement("div");
+   status.className="server-status";
+
+   const dot=document.createElement("span");
+   dot.className="server-dot";
+
+   const statusText=document.createElement("span");
+   statusText.textContent="SERVER ONLINE";
+
+   status.append(dot,statusText);
+   card.appendChild(status);
+  }
 
   const img=document.createElement("img");
   img.className="logo";
