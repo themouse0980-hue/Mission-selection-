@@ -1,1194 +1,518 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071329">
-<title>MISSION SELECTION 🚀</title>
+<title>MISSION SELECTION 🎯</title>
 
 <style>
-:root{
- --bg:#071329;--card:#12213f;--card2:#192b4d;
- --border:#263b60;--text:#f4f7ff;--muted:#9aaccb;
- --blue:#229eea;--cyan:#36d9ed;
- --green:#42e6b0;--gold:#ffd43b;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+:root{
+ --bg:#071329;
+ --card:#122342;
+ --text:#edf4ff;
+ --muted:#9db0ce;
+ --blue:#32b9ff;
+ --cyan:#36e5ff;
+ --gold:#ffd477;
+ --border:#29456d;
+}
 body{
  background:var(--bg);color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;overflow-x:hidden;
+ font-family:Arial,sans-serif;min-height:100vh;
+ transition:.3s;
 }
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(circle at 20% 10%,#10284a 0,transparent 35%),
- radial-gradient(circle at 85% 65%,#0d1d3c 0,transparent 35%);
+body.light{
+ --bg:#edf4ff;--card:#fff;--text:#122342;
+ --muted:#526783;--border:#cad8ed;
 }
 button,input{font:inherit}
 button{cursor:pointer}
-body.light{
- --bg:#edf4ff;--card:#fff;--card2:#e5efff;
- --border:#c6d6ed;--text:#14233e;--muted:#5f7190;
-}
-body.light:before{
- background:radial-gradient(circle at 20% 10%,#d9eaff 0,transparent 35%),
- radial-gradient(circle at 85% 65%,#e2eaff 0,transparent 35%);
-}
-.container{width:min(1150px,94%);margin:auto}
-
-/* ACCESS SYSTEM */
-.access-screen{
- position:fixed;inset:0;z-index:200;
- display:flex;align-items:center;justify-content:center;
- padding:18px;background:#071329;
- background-image:
- radial-gradient(circle at 20% 10%,#10284a,transparent 40%),
- radial-gradient(circle at 85% 80%,#10244b,transparent 40%);
-}
-.access-card{
- width:min(440px,100%);padding:25px;
- background:#12213f;border:1px solid #2b4974;
- border-radius:22px;box-shadow:0 20px 60px #0008;
-}
-.access-logo{text-align:center;font-size:42px;margin-bottom:10px}
-.access-card h1{text-align:center;font-size:23px;color:#fff}
-.access-sub{
- text-align:center;color:#a9bddb;font-size:12px;
- line-height:1.7;margin:10px 0 20px;
-}
-.access-card label{
- display:block;color:#d8e8ff;font-size:11px;margin-bottom:8px;
-}
-.access-card input{
- width:100%;padding:13px;border:1px solid #38577f;
- border-radius:10px;background:#0b1930;color:white;
- outline:none;font-size:14px;margin-bottom:12px;
-}
-.access-btn{
- width:100%;padding:13px;border:0;border-radius:10px;
- background:linear-gradient(120deg,#168ce6,#35d1e8);
- color:white;font-weight:bold;font-size:12px;margin-top:5px;
-}
-.access-secondary{
- width:100%;padding:12px;border:1px solid #405a80;
- border-radius:10px;background:#203858;color:white;
- font-size:11px;margin-top:10px;
-}
-.access-error{color:#ff929b;font-size:11px;min-height:17px;margin:5px 0}
-.quiz-progress{height:7px;background:#263d60;border-radius:20px;overflow:hidden;margin:15px 0}
-.quiz-progress div{height:100%;width:0;background:#38d9b5;transition:.2s}
-.quiz-meta{display:flex;justify-content:space-between;color:#9eb5d7;font-size:10px}
-.question-text{font-size:17px;line-height:1.5;margin:20px 0}
-.option-list{display:grid;gap:9px}
-.option{
- width:100%;text-align:left;padding:13px;
- border:1px solid #304b72;background:#192d4d;
- color:white;border-radius:10px;font-size:12px;
-}
-.option.selected{border-color:#35c9ee;background:#16436a}
-.quiz-result{text-align:center;padding:15px 0}
-.quiz-result .result-icon{font-size:55px;margin-bottom:12px}
-.quiz-result h2{font-size:23px;color:white}
-.quiz-result p{font-size:12px;color:#b5c7e1;line-height:1.8;margin:12px 0}
-
-/* NAVBAR */
-.topbar{
- height:65px;border-bottom:1px solid #1b2b49;
+header{
+ position:sticky;top:0;z-index:10;
  display:flex;align-items:center;justify-content:space-between;
- padding:0 4%;background:rgba(7,19,41,.95);
- position:sticky;top:0;z-index:20;
+ padding:17px 4%;background:#071329ed;
+ border-bottom:1px solid var(--border);
 }
-.nav-left{display:flex;align-items:center;gap:13px}
-.menu-btn,.theme-btn{
- width:38px;height:38px;border:1px solid #263b60;
- background:#12213f;color:white;border-radius:12px;font-size:18px;
+.brand{font-size:19px;font-weight:bold}
+.sub{font-size:13px;color:var(--muted);margin-top:5px}
+.navbtn{
+ border:1px solid var(--border);border-radius:15px;
+ padding:12px 17px;background:var(--card);color:var(--text);
+ font-size:22px;
 }
-.brand-small{font-size:11px;color:#dce9ff;margin-bottom:4px}
-.breadcrumb{font-size:10px;color:#9db0ce}
-
-/* HERO */
+main{width:min(1150px,94%);margin:32px auto}
+.hidden{display:none!important}
+.panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:25px;padding:28px;margin-bottom:24px;
+}
+h1{font-size:clamp(27px,5vw,43px);margin:20px 0}
+h2{margin-bottom:16px}
+p{line-height:1.8;color:var(--muted)}
+.primary{
+ background:linear-gradient(110deg,#168eea,#28d5e8);
+ color:white;border:0;border-radius:14px;
+ padding:14px 20px;font-weight:bold;
+}
+.secondary{
+ background:#263d62;color:white;border:1px solid #49668d;
+ border-radius:14px;padding:14px 20px;
+}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid var(--border);background:var(--bg);
+ color:var(--text);margin:12px 0;
+}
+.error{color:#ff7373;margin-top:12px}
 .hero{
- margin-top:17px;padding:26px 18px 23px;
- border:1px solid #234578;border-radius:23px;
- background:linear-gradient(120deg,#142c54,#17234a);
- position:relative;overflow:hidden;
+ background:linear-gradient(130deg,#132b52,#192b50);
+ border:1px solid #285187;border-radius:32px;
+ padding:34px;margin-bottom:30px;position:relative;overflow:hidden;
 }
 .hero:after{
- content:"🎯";position:absolute;right:17px;top:23px;
- font-size:72px;opacity:.13;
+ content:"🎯";position:absolute;right:35px;top:40px;
+ font-size:95px;opacity:.12;
 }
-.hero-tag{
- display:inline-block;padding:8px 12px;border-radius:30px;
- border:1px solid #275d8b;background:#153c60;
- color:#71dcff;font-size:9px;letter-spacing:2px;
- margin-bottom:17px;
+.tag{
+ display:inline-block;background:#123e60;
+ color:#6be3ff;border:1px solid #27648d;
+ padding:12px 18px;border-radius:30px;
+ letter-spacing:3px;font-size:12px;
 }
-.hero h1{font-size:clamp(22px,4vw,34px);line-height:1.35}
-.hero h1 span{color:#54c6ff}
-.hero p{
- color:#d0ddf3;font-size:12px;line-height:1.8;
- margin-top:8px;max-width:560px;
-}
-.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.hero-btn{
- padding:11px 15px;border:0;border-radius:10px;
- color:white;font-size:11px;font-weight:bold;
- background:linear-gradient(120deg,#168ce6,#35d1e8);
-}
-.hero-btn.secondary{background:#293b60;border:1px solid #53698b}
+.hero p{font-size:18px;max-width:750px;margin-bottom:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* NEW YEAR 2027 SPECIAL */
-.newyear-wrap{
- margin-top:18px;display:none;
-}
-.newyear-card{
+/* FUTURISTIC NEW YEAR BANNER */
+.newyear{
  position:relative;overflow:hidden;
- min-height:235px;padding:25px 20px;
- border-radius:23px;
- border:1px solid #a77b35;
+ padding:35px 20px;margin:30px 0;
+ border-radius:32px;text-align:center;
  background:
- radial-gradient(circle at 50% 0%,#76501c66,transparent 45%),
- linear-gradient(125deg,#101a35,#22213a 55%,#392719);
- box-shadow:0 12px 35px #0005;
- text-align:center;
+ radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),
+ radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),
+ linear-gradient(135deg,#07132f,#15133c 55%,#24153d);
+ border:1px solid #45dfff;
+ box-shadow:0 0 15px #19bfff66,0 0 40px #9b49ff33,
+ inset 0 0 35px #1a8cff22;
 }
-.newyear-card:before,.newyear-card:after{
- content:"✦  ✧  ·  ✦  ·  ✧  ✦";
- position:absolute;color:#ffdf8b;
- font-size:18px;letter-spacing:13px;
- opacity:.65;animation:starGlow 2.5s infinite alternate;
+.newyear:before{
+ content:"";position:absolute;inset:-100%;
+ background:conic-gradient(transparent,#25dcff33,transparent,#ffd47733,transparent);
+ animation:orbit 12s linear infinite;
 }
-.newyear-card:before{top:15px;left:10px}
-.newyear-card:after{bottom:13px;right:5px}
-@keyframes starGlow{
- from{opacity:.25;transform:translateY(0)}
- to{opacity:.9;transform:translateY(-5px)}
+.newyear:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(#fff 1px,transparent 2px),
+ radial-gradient(#4eeaff 1px,transparent 2px);
+ background-size:75px 75px,110px 110px;
+ animation:stars 8s linear infinite;opacity:.6;
 }
-.ny-kicker{
- color:#f6d58c;font-size:9px;
- letter-spacing:3px;font-weight:bold;
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes stars{to{background-position:75px 150px,-110px 110px}}
+.ny-inner{position:relative;z-index:2}
+.ny-label{
+ color:#78eaff;letter-spacing:5px;font-size:12px;
+ font-weight:bold;text-shadow:0 0 12px #32cfff;
 }
 .ny-title{
- margin-top:12px;font-size:clamp(25px,6vw,43px);
- line-height:1.15;font-weight:900;
- color:#ffe8a8;
- text-shadow:0 0 12px #e8a83d88,0 3px 20px #e7a83d55;
+ margin:22px 0 0;font-size:clamp(24px,5vw,42px);
+ color:#fff4c7;text-shadow:0 0 12px #ffcc66,
+ 0 0 30px #ffad32;
 }
 .ny-year{
- display:block;font-size:clamp(52px,12vw,86px);
- line-height:1.05;letter-spacing:5px;
- background:linear-gradient(180deg,#fff9d9 5%,#ffd66d 45%,#b97824 90%);
- -webkit-background-clip:text;background-clip:text;
- color:transparent;
- filter:drop-shadow(0 4px 9px #d08a2c66);
+ font-size:clamp(70px,15vw,125px);
+ font-weight:900;letter-spacing:12px;
+ line-height:1.2;
+ background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);
+ color:transparent;background-clip:text;
+ -webkit-background-clip:text;
+ filter:drop-shadow(0 0 15px #ffb43d99);
+ animation:glow 2s ease-in-out infinite alternate;
 }
-.ny-message{
- margin:10px auto 0;max-width:550px;
- color:#f4dfb8;font-size:12px;line-height:1.8;
+@keyframes glow{
+ from{filter:drop-shadow(0 0 8px #ffbb44)}
+ to{filter:drop-shadow(0 0 30px #ffdc78)}
 }
-.ny-countdown{
- display:flex;justify-content:center;gap:9px;
- margin:18px auto 0;flex-wrap:wrap;
+.ny-desc{max-width:700px;margin:12px auto 24px;color:#ffe8bd}
+.countdown{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin:25px auto;
 }
-.ny-time{
- min-width:57px;padding:9px 8px;
- border:1px solid #94713e;border-radius:10px;
- background:#171d31cc;
+.timebox{
+ min-width:85px;padding:15px 10px;
+ background:#111b3a;border:1px solid #d69b42;
+ border-radius:17px;box-shadow:0 0 15px #f8b84922;
 }
-.ny-time strong{display:block;font-size:19px;color:#ffe3a0}
-.ny-time span{font-size:8px;color:#d6bc8e;letter-spacing:1px}
-.ny-fireworks{
- position:absolute;inset:0;pointer-events:none;
- background:
- radial-gradient(circle at 12% 28%,#ffd77b 0 1px,transparent 3px),
- radial-gradient(circle at 88% 23%,#ffe9a5 0 1px,transparent 3px),
- radial-gradient(circle at 77% 75%,#ffc85a 0 1px,transparent 3px),
- radial-gradient(circle at 22% 80%,#fff0bc 0 1px,transparent 3px);
- animation:fireworkTwinkle 2s infinite alternate;
+.timebox strong{display:block;font-size:29px;color:#ffe49a}
+.timebox small{display:block;margin-top:8px;color:#cbbd9d;letter-spacing:2px}
+.ny-footer{color:#ffe09a;letter-spacing:4px;font-size:13px}
+.spark{
+ position:absolute;color:#ffe18c;z-index:1;
+ animation:twinkle 2s infinite alternate;
 }
-@keyframes fireworkTwinkle{from{opacity:.25}to{opacity:1}}
-.ny-greeting{
- margin-top:14px;color:#ffdf98;
- font-size:10px;letter-spacing:1.5px;
-}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
 
-/* STATS */
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:12px;margin-top:17px;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+ margin:25px 0;
 }
-.stat-card{
- background:var(--card);border:1px solid #23395d;
- border-radius:17px;padding:16px;
- display:flex;align-items:center;gap:12px;min-width:0;
+.stat{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:23px;padding:23px;
 }
-.stat-icon{
- width:39px;height:39px;flex-shrink:0;
- display:grid;place-items:center;border-radius:12px;
- background:#1b365c;font-size:19px;
-}
-.stat-label{font-size:8px;color:#a5b8d6;letter-spacing:.6px}
-.stat-number{font-size:21px;font-weight:bold;margin-top:4px}
-
-/* SECTIONS */
-.section{margin-top:27px}
-.section-heading{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
-.section-heading h2{font-size:17px}
-.section-sub{font-size:10px;color:var(--muted);margin-top:5px}
-.text-action{background:none;border:0;color:#48e1ef;font-size:9px;letter-spacing:.5px}
-
-/* SEARCH */
-.search-row{display:flex;gap:9px;margin-top:16px}
-.search-wrap{flex:1;position:relative}
-.search-wrap input{
- width:100%;padding:13px 14px;
- border:1px solid #263d63;border-radius:12px;
- background:var(--card);color:var(--text);
- outline:none;font-size:11px;
-}
-.clear-btn{
- padding:0 14px;border:1px solid #263d63;
- background:var(--card);color:var(--text);
- border-radius:12px;font-size:11px;
-}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.filter{
- border:1px solid #263d60;background:var(--card);
- color:var(--muted);padding:8px 12px;
- border-radius:30px;font-size:9px;
-}
-.filter.active{background:#168fe1;color:white;border-color:#168fe1}
-
-/* PLATFORM CARDS */
+.stat strong{display:block;font-size:32px;margin-top:8px}
+.stat span{color:var(--muted);font-size:13px}
 .platform-grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:13px;margin-top:13px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
 .platform{
- background:var(--card);border:1px solid #253b60;
- border-radius:19px;padding:17px;
- min-height:205px;display:flex;flex-direction:column;
- transition:.2s;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:22px;padding:22px;text-align:center;
+ transition:.25s;
 }
-.platform:hover{border-color:#299fe8;transform:translateY(-2px)}
-.platform-top{display:flex;justify-content:space-between;align-items:center}
-.platform-icon{
- width:60px;height:60px;flex-shrink:0;
- border-radius:16px;background:#1a3559;
- border:1px solid #29466f;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;padding:5px;
+.platform:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.logo{
+ width:72px;height:72px;object-fit:contain;
+ background:white;border-radius:17px;padding:7px;
+ margin:0 auto 14px;display:block;
 }
-.platform-icon img{width:100%;height:100%;object-fit:contain;display:block}
-.logo-fallback{
- display:none;width:100%;height:100%;
- align-items:center;justify-content:center;
- text-align:center;color:#dceaff;font-size:11px;
- font-weight:bold;line-height:1.15;overflow-wrap:anywhere;
+.fallback{
+ display:none;width:72px;height:72px;border-radius:17px;
+ background:#1d416c;align-items:center;justify-content:center;
+ margin:0 auto 14px;font-weight:bold;font-size:23px;
 }
-.fav-btn{
- width:32px;height:32px;border:0;border-radius:10px;
- background:#1a2c4c;color:#b8c8e0;font-size:19px;
+.platform h3{margin-bottom:9px}
+.platform p{font-size:13px;margin-bottom:15px}
+.platform a{
+ display:inline-block;text-decoration:none;
+ background:linear-gradient(110deg,#168eea,#28cbdc);
+ color:white;padding:11px 17px;border-radius:12px;font-weight:bold;
 }
-.fav-btn.active{color:#ffd43b}
-.platform h3{font-size:14px;margin-top:15px}
-.platform p{
- color:var(--muted);font-size:10px;line-height:1.5;
- margin-top:8px;min-height:30px;
+.favorite{background:none;border:0;color:#ffdb56;font-size:23px;margin-left:12px}
+.search{margin:15px 0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.question{
+ padding:18px;margin:15px 0;background:var(--card);
+ border:1px solid var(--border);border-radius:17px;
 }
-.platform-bottom{
- display:flex;align-items:end;justify-content:space-between;
- gap:8px;margin-top:auto;padding-top:12px;
+.option{
+ display:block;padding:12px;margin-top:9px;
+ background:#1b3153;border-radius:10px;color:white;
+ cursor:pointer;
 }
-.platform-status{color:#43e5b3;font-size:8px;letter-spacing:.4px;max-width:75px}
-.visit-btn{
- background:linear-gradient(120deg,#168de0,#31c8e6);
- border:0;border-radius:9px;color:white;
- padding:10px 13px;font-size:9px;font-weight:bold;
- text-decoration:none;
-}
-
-/* FAVORITES / HISTORY */
-.empty-text{font-size:13px;color:var(--text);margin-top:18px}
-.platform-list{display:grid;gap:8px;margin-top:12px}
-.mini-item{
- display:flex;justify-content:space-between;align-items:center;
- padding:12px;background:var(--card);
- border:1px solid #253b60;border-radius:12px;font-size:12px;
-}
-.mini-item button{border:0;background:none;color:#48d8ef;font-size:11px}
-
-/* GOALS */
-.goal-card{
- margin-top:16px;padding:18px;background:var(--card);
- border:1px solid #263d62;border-radius:18px;
-}
-.goal-card h3{font-size:12px}
-.goal-form{display:flex;gap:7px;margin-top:14px}
-.goal-form input{
- flex:1;min-width:0;padding:11px;
- border:1px solid #294166;background:var(--card2);
- color:var(--text);border-radius:9px;font-size:10px;outline:none;
-}
-.add-btn{background:#218fe0;color:white;border:0;border-radius:9px;padding:0 14px;font-size:11px;font-weight:bold}
-.goal-progress{height:7px;background:#1d3152;border-radius:20px;margin-top:13px;overflow:hidden}
-.goal-progress div{height:100%;width:0;background:#37d9b1;transition:.3s}
-.goal-summary{font-size:9px;color:var(--muted);margin-top:9px}
-.goal-list{display:grid;gap:8px;margin-top:13px}
-.goal-item{display:flex;align-items:center;gap:9px;padding:10px;background:var(--card2);border-radius:10px;font-size:11px}
-.goal-item span{flex:1;overflow-wrap:anywhere}
-.goal-item.done span{text-decoration:line-through;color:#7f94b4}
-.goal-item button{border:0;background:none;color:#ff7d89;font-size:15px}
-
-/* MOTIVATION */
-.motivation-card{
- margin-top:16px;padding:20px;border:1px solid #294879;
- border-radius:18px;background:linear-gradient(120deg,#172e54,#19294c);
-}
-.motivation-tag{font-size:8px;color:#62d9ff;letter-spacing:1px}
-.motivation-text{font-size:12px;line-height:1.8;margin-top:10px}
-.new-motivation{
- margin-top:13px;background:#2b4167;
- border:1px solid #536b91;color:white;
- padding:10px 13px;border-radius:9px;font-size:10px;
-}
-footer{text-align:center;padding:28px 10px 35px;color:#8296b7;font-size:10px}
-
-/* MENU */
-.menu-panel{
- display:none;position:fixed;z-index:30;top:72px;left:12px;
- width:220px;background:#12213e;
- border:1px solid #30496f;border-radius:15px;
- padding:12px;box-shadow:0 15px 40px #0008;
-}
-.menu-panel.show{display:block}
-.menu-panel button{
- display:block;width:100%;padding:12px;text-align:left;
- border:0;border-radius:9px;background:transparent;color:white;font-size:12px;
-}
-.menu-panel button:hover{background:#203858}
-
-/* TOAST */
-.toast{
- position:fixed;bottom:20px;left:50%;z-index:250;
- transform:translate(-50%,100px);background:#1d4569;color:white;
- padding:12px 18px;border-radius:10px;font-size:12px;
- transition:.3s;white-space:nowrap;
-}
-.toast.show{transform:translate(-50%,0)}
-
+.option:has(input:checked){outline:2px solid var(--cyan)}
+.option input{width:auto;margin:0 8px 0 0}
 @media(max-width:700px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .platform{min-height:205px;padding:16px}
- .hero{padding:22px 17px}
- .newyear-card{padding:25px 13px}
+ .platform-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:25px}
+ .stats{gap:12px}
+ .stat{padding:17px}
 }
-@media(max-width:380px){
- .platform-grid{gap:9px}
- .platform{padding:13px;min-height:195px}
- .platform-icon{width:50px;height:50px}
- .platform h3{font-size:13px}
- .visit-btn{padding:9px 10px}
- .stat-card{padding:12px;gap:8px}
- .stat-number{font-size:19px}
+@media(max-width:430px){
+ .platform-grid{grid-template-columns:1fr}
+ .countdown{gap:7px}
+ .timebox{min-width:68px}
+ .timebox strong{font-size:23px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ACCESS SCREEN -->
-<section class="access-screen" id="accessScreen">
-
- <div class="access-card" id="loginCard" style="display:none">
-  <div class="access-logo">👑</div>
-  <h1>OWNER ACCESS</h1>
-  <p class="access-sub">Welcome back, Owner.<br>Enter your secret PIN to continue.</p>
-  <label for="ownerPin">Owner Secret PIN</label>
-  <input id="ownerPin" type="password" placeholder="Enter owner PIN" autocomplete="off">
-  <div class="access-error" id="loginError"></div>
-  <button class="access-btn" onclick="ownerLogin()">👑 OWNER LOGIN</button>
-  <p class="access-note">Private owner entry page.</p>
- </div>
-
- <div class="access-card" id="quizCard" style="display:none">
-  <div class="access-logo">🧠</div>
-  <h1>MISSION QUIZ</h1>
-  <p class="access-sub">Dashboard खोलने के लिए 10 सवालों के जवाब दें। कम-से-कम 5 सही जरूरी हैं।</p>
-  <div class="quiz-meta">
-   <span id="questionCounter">Question 1 / 10</span>
-   <span id="scoreCounter">Score: 0</span>
+<!-- OWNER LOGIN -->
+<section id="ownerPage" class="hidden">
+ <main style="max-width:480px;padding-top:50px">
+  <div class="panel">
+   <div class="tag">PRIVATE OWNER ACCESS</div>
+   <h1>👑 Owner Login</h1>
+   <p>Enter your secret PIN to access the dashboard.</p>
+   <input id="ownerPin" type="password" placeholder="Enter Owner PIN">
+   <button class="primary" onclick="ownerLogin()">Unlock Dashboard 🔐</button>
+   <p id="ownerError" class="error"></p>
   </div>
-  <div class="quiz-progress"><div id="quizProgressFill"></div></div>
-  <h2 class="question-text" id="questionText"></h2>
-  <div class="option-list" id="optionList"></div>
-  <div class="access-error" id="quizError" style="margin-top:12px"></div>
-  <button class="access-btn" id="nextQuestionBtn" onclick="nextQuestion()">NEXT QUESTION →</button>
- </div>
-
- <div class="access-card" id="resultCard" style="display:none">
-  <div class="quiz-result">
-   <div class="result-icon" id="resultIcon">🎉</div>
-   <h2 id="resultTitle">Quiz Complete</h2>
-   <p id="resultMessage"></p>
-   <button class="access-btn" id="resultButton" onclick="finishQuiz()">ENTER DASHBOARD</button>
-   <button class="access-secondary" id="retryButton" onclick="startVisitorQuiz()" style="display:none">TRY AGAIN</button>
-  </div>
- </div>
+ </main>
 </section>
 
-<header class="topbar">
- <div class="nav-left">
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <div>
-   <div class="brand-small">MISSION SELECTION 🎯</div>
-   <div class="breadcrumb">MISSION SELECTION / Dashboard</div>
+<!-- VISITOR QUIZ -->
+<section id="quizPage" class="hidden">
+ <main style="max-width:750px">
+  <div class="panel">
+   <div class="tag">MISSION SELECTION • ENTRY TEST</div>
+   <h1>🎯 Welcome, Challenger!</h1>
+   <p>Dashboard खोलने के लिए 10 सवालों का जवाब दो। कम-से-कम 5 सही होने चाहिए।</p>
+   <div id="quizQuestions"></div>
+   <button class="primary" onclick="submitQuiz()">Submit Answers 🚀</button>
+   <p id="quizResult" class="error"></p>
   </div>
+ </main>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+<header>
+ <div>
+  <div class="brand">MISSION SELECTION 🎯</div>
+  <div class="sub">MISSION SELECTION / Dashboard</div>
  </div>
- <div><button class="theme-btn" onclick="toggleTheme()">🌙</button></div>
+ <button class="navbtn" onclick="toggleTheme()">🌙</button>
 </header>
 
-<div class="menu-panel" id="menuPanel">
- <button onclick="goTo('platformSection')">📚 Explore Platforms</button>
- <button onclick="goTo('favoriteSection')">⭐ My Favorites</button>
- <button onclick="goTo('recentSection')">🕒 Recently Visited</button>
- <button onclick="goTo('goalSection')">🎯 Study Goals</button>
- <button onclick="goTo('motivationSection')">💡 Daily Motivation</button>
-</div>
-
-<main class="container">
-
-<!-- HERO -->
-<section class="hero">
- <div class="hero-tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
- <h1>MISSION <span>SELECTION 🎯</span></h1>
- <p>
- Welcome to your learning universe. Explore multiple educational
- platforms, discover learning opportunities and move closer to your goals.
- </p>
- <div class="hero-actions">
-  <button class="hero-btn" onclick="goTo('platformSection')">🚀 Explore Platforms</button>
-  <button class="hero-btn secondary" onclick="goTo('goalSection')">🎯 My Study Goals</button>
- </div>
-</section>
-
-<!-- NEW YEAR 2027 BANNER -->
-<section class="newyear-wrap" id="newYearSection">
- <div class="newyear-card">
-  <div class="ny-fireworks"></div>
-  <div class="ny-kicker">✦ A NEW BEGINNING • A NEW DREAM ✦</div>
-  <div class="ny-title">ADVANCE HAPPY</div>
-  <span class="ny-year">2027</span>
-  <p class="ny-message">
-   May this New Year bring new hopes, bigger dreams and endless opportunities.
-   Keep learning, keep growing and make every moment count!
-  </p>
-  <div class="ny-countdown" id="nyCountdown">
-   <div class="ny-time"><strong id="nyDays">00</strong><span>DAYS</span></div>
-   <div class="ny-time"><strong id="nyHours">00</strong><span>HOURS</span></div>
-   <div class="ny-time"><strong id="nyMinutes">00</strong><span>MINUTES</span></div>
-   <div class="ny-time"><strong id="nySeconds">00</strong><span>SECONDS</span></div>
+<main>
+ <section class="hero">
+  <div class="tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
+  <h1>MISSION <span style="color:#4bc9ff">SELECTION</span> 🎯</h1>
+  <p>Welcome to your learning universe. Explore multiple educational platforms, discover learning opportunities and move closer to your goals.</p>
+  <div class="hero-actions">
+   <button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">🚀 Explore Platforms</button>
+   <button class="secondary" onclick="addGoal()">🎯 My Study Goals</button>
   </div>
-  <div class="ny-greeting">✧ DREAM • BELIEVE • ACHIEVE ✧</div>
- </div>
-</section>
+ </section>
 
-<!-- STATS -->
-<section class="stats">
- <div class="stat-card">
-  <div class="stat-icon">📚</div>
-  <div><div class="stat-label">AVAILABLE PLATFORMS</div><div class="stat-number">06</div></div>
- </div>
- <div class="stat-card">
-  <div class="stat-icon">⭐</div>
-  <div><div class="stat-label">MY FAVORITES</div><div class="stat-number" id="favoriteCount">00</div></div>
- </div>
- <div class="stat-card">
-  <div class="stat-icon">🚀</div>
-  <div><div class="stat-label">PLATFORM VISITS</div><div class="stat-number" id="visitCount">00</div></div>
- </div>
- <div class="stat-card">
-  <div class="stat-icon">🎯</div>
-  <div><div class="stat-label">GOALS COMPLETED</div><div class="stat-number" id="completedCount">00</div></div>
- </div>
-</section>
-
-<!-- PLATFORMS -->
-<section class="section" id="platformSection">
- <div class="section-heading">
-  <div>
-   <h2>📚 Explore Learning Platforms</h2>
-   <p class="section-sub">Choose your favourite destination for learning.</p>
+ <!-- NEW YEAR 2027 -->
+ <section id="newYearBanner" class="newyear">
+  <span class="spark" style="top:30px;left:25px;font-size:28px">✦</span>
+  <span class="spark" style="top:60px;right:40px;font-size:22px">✧</span>
+  <span class="spark" style="bottom:30px;left:45px;font-size:25px">✧</span>
+  <span class="spark" style="bottom:30px;right:35px;font-size:28px">✦</span>
+  <div class="ny-inner">
+   <div class="ny-label">✦ A NEW BEGINNING • A NEW DREAM ✦</div>
+   <div class="ny-title">ADVANCE HAPPY</div>
+   <div class="ny-year">2027</div>
+   <p class="ny-desc">May this New Year bring new hopes, bigger dreams and endless opportunities. Keep learning, keep growing and make every moment count!</p>
+   <div class="countdown" id="countdown">
+    <div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
+    <div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
+    <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+    <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+   </div>
+   <div class="ny-footer">✧ DREAM • BELIEVE • ACHIEVE ✧</div>
   </div>
-  <button class="text-action" onclick="resetFilters()">ALL PLATFORMS ✦</button>
- </div>
+ </section>
 
- <div class="search-row">
-  <div class="search-wrap">
-   <input id="searchInput" placeholder="🔎 Search platforms..." oninput="renderPlatforms()">
+ <section class="stats">
+  <div class="stat">📚 <span>AVAILABLE PLATFORMS</span><strong>06</strong></div>
+  <div class="stat">⭐ <span>MY FAVORITES</span><strong id="favoriteCount">00</strong></div>
+  <div class="stat">🌐 <span>PLATFORM VISITS</span><strong id="visitCount">00</strong></div>
+  <div class="stat">🎯 <span>GOALS COMPLETED</span><strong id="goalCount">00</strong></div>
+ </section>
+
+ <section id="platforms">
+  <h2>🚀 Explore Learning Platforms</h2>
+  <input class="search" id="search" placeholder="🔍 Search platforms..." oninput="renderPlatforms()">
+  <div class="filters">
+   <button onclick="setFilter('all')">All</button>
+   <button onclick="setFilter('exam')">Exam Preparation</button>
+   <button onclick="setFilter('learning')">Learning</button>
+   <button onclick="setFilter('favorites')">⭐ Favorites</button>
   </div>
-  <button class="clear-btn" onclick="clearSearch()">✕ Clear</button>
- </div>
+  <div class="platform-grid" id="platformGrid"></div>
+ </section>
 
- <div class="filters">
-  <button class="filter active" onclick="setFilter('all',this)">All</button>
-  <button class="filter" onclick="setFilter('exam',this)">Exam Preparation</button>
-  <button class="filter" onclick="setFilter('learning',this)">Learning</button>
-  <button class="filter" onclick="setFilter('favorite',this)">⭐ Favorites</button>
- </div>
-
- <div class="platform-grid" id="platformGrid">
-
-  <article class="platform" data-id="pw" data-name="physics wallah" data-category="exam">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./pw.png" alt="Physics Wallah logo" onerror="logoFallback(this,'PW')">
-     <span class="logo-fallback">PW</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('pw')">♡</button>
-   </div>
-   <h3>Physics Wallah</h3>
-   <p>Learn, practice and prepare for your goals.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://www.pw.live/" target="_blank" rel="noopener" onclick="recordVisit('pw','Physics Wallah')">VISIT ↗</a>
-   </div>
-  </article>
-
-  <article class="platform" data-id="rwa" data-name="rwa" data-category="exam">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./rwa.png" alt="RWA logo" onerror="logoFallback(this,'RWA')">
-     <span class="logo-fallback">RWA</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('rwa')">♡</button>
-   </div>
-   <h3>RWA</h3>
-   <p>Your learning and preparation destination.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://www.google.com/search?q=RWA+education+official+website" target="_blank" rel="noopener" onclick="recordVisit('rwa','RWA')">VISIT ↗</a>
-   </div>
-  </article>
-
-  <article class="platform" data-id="vidyagram" data-name="vidyagram" data-category="learning">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./vg.png" alt="Vidyagram logo" onerror="logoFallback(this,'VG')">
-     <span class="logo-fallback">VG</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('vidyagram')">♡</button>
-   </div>
-   <h3>Vidyagram</h3>
-   <p>Explore learning resources and education.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://www.google.com/search?q=Vidyagram+official+website" target="_blank" rel="noopener" onclick="recordVisit('vidyagram','Vidyagram')">VISIT ↗</a>
-   </div>
-  </article>
-
-  <article class="platform" data-id="selectionway" data-name="selection way" data-category="exam">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./sw.png" alt="Selection Way logo" onerror="logoFallback(this,'SW')">
-     <span class="logo-fallback">SW</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('selectionway')">♡</button>
-   </div>
-   <h3>Selection Way</h3>
-   <p>Prepare, practice and move towards selection.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://www.google.com/search?q=Selection+Way+official+website" target="_blank" rel="noopener" onclick="recordVisit('selectionway','Selection Way')">VISIT ↗</a>
-   </div>
-  </article>
-
-  <article class="platform" data-id="eduteria" data-name="eduteria" data-category="learning">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./edu.png" alt="Eduteria logo" onerror="logoFallback(this,'EDU')">
-     <span class="logo-fallback">EDU</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('eduteria')">♡</button>
-   </div>
-   <h3>Eduteria</h3>
-   <p>Explore your next learning opportunity.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://www.google.com/search?q=Eduteria+official+website" target="_blank" rel="noopener" onclick="recordVisit('eduteria','Eduteria')">VISIT ↗</a>
-   </div>
-  </article>
-
-  <article class="platform" data-id="futurekul" data-name="futurekul" data-category="learning">
-   <div class="platform-top">
-    <div class="platform-icon">
-     <img src="./fk.png" alt="Futurekul logo" onerror="logoFallback(this,'FK')">
-     <span class="logo-fallback">FK</span>
-    </div>
-    <button class="fav-btn" onclick="toggleFavorite('futurekul')">♡</button>
-   </div>
-   <h3>Futurekul</h3>
-   <p>Build your future through learning.</p>
-   <div class="platform-bottom">
-    <span class="platform-status">• LEARNING PLATFORM</span>
-    <a class="visit-btn" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank" rel="noopener" onclick="recordVisit('futurekul','Futurekul')">VISIT ↗</a>
-   </div>
-  </article>
- </div>
-</section>
-
-<!-- FAVORITES -->
-<section class="section" id="favoriteSection">
- <div class="section-heading">
-  <div>
-   <h2>⭐ My Favorite Platforms</h2>
-   <p class="section-sub">Your personally selected platforms.</p>
-  </div>
- </div>
- <div id="favoriteList"></div>
-</section>
-
-<!-- RECENT HISTORY -->
-<section class="section" id="recentSection">
- <div class="section-heading">
-  <div>
-   <h2>⏱️ Recently Visited</h2>
-   <p class="section-sub">Your recent platform activity on this device.</p>
-  </div>
-  <button class="text-action" onclick="clearHistory()">CLEAR HISTORY</button>
- </div>
- <div id="recentList"></div>
-</section>
-
-<!-- GOALS -->
-<section class="section" id="goalSection">
- <div class="section-heading">
-  <div>
-   <h2>🎯 My Daily Study Goals</h2>
-   <p class="section-sub">Create your own targets and track your progress.</p>
-  </div>
- </div>
- <div class="goal-card">
-  <h3>📝 Add a New Goal</h3>
-  <div class="goal-form">
-   <input id="goalInput" placeholder="Example: Complete today's study target...">
-   <button class="add-btn" onclick="addGoal()">+ Add</button>
-  </div>
-  <div class="goal-progress"><div id="goalProgressFill"></div></div>
-  <div class="goal-summary" id="goalSummary">0 of 0 goals completed (0%)</div>
-  <div class="goal-list" id="goalList"></div>
- </div>
-</section>
-
-<!-- MOTIVATION -->
-<section class="section" id="motivationSection">
- <div class="section-heading">
-  <div>
-   <h2>💡 Daily Motivation</h2>
-   <p class="section-sub">A little motivation for your big mission.</p>
-  </div>
- </div>
- <div class="motivation-card">
-  <div class="motivation-tag">✦ TODAY'S THOUGHT</div>
-  <div class="motivation-text" id="motivationText">
-   Success is the sum of small efforts repeated day in and day out.
-  </div>
-  <button class="new-motivation" onclick="newMotivation()">🔄 New Motivation</button>
- </div>
-</section>
-
-<footer>MISSION SELECTION 🎯 | Learn • Practice • Grow • Achieve</footer>
+ <section class="panel" style="margin-top:30px" id="goals">
+  <h2>🎯 My Study Goals</h2>
+  <p id="goalText">Your study goals will appear here.</p>
+  <button class="primary" onclick="addGoal()">＋ Add Study Goal</button>
+ </section>
 </main>
-
-<div class="toast" id="toast"></div>
+</section>
 
 <script>
-/* ACCESS SETTINGS */
-const OWNER_PIN='Radha';
-const OWNER_MODE=new URLSearchParams(location.search).get('owner')==='1';
-let activeFilter='all';
+const OWNER_PIN = "Radha";
+const ownerMode = new URLSearchParams(location.search).get("owner")==="1";
 
-/* VISITOR QUESTION BANK */
-const questionBank=[
- {q:'भारत की राजधानी क्या है?',o:['मुंबई','नई दिल्ली','जयपुर','लखनऊ'],a:1},
- {q:'भारत का राष्ट्रीय पशु कौन है?',o:['शेर','हाथी','बाघ','तेंदुआ'],a:2},
- {q:'सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?',o:['पृथ्वी','मंगल','बृहस्पति','शुक्र'],a:2},
- {q:'भारत का संविधान कब लागू हुआ?',o:['15 अगस्त 1947','26 जनवरी 1950','2 अक्टूबर 1948','26 नवंबर 1949'],a:1},
- {q:'पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?',o:['श्वसन','प्रकाश संश्लेषण','वाष्पीकरण','पाचन'],a:1},
- {q:'एक किलोमीटर में कितने मीटर होते हैं?',o:['100','500','1000','10000'],a:2},
- {q:'भारत का राष्ट्रीय गान किसने लिखा?',o:['महात्मा गांधी','रवींद्रनाथ टैगोर','बंकिमचंद्र चटर्जी','सरोजिनी नायडू'],a:1},
- {q:'कंप्यूटर का मस्तिष्क किसे कहा जाता है?',o:['माउस','कीबोर्ड','CPU','मॉनिटर'],a:2},
- {q:'पानी का रासायनिक सूत्र क्या है?',o:['CO2','O2','H2O','NaCl'],a:2},
- {q:'विश्व पर्यावरण दिवस कब मनाया जाता है?',o:['5 जून','15 अगस्त','1 मई','10 दिसंबर'],a:0},
- {q:'भारत का राष्ट्रीय फूल कौन-सा है?',o:['गुलाब','कमल','सूरजमुखी','चमेली'],a:1},
- {q:'पृथ्वी सूर्य का एक चक्कर लगभग कितने समय में लगाती है?',o:['24 घंटे','30 दिन','365 दिन','12 घंटे'],a:2},
- {q:'ताजमहल किस शहर में स्थित है?',o:['दिल्ली','आगरा','जयपुर','भोपाल'],a:1},
- {q:'भारत के पहले प्रधानमंत्री कौन थे?',o:['डॉ. राजेंद्र प्रसाद','जवाहरलाल नेहरू','सरदार पटेल','लाल बहादुर शास्त्री'],a:1},
- {q:'मानव शरीर में रक्त पंप करने वाला अंग कौन-सा है?',o:['फेफड़ा','मस्तिष्क','हृदय','गुर्दा'],a:2},
- {q:'किस गैस को हम सांस लेने के लिए उपयोग करते हैं?',o:['ऑक्सीजन','नाइट्रोजन','कार्बन डाइऑक्साइड','हीलियम'],a:0},
- {q:'भारत का राष्ट्रीय पक्षी कौन है?',o:['तोता','मोर','कबूतर','हंस'],a:1},
- {q:'एक घंटे में कितने मिनट होते हैं?',o:['30','45','60','100'],a:2},
- {q:'किस ग्रह को लाल ग्रह कहा जाता है?',o:['शुक्र','मंगल','शनि','बुध'],a:1},
- {q:'भारत का स्वतंत्रता दिवस कब मनाया जाता है?',o:['26 जनवरी','15 अगस्त','2 अक्टूबर','14 नवंबर'],a:1},
- {q:'कंप्यूटर में डेटा किस रूप में समझा जाता है?',o:['बाइनरी','रोमन','दशमलव ही','चित्र'],a:0},
- {q:'विश्व का सबसे बड़ा महासागर कौन-सा है?',o:['हिंद महासागर','अटलांटिक','प्रशांत','आर्कटिक'],a:2},
- {q:'भारत का राष्ट्रीय वृक्ष कौन-सा है?',o:['नीम','बरगद','पीपल','आम'],a:1},
- {q:'गुरुत्वाकर्षण का सिद्धांत किस वैज्ञानिक से जुड़ा है?',o:['आइंस्टीन','न्यूटन','गैलीलियो','एडिसन'],a:1},
- {q:'जल का सामान्य क्वथनांक कितना है?',o:['50°C','75°C','100°C','150°C'],a:2},
- {q:'भारत में शिक्षक दिवस कब मनाया जाता है?',o:['5 सितंबर','14 नवंबर','2 अक्टूबर','15 अगस्त'],a:0},
- {q:'किस विटामिन का मुख्य स्रोत सूर्य का प्रकाश है?',o:['विटामिन A','विटामिन B','विटामिन C','विटामिन D'],a:3},
- {q:'भारत का राष्ट्रीय खेल आधिकारिक रूप से क्या घोषित है?',o:['हॉकी','क्रिकेट','कोई आधिकारिक राष्ट्रीय खेल नहीं','कबड्डी'],a:2},
- {q:'विश्व जल दिवस कब मनाया जाता है?',o:['22 मार्च','5 जून','1 दिसंबर','10 जनवरी'],a:0},
- {q:'पृथ्वी का प्राकृतिक उपग्रह कौन है?',o:['मंगल','चंद्रमा','सूर्य','शुक्र'],a:1},
- {q:'किस धातु को तरल धातु कहा जाता है?',o:['लोहा','तांबा','पारा','सोना'],a:2},
- {q:'भारत का राष्ट्रीय फल कौन-सा है?',o:['सेब','आम','केला','अंगूर'],a:1},
- {q:'इंद्रधनुष में सामान्यतः कितने रंग होते हैं?',o:['5','6','7','8'],a:2},
- {q:'किस अंग से हम देखते हैं?',o:['कान','आंख','नाक','त्वचा'],a:1},
- {q:'भारत का गणतंत्र दिवस कब मनाया जाता है?',o:['15 अगस्त','26 जनवरी','2 अक्टूबर','1 मई'],a:1}
+const questions = [
+ {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","जयपुर","कोलकाता"],a:1},
+ {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","चीता"],a:2},
+ {q:"सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",o:["पृथ्वी","बृहस्पति","मंगल","शुक्र"],a:1},
+ {q:"भारत का स्वतंत्रता दिवस कब मनाया जाता है?",o:["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],a:1},
+ {q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2},
+ {q:"कंप्यूटर का मस्तिष्क किसे कहते हैं?",o:["CPU","Mouse","Monitor","Keyboard"],a:0},
+ {q:"भारत का राष्ट्रीय फूल कौन सा है?",o:["गुलाब","कमल","सूरजमुखी","चमेली"],a:1},
+ {q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2},
+ {q:"पृथ्वी का प्राकृतिक उपग्रह कौन है?",o:["सूर्य","चंद्रमा","मंगल","शुक्र"],a:1},
+ {q:"ताजमहल किस शहर में है?",o:["दिल्ली","आगरा","लखनऊ","भोपाल"],a:1}
 ];
 
-let quizQuestions=[],quizIndex=0,quizScore=0,selectedAnswer=null;
-
-/* ACCESS FLOW */
-function showAccessScreen(){
- const screen=document.getElementById('accessScreen');
- screen.style.display='flex';
-
- if(OWNER_MODE){
-  document.getElementById('loginCard').style.display='block';
-  document.getElementById('quizCard').style.display='none';
-  document.getElementById('resultCard').style.display='none';
-  return;
- }
-
- document.getElementById('loginCard').style.display='none';
- if(sessionStorage.getItem('missionAccess')==='visitor'){
-  enterDashboard();
- }else{
-  startVisitorQuiz();
- }
+function show(id){
+ ["ownerPage","quizPage","dashboard"].forEach(x=>
+  document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
 }
 
 function ownerLogin(){
- const pin=document.getElementById('ownerPin').value;
- const error=document.getElementById('loginError');
-
- if(pin===OWNER_PIN){
-  sessionStorage.setItem('missionAccess','owner');
-  enterDashboard();
+ if(document.getElementById("ownerPin").value===OWNER_PIN){
+  sessionStorage.setItem("missionOwnerPassed","1");
+  show("dashboard");initializeDashboard();
  }else{
-  error.textContent='गलत PIN! कृपया दोबारा कोशिश करें।';
+  document.getElementById("ownerError").textContent="Incorrect PIN. Try again.";
  }
 }
-document.getElementById('ownerPin').addEventListener('keydown',e=>{
- if(e.key==='Enter')ownerLogin();
-});
 
-/* QUIZ */
-function startVisitorQuiz(){
- quizQuestions=[...questionBank]
-  .sort(()=>Math.random()-.5).slice(0,10);
- quizIndex=0;quizScore=0;selectedAnswer=null;
-
- document.getElementById('loginCard').style.display='none';
- document.getElementById('resultCard').style.display='none';
- document.getElementById('quizCard').style.display='block';
- showQuestion();
-}
-
-function showQuestion(){
- selectedAnswer=null;
- const q=quizQuestions[quizIndex];
-
- document.getElementById('questionCounter').textContent=`Question ${quizIndex+1} / 10`;
- document.getElementById('scoreCounter').textContent=`Score: ${quizScore}`;
- document.getElementById('quizProgressFill').style.width=(quizIndex/10*100)+'%';
- document.getElementById('questionText').textContent=q.q;
- document.getElementById('quizError').textContent='';
-
- const list=document.getElementById('optionList');
- list.innerHTML='';
-
- q.o.forEach((option,index)=>{
-  const btn=document.createElement('button');
-  btn.className='option';
-  btn.textContent=String.fromCharCode(65+index)+'. '+option;
-  btn.onclick=()=>selectOption(index,btn);
-  list.appendChild(btn);
+function loadQuiz(){
+ const box=document.getElementById("quizQuestions");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+  let html=`<div class="question"><b>${i+1}. ${q.q}</b>`;
+  q.o.forEach((o,j)=>{
+   html+=`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`;
+  });
+  html+="</div>";
+  box.innerHTML+=html;
  });
-
- document.getElementById('nextQuestionBtn').style.display='block';
- document.getElementById('nextQuestionBtn').textContent=
-  quizIndex===9?'SUBMIT QUIZ':'NEXT QUESTION →';
 }
 
-function selectOption(index,btn){
- selectedAnswer=index;
- document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
- btn.classList.add('selected');
- document.getElementById('quizError').textContent='';
-}
-
-function nextQuestion(){
- if(selectedAnswer===null){
-  document.getElementById('quizError').textContent='कृपया एक विकल्प चुनें।';
-  return;
- }
-
- if(selectedAnswer===quizQuestions[quizIndex].a)quizScore++;
- quizIndex++;
-
- if(quizIndex<10){
-  showQuestion();
-  return;
- }
- showQuizResult();
-}
-
-function showQuizResult(){
- document.getElementById('quizCard').style.display='none';
- document.getElementById('resultCard').style.display='block';
-
- const passed=quizScore>=5;
- document.getElementById('resultIcon').textContent=passed?'🎉':'📚';
- document.getElementById('resultTitle').textContent=passed?'Mission Passed!':'Try Again!';
- document.getElementById('resultMessage').textContent=
-  `आपका स्कोर ${quizScore}/10 है। `+
-  (passed
-   ?'बधाई हो! अब आप Dashboard में प्रवेश कर सकते हैं।'
-   :'Dashboard खोलने के लिए कम-से-कम 5 सही उत्तर जरूरी हैं।');
-
- document.getElementById('resultButton').style.display=passed?'block':'none';
- document.getElementById('retryButton').style.display=passed?'none':'block';
-
- if(passed)sessionStorage.setItem('missionAccess','visitor');
-}
-
-function finishQuiz(){enterDashboard()}
-
-function enterDashboard(){
- document.getElementById('accessScreen').style.display='none';
- initializeDashboard();
-}
-
-/* NEW YEAR DATE CONTROL */
-function updateNewYearBanner(){
- const banner=document.getElementById('newYearSection');
- const now=new Date();
-
- // Banner is visible from 28 Dec 2026 through 1 Jan 2027.
- const start=new Date(2026,11,28,0,0,0);
- const end=new Date(2027,0,2,0,0,0);
-
- if(now>=start && now<end){
-  banner.style.display='block';
- }else{
-  banner.style.display='none';
- }
-
- const target=new Date(2027,0,1,0,0,0);
- let remaining=target-now;
-
- if(remaining<=0){
-  document.getElementById('nyCountdown').style.display='none';
-  document.querySelector('.ny-message').textContent=
-   'Happy New Year 2027! May your year be full of learning, happiness and success.';
-  document.querySelector('.ny-title').textContent='HAPPY NEW YEAR';
-  return;
- }
-
- const days=Math.floor(remaining/86400000);
- remaining%=86400000;
- const hours=Math.floor(remaining/3600000);
- remaining%=3600000;
- const minutes=Math.floor(remaining/60000);
- const seconds=Math.floor((remaining%60000)/1000);
-
- document.getElementById('nyDays').textContent=String(days).padStart(2,'0');
- document.getElementById('nyHours').textContent=String(hours).padStart(2,'0');
- document.getElementById('nyMinutes').textContent=String(minutes).padStart(2,'0');
- document.getElementById('nySeconds').textContent=String(seconds).padStart(2,'0');
-}
-updateNewYearBanner();
-setInterval(updateNewYearBanner,1000);
-
-/* LOGO FALLBACK */
-function logoFallback(img,label){
- img.style.display='none';
- const fallback=img.nextElementSibling;
- if(fallback)fallback.style.display='flex';
-}
-
-/* TOAST */
-function showToast(message){
- const el=document.getElementById('toast');
- el.textContent=message;
- el.classList.add('show');
- clearTimeout(showToast.timer);
- showToast.timer=setTimeout(()=>el.classList.remove('show'),2200);
-}
-
-/* MENU */
-function toggleMenu(){
- document.getElementById('menuPanel').classList.toggle('show');
-}
-function goTo(id){
- document.getElementById('menuPanel').classList.remove('show');
- document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-
-/* THEME */
-function toggleTheme(){
- document.body.classList.toggle('light');
- document.querySelector('.theme-btn').textContent=
-  document.body.classList.contains('light')?'☀️':'🌙';
-}
-
-/* FILTERS */
-function setFilter(filter,btn){
- activeFilter=filter;
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- renderPlatforms();
-}
-function resetFilters(){
- activeFilter='all';
- document.getElementById('searchInput').value='';
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- document.querySelector('.filter').classList.add('active');
- renderPlatforms();
-}
-function clearSearch(){
- document.getElementById('searchInput').value='';
- renderPlatforms();
-}
-
-/* LOCAL STORAGE */
-function readStore(key,fallback){
- try{
-  return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
- }catch(e){
-  return fallback;
- }
-}
-
-/* FAVORITES */
-function getFavorites(){return readStore('msFavorites',[])}
-
-function toggleFavorite(id){
- let favorites=getFavorites();
- favorites=favorites.includes(id)
-  ?favorites.filter(x=>x!==id)
-  :[...favorites,id];
-
- localStorage.setItem('msFavorites',JSON.stringify(favorites));
- renderPlatforms();
- renderFavorites();
-}
-
-function renderPlatforms(){
- const search=document.getElementById('searchInput').value.trim().toLowerCase();
- const favorites=getFavorites();
-
- document.querySelectorAll('.platform').forEach(card=>{
-  const id=card.dataset.id;
-  const name=card.dataset.name;
-  const category=card.dataset.category;
-
-  const matchSearch=name.includes(search);
-  const matchFilter=
-   activeFilter==='all'||
-   (activeFilter==='favorite'&&favorites.includes(id))||
-   activeFilter===category;
-
-  card.style.display=matchSearch&&matchFilter?'flex':'none';
-
-  const btn=card.querySelector('.fav-btn');
-  const isFav=favorites.includes(id);
-  btn.classList.toggle('active',isFav);
-  btn.textContent=isFav?'♥':'♡';
+function submitQuiz(){
+ let score=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(selected && Number(selected.value)===q.a)score++;
  });
-
- document.getElementById('favoriteCount').textContent=
-  String(favorites.length).padStart(2,'0');
-}
-
-/* FAVORITE LIST */
-const platformNames={
- pw:'Physics Wallah',
- rwa:'RWA',
- vidyagram:'Vidyagram',
- selectionway:'Selection Way',
- eduteria:'Eduteria',
- futurekul:'Futurekul'
-};
-
-function renderFavorites(){
- const favorites=getFavorites();
- const box=document.getElementById('favoriteList');
-
- if(!favorites.length){
-  box.innerHTML='<p class="empty-text">Add platforms using the ⭐ button.</p>';
-  return;
- }
-
- box.innerHTML='<div class="platform-list">'+
- favorites.map(id=>
- `<div class="mini-item">
-  <span>⭐ ${escapeHTML(platformNames[id]||id)}</span>
-  <button onclick="toggleFavorite('${id}')">Remove</button>
- </div>`
- ).join('')+
- '</div>';
-}
-
-/* VISIT HISTORY */
-function getHistory(){return readStore('msHistory',[])}
-
-function recordVisit(id,name){
- let history=getHistory().filter(item=>item.id!==id);
- history.unshift({id,name});
-
- localStorage.setItem('msHistory',JSON.stringify(history.slice(0,10)));
- localStorage.setItem(
-  'msVisitCount',
-  String(Number(localStorage.getItem('msVisitCount')||0)+1)
- );
- renderHistory();
-}
-
-function renderHistory(){
- const history=getHistory();
- const box=document.getElementById('recentList');
-
- if(!history.length){
-  box.innerHTML='<p class="empty-text">No platforms visited yet.</p>';
+ const result=document.getElementById("quizResult");
+ if(score>=5){
+  sessionStorage.setItem("missionQuizPassed","1");
+  result.textContent=`Great! You scored ${score}/10. Dashboard unlocked!`;
+  show("dashboard");initializeDashboard();
  }else{
-  box.innerHTML='<div class="platform-list">'+
-  history.map(item=>
-   `<div class="mini-item">
-    <span>🕒 ${escapeHTML(item.name)}</span>
-    <span style="color:#43e5b3">Visited</span>
-   </div>`
-  ).join('')+
-  '</div>';
+  result.textContent=`You scored ${score}/10. कम-से-कम 5 सही चाहिए। दोबारा कोशिश करो।`;
  }
-
- document.getElementById('visitCount').textContent=
-  String(Number(localStorage.getItem('msVisitCount')||0)).padStart(2,'0');
 }
 
-function clearHistory(){
- localStorage.removeItem('msHistory');
- localStorage.setItem('msVisitCount','0');
- renderHistory();
- showToast('Visit history cleared');
-}
-
-/* STUDY GOALS */
-function getGoals(){return readStore('msGoals',[])}
-function saveGoals(goals){localStorage.setItem('msGoals',JSON.stringify(goals))}
-
-function addGoal(){
- const input=document.getElementById('goalInput');
- const text=input.value.trim();
-
- if(!text){
-  showToast('पहले अपना goal लिखें');
-  return;
- }
-
- const goals=getGoals();
- goals.push({id:Date.now(),text:text,done:false});
-
- saveGoals(goals);
- input.value='';
- renderGoals();
- showToast('New goal added!');
-}
-
-function toggleGoal(id){
- const goals=getGoals();
- const goal=goals.find(g=>g.id===id);
- if(goal)goal.done=!goal.done;
- saveGoals(goals);
- renderGoals();
-}
-
-function deleteGoal(id){
- saveGoals(getGoals().filter(g=>g.id!==id));
- renderGoals();
- showToast('Goal removed');
-}
-
-function renderGoals(){
- const goals=getGoals();
- const done=goals.filter(g=>g.done).length;
- const percent=goals.length?Math.round(done/goals.length*100):0;
-
- document.getElementById('goalProgressFill').style.width=percent+'%';
- document.getElementById('goalSummary').textContent=
-  `${done} of ${goals.length} goals completed (${percent}%)`;
-
- document.getElementById('completedCount').textContent=
-  String(done).padStart(2,'0');
-
- document.getElementById('goalList').innerHTML=
-  goals.map(g=>
-  `<div class="goal-item ${g.done?'done':''}">
-   <input type="checkbox" ${g.done?'checked':''}
-    onchange="toggleGoal(${Number(g.id)})">
-   <span>${escapeHTML(g.text)}</span>
-   <button onclick="deleteGoal(${Number(g.id)})">✕</button>
-  </div>`
-  ).join('');
-}
-
-/* HTML SECURITY */
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#039;'
- }[char]));
-}
-
-/* DAILY MOTIVATION */
-const thoughts=[
- 'Success is the sum of small efforts repeated day in and day out.',
- 'Your future is created by what you do today, not tomorrow.',
- 'Dream big, work hard and stay consistent.',
- 'Small progress every day leads to big results.',
- 'Discipline is the bridge between goals and achievement.',
- 'Believe in your preparation and keep moving forward.'
+const platforms=[
+ {name:"Physics Wallah",logo:"pw.png",url:"https://www.pw.live/",type:"exam"},
+ {name:"RWA",logo:"rwa.png",url:"https://www.google.com/search?q=RWA+education+official+website",type:"exam"},
+ {name:"Vidyagram",logo:"vg.png",url:"https://www.google.com/search?q=Vidyagram+official+website",type:"learning"},
+ {name:"Selection Way",logo:"sw.png",url:"https://www.google.com/search?q=Selection+Way+official+website",type:"exam"},
+ {name:"Eduteria",logo:"edu.png",url:"https://www.google.com/search?q=Eduteria+official+website",type:"learning"},
+ {name:"Futurekul",logo:"fk.png",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",type:"learning"}
 ];
 
-function newMotivation(){
- const current=document.getElementById('motivationText').textContent;
- const choices=thoughts.filter(t=>t!==current);
- document.getElementById('motivationText').textContent=
-  choices[Math.floor(Math.random()*choices.length)];
+let filter="all";
+let favorites=JSON.parse(localStorage.getItem("msFavorites")||"[]");
+let visits=Number(localStorage.getItem("msVisitCount")||0);
+let goals=JSON.parse(localStorage.getItem("msGoals")||"[]");
+
+function renderPlatforms(){
+ const grid=document.getElementById("platformGrid");
+ const search=document.getElementById("search").value.toLowerCase();
+ grid.innerHTML="";
+ platforms.forEach((p,i)=>{
+  if(!p.name.toLowerCase().includes(search))return;
+  if(filter==="exam"&&p.type!=="exam")return;
+  if(filter==="learning"&&p.type!=="learning")return;
+  if(filter==="favorites"&&!favorites.includes(i))return;
+
+  const card=document.createElement("div");
+  card.className="platform";
+  const img=document.createElement("img");
+  img.className="logo";img.src="./"+p.logo;img.alt=p.name;
+  const fallback=document.createElement("div");
+  fallback.className="fallback";fallback.textContent=p.name.slice(0,2).toUpperCase();
+  img.onerror=()=>{img.style.display="none";fallback.style.display="flex"};
+  card.appendChild(img);card.appendChild(fallback);
+
+  const h=document.createElement("h3");h.textContent=p.name;
+  card.appendChild(h);
+  const desc=document.createElement("p");
+  desc.textContent=p.type==="exam"?"Exam Preparation":"Learning Platform";
+  card.appendChild(desc);
+
+  const a=document.createElement("a");
+  a.href=p.url;a.target="_blank";a.rel="noopener";
+  a.textContent="Explore Platform";
+  a.onclick=()=>{visits++;localStorage.setItem("msVisitCount",visits);updateStats()};
+  card.appendChild(a);
+
+  const fav=document.createElement("button");
+  fav.className="favorite";
+  fav.textContent=favorites.includes(i)?"★":"☆";
+  fav.onclick=()=>{
+   if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
+   else favorites.push(i);
+   localStorage.setItem("msFavorites",JSON.stringify(favorites));
+   renderPlatforms();updateStats();
+  };
+  card.appendChild(fav);
+  grid.appendChild(card);
+ });
 }
 
-/* INITIALIZE */
-function initializeDashboard(){
- renderPlatforms();
- renderFavorites();
- renderHistory();
+function setFilter(f){filter=f;renderPlatforms()}
+function updateStats(){
+ document.getElementById("favoriteCount").textContent=String(favorites.length).padStart(2,"0");
+ document.getElementById("visitCount").textContent=String(visits).padStart(2,"0");
+ document.getElementById("goalCount").textContent=String(goals.filter(g=>g.done).length).padStart(2,"0");
+}
+
+function addGoal(){
+ const value=prompt("अपना Study Goal लिखें:");
+ if(!value)return;
+ goals.push({text:value,done:false});
+ localStorage.setItem("msGoals",JSON.stringify(goals));
  renderGoals();
 }
+function renderGoals(){
+ const box=document.getElementById("goalText");
+ box.innerHTML="";
+ if(!goals.length){box.textContent="Your study goals will appear here.";return}
+ goals.forEach((g,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const cb=document.createElement("input");
+  cb.type="checkbox";cb.checked=g.done;
+  cb.onchange=()=>{
+   goals[i].done=cb.checked;
+   localStorage.setItem("msGoals",JSON.stringify(goals));
+   updateStats();
+  };
+  label.appendChild(cb);
+  label.appendChild(document.createTextNode(g.text));
+  box.appendChild(label);
+ });
+}
+function toggleTheme(){document.body.classList.toggle("light")}
+function initializeDashboard(){
+ renderPlatforms();renderGoals();updateStats();updateCountdown();
+}
 
-/* START ACCESS */
-showAccessScreen();
+function updateCountdown(){
+ const banner=document.getElementById("newYearBanner");
+ const now=new Date();
+ const hideDate=new Date(2027,0,2,0,0,0);
+ if(now>=hideDate){banner.classList.add("hidden");return}
+ banner.classList.remove("hidden");
+
+ const target=new Date(2027,0,1,0,0,0);
+ let diff=Math.max(0,target-now);
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+ if(diff===0){
+  document.querySelector(".ny-title").textContent="HAPPY NEW YEAR";
+  document.querySelector(".ny-desc").textContent="Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
+ }
+}
+setInterval(updateCountdown,1000);
+
+if(ownerMode){
+ if(sessionStorage.getItem("missionOwnerPassed")==="1"){
+  show("dashboard");initializeDashboard();
+ }else show("ownerPage");
+}else{
+ if(sessionStorage.getItem("missionQuizPassed")==="1"){
+  show("dashboard");initializeDashboard();
+ }else{
+  show("quizPage");loadQuiz();
+ }
+}
 </script>
 </body>
 </html>
