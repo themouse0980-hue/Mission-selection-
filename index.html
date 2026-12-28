@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071329">
 <title>MISSION SELECTION 🎯</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#071329;--card:#122342;--text:#edf4ff;--muted:#9db0ce;--blue:#32b9ff;--cyan:#36e5ff;--border:#29456d}
+:root{--bg:#071329;--card:#122342;--text:#edf4ff;--muted:#9db0ce;--border:#29456d}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 body.light{--bg:#edf4ff;--card:#fff;--text:#122342;--muted:#526783;--border:#cad8ed}
 button,input{font:inherit}
@@ -39,7 +40,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .progress-fill{height:100%;width:10%;background:linear-gradient(90deg,#168eea,#42e4ff);border-radius:20px;transition:.3s}
 .question-number{color:#64dfff;font-size:14px;letter-spacing:2px;margin-bottom:14px}
 .question-text{font-size:clamp(20px,4vw,27px);line-height:1.5;margin-bottom:22px}
-.quiz-option{display:flex;align-items:center;gap:12px;background:#192f52;border:1px solid #34547c;border-radius:14px;padding:15px;margin:12px 0;cursor:pointer;transition:.2s}
+.quiz-option{display:flex;align-items:center;gap:12px;background:#192f52;border:1px solid #34547c;border-radius:14px;padding:15px;margin:12px 0;cursor:pointer}
 .quiz-option:hover{border-color:#43d9ff;background:#203d66}
 .quiz-option.selected{border:2px solid #36d6ff;background:#174568}
 .option-letter{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#29466d;color:#8ceaff;font-weight:bold}
@@ -58,8 +59,8 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .hero p{font-size:18px;max-width:750px;margin-bottom:22px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* NEW YEAR BANNER */
-.newyear{position:relative;overflow:hidden;padding:35px 20px;margin:30px 0;border-radius:32px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),linear-gradient(135deg,#070707,#15100a 55%,#211606);border:2px solid #d6a72d;box-shadow:0 0 15px #e9b52c66,0 0 40px #ffb52c33,inset 0 0 35px #ffbd3022}
+/* NEW YEAR */
+.newyear{position:relative;overflow:hidden;padding:35px 20px;margin:30px 0;border-radius:32px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),linear-gradient(135deg,#070707,#15100a 55%,#211606);border:2px solid #d6a72d;box-shadow:0 0 15px #e9b52c66,0 0 40px #ffb52c33}
 .newyear:before{content:"";position:absolute;inset:-100%;background:conic-gradient(transparent,#ffd34b22,transparent,#ff9f3233,transparent);animation:orbit 12s linear infinite}
 .newyear:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#ffcf48 1px,transparent 2px);background-size:75px 75px,110px 110px;animation:stars 8s linear infinite;opacity:.6}
 @keyframes orbit{to{transform:rotate(360deg)}}
@@ -68,40 +69,34 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .ny-label{color:#f7d46a;letter-spacing:5px;font-size:clamp(10px,2vw,15px);font-weight:bold}
 .ny-title{margin:22px 0 0;font-size:clamp(25px,5vw,43px);color:#fff4c7;text-shadow:0 0 12px #ffcc66,0 0 30px #ffad32;font-weight:900;font-style:italic}
 .ny-year{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1.5vw,17px);font-size:clamp(70px,15vw,125px);font-weight:900;line-height:1.25;margin:10px auto}
-.ny-digit{background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 15px #ffb43d99)}
-.ny-clock{width:clamp(85px,17vw,145px);height:clamp(85px,17vw,145px);flex-shrink:0;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 50%,#252525 0%,#080808 72%);border:clamp(5px,1vw,9px) solid #d99d20;box-shadow:0 0 0 3px #ffdf6b,0 0 12px 5px #ffc83d,inset 0 0 15px #e8aa2b;animation:watchGlow 2s ease-in-out infinite alternate}
-@keyframes watchGlow{to{box-shadow:0 0 0 4px #fff0a0,0 0 27px 9px #ffca43,inset 0 0 22px #e8aa2b}}
-.ny-clock:before{content:"";position:absolute;inset:8%;border:2px solid #d9a832;border-radius:50%}
-.clock-number{position:absolute;color:#ffe8a0;font-size:clamp(8px,2vw,15px);font-weight:bold;line-height:1}
+.ny-digit{background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);color:transparent;background-clip:text;-webkit-background-clip:text}
+.ny-clock{width:clamp(85px,17vw,145px);height:clamp(85px,17vw,145px);flex-shrink:0;position:relative;border-radius:50%;background:#111;border:8px solid #d99d20;box-shadow:0 0 0 3px #ffdf6b,0 0 18px 5px #ffc83d;animation:watchGlow 2s ease-in-out infinite alternate}
+@keyframes watchGlow{to{box-shadow:0 0 0 4px #fff0a0,0 0 27px 9px #ffca43}}
+.clock-number{position:absolute;color:#ffe8a0;font-size:11px;font-weight:bold}
 .clock-12{top:8%;left:50%;transform:translateX(-50%)}
 .clock-3{right:8%;top:50%;transform:translateY(-50%)}
 .clock-6{bottom:8%;left:50%;transform:translateX(-50%)}
 .clock-9{left:8%;top:50%;transform:translateY(-50%)}
-.clock-1{top:19%;right:22%}.clock-2{top:34%;right:11%}
-.clock-4{bottom:20%;right:22%}.clock-5{bottom:11%;right:34%}
-.clock-7{bottom:11%;left:34%}.clock-8{bottom:20%;left:22%}
-.clock-10{top:34%;left:11%}.clock-11{top:19%;left:22%}
-.clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:8px;z-index:3}
-.clock-hour{width:4px;height:25%;background:#e6a91c;transform:translateX(-50%) rotate(0deg);animation:hourMove 43200s linear infinite}
-.clock-minute{width:3px;height:34%;background:#ffdb65;transform:translateX(-50%) rotate(0deg);animation:minuteMove 3600s linear infinite}
-.clock-second{width:2px;height:39%;background:#ff5656;transform:translateX(-50%) rotate(0deg);animation:secondMove 60s steps(60) infinite}
-.clock-center{position:absolute;z-index:5;width:12px;height:12px;border-radius:50%;background:#ffe477;border:2px solid #d69c23;left:50%;top:50%;transform:translate(-50%,-50%)}
+.clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:8px}
+.clock-hour{width:4px;height:25%;background:#e6a91c;animation:hourMove 43200s linear infinite}
+.clock-minute{width:3px;height:34%;background:#ffdb65;animation:minuteMove 3600s linear infinite}
+.clock-second{width:2px;height:39%;background:#ff5656;animation:secondMove 60s steps(60) infinite}
+.clock-center{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffe477;left:50%;top:50%;transform:translate(-50%,-50%)}
 @keyframes hourMove{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes minuteMove{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes secondMove{to{transform:translateX(-50%) rotate(360deg)}}
 .ny-desc{max-width:700px;margin:12px auto 24px;color:#ffe8bd}
 .countdown{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap;margin:25px auto;max-width:520px}
-.timebox{flex:1;min-width:0;padding:15px 7px;background:#11100d;border:1px solid #d69b42;border-radius:17px;box-shadow:0 0 15px #f8b84922}
+.timebox{flex:1;min-width:0;padding:15px 7px;background:#11100d;border:1px solid #d69b42;border-radius:17px}
 .timebox strong{display:block;font-size:clamp(19px,4vw,29px);color:#ffe49a}
-.timebox small{display:block;margin-top:8px;color:#cbbd9d;letter-spacing:1px;font-size:clamp(8px,2vw,11px)}
+.timebox small{display:block;margin-top:8px;color:#cbbd9d;font-size:10px}
 .ny-footer{color:#ffe09a;letter-spacing:4px;font-size:13px}
-.firework{position:absolute;width:5px;height:5px;border-radius:50%;z-index:2;pointer-events:none;animation:firework 2.8s ease-out infinite}
-.firework:before,.firework:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 -45px #ffcf4a,32px -32px #ff754a,45px 0 #fff1a0,32px 32px #48dfff,0 45px #ffcf4a,-32px 32px #ff754a,-45px 0 #fff1a0,-32px -32px #48dfff,0 -65px #ff9c37,46px -46px #ffe58b,65px 0 #ff9c37,46px 46px #ffe58b,0 65px #ff9c37,-46px 46px #ffe58b,-65px 0 #ff9c37,-46px -46px #ffe58b}
-.firework:after{transform:rotate(22deg) scale(.65)}
-.fw1{left:18%;top:30%;animation-delay:0s}
+.firework{position:absolute;width:5px;height:5px;border-radius:50%;z-index:2;animation:firework 2.8s ease-out infinite}
+.firework:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 -45px #ffcf4a,32px -32px #ff754a,45px 0 #fff1a0,32px 32px #48dfff,0 45px #ffcf4a,-32px 32px #ff754a,-45px 0 #fff1a0,-32px -32px #48dfff}
+.fw1{left:18%;top:30%}
 .fw2{right:18%;top:35%;animation-delay:1s}
 .fw3{left:50%;top:65%;animation-delay:1.8s}
-@keyframes firework{0%{opacity:0;transform:scale(.05)}15%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:scale(1.2)}}
+@keyframes firework{0%{opacity:0;transform:scale(.05)}15%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
 .spark{position:absolute;color:#ffe18c;z-index:2;animation:twinkle 2s infinite alternate}
 @keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
 
@@ -111,22 +106,29 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .stat strong{display:block;font-size:32px;margin-top:8px}
 .stat span{color:var(--muted);font-size:13px}
 .platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.platform{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;text-align:center;transition:.25s}
+.platform{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;text-align:center;transition:.25s;position:relative}
 .platform:hover{transform:translateY(-5px);border-color:var(--cyan)}
 .logo{width:72px;height:72px;object-fit:contain;background:white;border-radius:17px;padding:7px;margin:0 auto 14px;display:block}
 .fallback{display:none;width:72px;height:72px;border-radius:17px;background:#1d416c;align-items:center;justify-content:center;margin:0 auto 14px;font-weight:bold;font-size:23px}
 .platform h3{margin-bottom:9px}
 .platform p{font-size:13px;margin-bottom:15px}
-.platform a{display:inline-block;text-decoration:none;background:linear-gradient(110deg,#168eea,#28cbdc);color:white;padding:11px 17px;border-radius:12px;font-weight:bold}
+.platform a,.platform .coming-btn{display:inline-block;text-decoration:none;background:linear-gradient(110deg,#168eea,#28cbdc);color:white;padding:11px 17px;border-radius:12px;font-weight:bold;border:0}
 .favorite{background:none;border:0;color:#ffdb56;font-size:23px;margin-left:12px}
 .search{margin:15px 0}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
 .filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .goal-item{display:block;padding:12px;margin-top:9px;background:#1b3153;border-radius:10px;color:white}
 
-/* SELECTION WAY MISSION POPUP */
+/* GREEN LIVE DOT */
+.live-status{display:flex;align-items:center;justify-content:center;gap:8px;color:#65f59a;font-size:12px;font-weight:bold;letter-spacing:1.5px;margin:0 0 14px}
+.live-dot{width:10px;height:10px;background:#20f477;border-radius:50%;display:inline-block;box-shadow:0 0 7px #20f477,0 0 16px #20f477;animation:liveBlink 1.2s ease-in-out infinite}
+@keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 5px #20f477,0 0 13px #20f477;transform:scale(1)}50%{opacity:.35;box-shadow:0 0 2px #20f477;transform:scale(.75)}}
+.coming-status{display:inline-block;color:#ffc96b;background:#49351a;border:1px solid #8b672d;padding:7px 13px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
+.coming-btn{background:#34415a!important;color:#b9c5d6!important;cursor:not-allowed}
+
+/* SELECTION WAY POPUP */
 .mission-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,8,22,.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px}
-.mission-popup{width:min(460px,100%);position:relative;overflow:hidden;text-align:center;padding:38px 25px;border-radius:28px;border:1px solid #36d6ff;background:radial-gradient(circle at 50% 0%,#174c79,#101c38 65%,#081326);box-shadow:0 0 35px #24caff44,0 20px 80px #0009;animation:missionEnter .35s ease}
+.mission-popup{width:min(460px,100%);position:relative;text-align:center;padding:38px 25px;border-radius:28px;border:1px solid #36d6ff;background:radial-gradient(circle at 50% 0%,#174c79,#101c38 65%,#081326);box-shadow:0 0 35px #24caff44,0 20px 80px #0009;animation:missionEnter .35s ease}
 @keyframes missionEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 .mission-close{position:absolute;right:15px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid #45658a;background:#172d4c;color:white;font-size:22px}
 .mission-symbol{font-size:55px;margin:12px 0}
@@ -138,7 +140,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .mission-foot{margin-top:18px;color:#7699c1;font-size:10px;letter-spacing:3px}
 
 @media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}.stats{gap:12px}.stat{padding:17px}}
-@media(max-width:430px){.platform-grid{grid-template-columns:1fr}.countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}.timebox strong{font-size:20px}.quiz-card{padding:19px}.ny-year{gap:3px;letter-spacing:0}.ny-clock{width:clamp(76px,19vw,105px);height:clamp(76px,19vw,105px)}}
+@media(max-width:430px){.platform-grid{grid-template-columns:1fr}.countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}.timebox strong{font-size:20px}.quiz-card{padding:19px}.ny-year{gap:3px}.ny-clock{width:76px;height:76px}}
 </style>
 </head>
 <body>
@@ -161,7 +163,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 <div class="quiz-card">
 <div class="tag">MISSION SELECTION • CURRENT AFFAIRS TEST</div>
 <h1 style="font-size:30px">🎯 Welcome, Challenger!</h1>
-<p>BRICS, Awards, Sports, Olympics और International Organisations पर आधारित अपना Knowledge Test दो!</p>
+<p>BRICS, ISRO, Awards, Sports, Olympics और International Organisations पर आधारित अपना Knowledge Test दो!</p>
 <div id="quizPlaying">
 <div class="quiz-top">
 <span class="quiz-count" id="questionCounter">QUESTION 1 / 10</span>
@@ -189,6 +191,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 </div>
 <button class="navbtn" onclick="toggleTheme()">🌙</button>
 </header>
+
 <main>
 <section class="hero">
 <div class="tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
@@ -212,8 +215,14 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 <div class="ny-year">
 <span class="ny-digit">2</span>
 <div class="ny-clock">
-<span class="clock-number clock-12">XII</span><span class="clock-number clock-1">I</span><span class="clock-number clock-2">II</span><span class="clock-number clock-3">III</span><span class="clock-number clock-4">IV</span><span class="clock-number clock-5">V</span><span class="clock-number clock-6">VI</span><span class="clock-number clock-7">VII</span><span class="clock-number clock-8">VIII</span><span class="clock-number clock-9">IX</span><span class="clock-number clock-10">X</span><span class="clock-number clock-11">XI</span>
-<span class="clock-hand clock-hour"></span><span class="clock-hand clock-minute"></span><span class="clock-hand clock-second"></span><span class="clock-center"></span>
+<span class="clock-number clock-12">XII</span>
+<span class="clock-number clock-3">III</span>
+<span class="clock-number clock-6">VI</span>
+<span class="clock-number clock-9">IX</span>
+<span class="clock-hand clock-hour"></span>
+<span class="clock-hand clock-minute"></span>
+<span class="clock-hand clock-second"></span>
+<span class="clock-center"></span>
 </div>
 <span class="ny-digit">27</span>
 </div>
@@ -274,6 +283,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 const OWNER_PIN="Radha";
 const ownerMode=new URLSearchParams(location.search).get("owner")==="1";
 
+/* QUESTION BANK */
 const questionBank=[
 {q:"BRICS समूह के मूल पाँच सदस्य देशों में कौन-सा देश शामिल नहीं था?",o:["भारत","ब्राजील","जापान","रूस"],a:2},
 {q:"BRICS का पहला औपचारिक शिखर सम्मेलन किस वर्ष हुआ था?",o:["2001","2009","2012","2015"],a:1},
@@ -438,14 +448,14 @@ function ownerLogin(){
  }
 }
 
-/* PLATFORMS */
+/* PLATFORM LINKS */
 const platforms=[
- {name:"Physics Wallah",logo:"pw.png",url:"https://www.pw.live/",type:"exam"},
- {name:"RWA",logo:"rwa.png",url:"https://www.google.com/search?q=RWA+education+official+website",type:"exam"},
- {name:"Vidyagram",logo:"vg.png",url:"https://www.google.com/search?q=Vidyagram+official+website",type:"learning"},
- {name:"Selection Way",logo:"sw.png",url:"https://delta-verse.xyz/selectionway",type:"exam",popup:true},
- {name:"Eduteria",logo:"edu.png",url:"https://www.google.com/search?q=Eduteria+official+website",type:"learning"},
- {name:"Futurekul",logo:"fk.png",url:"https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/",type:"learning"}
+ {name:"Physics Wallah",logo:"pw.png",url:"https://web.pwmarco.xyz/study/batches",type:"exam",live:true},
+ {name:"RWA",logo:"rwa.png",url:"https://rwa.spidyuniverse.in/",type:"exam",live:true},
+ {name:"Vidyagram",logo:"vg.png",url:"",type:"learning",live:false},
+ {name:"Selection Way",logo:"sw.png",url:"https://delta-verse.xyz/selectionway",type:"exam",live:true,popup:true},
+ {name:"Eduteria",logo:"edu.png",url:"https://eduteria.pages.dev/",type:"learning",live:true},
+ {name:"Futurekul",logo:"fk.png",url:"https://futurekul.pwnexus.eu.cc/#/batch/2071",type:"learning",live:true}
 ];
 
 let filter="all";
@@ -465,10 +475,12 @@ function renderPlatforms(){
 
   const card=document.createElement("div");
   card.className="platform";
+
   const img=document.createElement("img");
   img.className="logo";
   img.src="./"+p.logo;
   img.alt=p.name;
+
   const fallback=document.createElement("div");
   fallback.className="fallback";
   fallback.textContent=p.name.slice(0,2).toUpperCase();
@@ -479,27 +491,49 @@ function renderPlatforms(){
   h.textContent=p.name;
   card.appendChild(h);
 
+  if(p.live){
+   const status=document.createElement("div");
+   status.className="live-status";
+   const dot=document.createElement("span");
+   dot.className="live-dot";
+   const label=document.createElement("span");
+   label.textContent="LIVE NOW";
+   status.append(dot,label);
+   card.appendChild(status);
+  }else{
+   const status=document.createElement("div");
+   status.className="coming-status";
+   status.textContent="COMING SOON";
+   card.appendChild(status);
+  }
+
   const desc=document.createElement("p");
   desc.textContent=p.type==="exam"?"Exam Preparation":"Learning Platform";
   card.appendChild(desc);
 
-  const a=document.createElement("a");
-  a.href=p.url;
-  a.target="_blank";
-  a.rel="noopener";
-  a.textContent=p.popup?"Start Mission":"Explore Platform";
-
-  a.onclick=(event)=>{
-   if(p.popup){
-    event.preventDefault();
-    openSelectionMission();
-   }else{
-    visits++;
-    localStorage.setItem("msVisitCount",visits);
-    updateStats();
-   }
-  };
-  card.appendChild(a);
+  if(p.live){
+   const a=document.createElement("a");
+   a.href=p.url;
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   a.textContent=p.popup?"Start Mission":"Explore Platform";
+   a.onclick=(event)=>{
+    if(p.popup){
+     event.preventDefault();
+     openSelectionMission();
+    }else{
+     visits++;
+     localStorage.setItem("msVisitCount",visits);
+     updateStats();
+    }
+   };
+   card.appendChild(a);
+  }else{
+   const coming=document.createElement("span");
+   coming.className="coming-btn";
+   coming.textContent="Coming Soon";
+   card.appendChild(coming);
+  }
 
   const fav=document.createElement("button");
   fav.className="favorite";
@@ -516,7 +550,7 @@ function renderPlatforms(){
  });
 }
 
-/* SELECTION WAY POPUP ACTIONS */
+/* SELECTION WAY POPUP */
 function openSelectionMission(){
  document.getElementById("selectionMission").classList.remove("hidden");
  document.body.style.overflow="hidden";
@@ -535,8 +569,8 @@ function startSelectionWay(){
  visits++;
  localStorage.setItem("msVisitCount",visits);
  updateStats();
- closeMission();
  window.open("https://delta-verse.xyz/selectionway","_blank","noopener,noreferrer");
+ closeMission();
 }
 
 document.addEventListener("keydown",event=>{
