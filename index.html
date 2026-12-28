@@ -8,343 +8,403 @@
 <title>MISSION SELECTION 🎯</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#071329;--card:#122342;--text:#edf4ff;--muted:#9db0ce;--border:#29456d}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-body.light{--bg:#edf4ff;--card:#fff;--text:#122342;--muted:#526783;--border:#cad8ed}
+:root{
+ --bg:#071329;--panel:#101f3b;--panel2:#14294a;
+ --text:#f3f7ff;--muted:#9eafca;--blue:#69b5ff;
+ --cyan:#36d6ff;--gold:#f5c45c;--green:#20f080;
+ --border:rgba(105,181,255,.22);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+body.light{
+ --bg:#edf4ff;--panel:#fff;--panel2:#f3f7ff;
+ --text:#14233d;--muted:#60718c;--border:#cbdcf5;
+}
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:17px 4%;background:#071329ed;border-bottom:1px solid var(--border)}
-.brand{font-size:19px;font-weight:bold}
-.sub{font-size:13px;color:var(--muted);margin-top:5px}
-.navbtn{border:1px solid var(--border);border-radius:15px;padding:12px 17px;background:var(--card);color:var(--text);font-size:22px}
-main{width:min(1150px,94%);margin:32px auto}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:25px;padding:28px;margin-bottom:24px}
-h1{font-size:clamp(27px,5vw,43px);margin:20px 0}
-h2{margin-bottom:16px}
-p{line-height:1.8;color:var(--muted)}
-button.primary{background:linear-gradient(110deg,#168eea,#28d5e8);color:white;border:0;border-radius:14px;padding:14px 20px;font-weight:bold}
-button.secondary{background:#263d62;color:white;border:1px solid #49668d;border-radius:14px;padding:14px 20px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin:12px 0}
-.tag{display:inline-block;background:#123e60;color:#6be3ff;border:1px solid #27648d;padding:12px 18px;border-radius:30px;letter-spacing:3px;font-size:12px}
-.error{color:#ff7373;margin-top:12px}
-
-/* QUIZ */
-.quiz-wrap{max-width:760px;margin:35px auto}
-.quiz-card{background:linear-gradient(145deg,#12284b,#101b39);border:1px solid #31527d;border-radius:27px;padding:26px;box-shadow:0 15px 50px #0004}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.quiz-count{color:#6ee3ff;font-weight:bold}
-.quiz-score{background:#19365d;padding:9px 14px;border-radius:20px;color:#ffdf86}
-.progress-bg{height:9px;background:#263a5b;border-radius:20px;overflow:hidden;margin:23px 0}
-.progress-fill{height:100%;width:10%;background:linear-gradient(90deg,#168eea,#42e4ff);border-radius:20px;transition:.3s}
-.question-number{color:#64dfff;font-size:14px;letter-spacing:2px;margin-bottom:14px}
-.question-text{font-size:clamp(20px,4vw,27px);line-height:1.5;margin-bottom:22px}
-.quiz-option{display:flex;align-items:center;gap:12px;background:#192f52;border:1px solid #34547c;border-radius:14px;padding:15px;margin:12px 0;cursor:pointer}
-.quiz-option:hover{border-color:#43d9ff;background:#203d66}
-.quiz-option.selected{border:2px solid #36d6ff;background:#174568}
-.option-letter{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#29466d;color:#8ceaff;font-weight:bold}
-.quiz-option.selected .option-letter{background:#24bce8;color:#071329}
-.quiz-option input{display:none}
-.quiz-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:25px}
-.quiz-actions button{min-width:120px}
-.quiz-result{text-align:center;padding:15px 0}
-.result-score{font-size:55px;font-weight:900;color:#6ce4ff;margin:15px}
-.result-pass{color:#63e6a2}
-.result-fail{color:#ff8585}
-
-/* DASHBOARD */
-.hero{background:linear-gradient(130deg,#132b52,#192b50);border:1px solid #285187;border-radius:32px;padding:34px;margin-bottom:30px;position:relative;overflow:hidden}
-.hero:after{content:"🎯";position:absolute;right:35px;top:40px;font-size:95px;opacity:.12}
-.hero p{font-size:18px;max-width:750px;margin-bottom:22px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-
-/* NEW YEAR */
-.newyear{position:relative;overflow:hidden;padding:35px 20px;margin:30px 0;border-radius:32px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),linear-gradient(135deg,#070707,#15100a 55%,#211606);border:2px solid #d6a72d;box-shadow:0 0 15px #e9b52c66,0 0 40px #ffb52c33}
-.newyear:before{content:"";position:absolute;inset:-100%;background:conic-gradient(transparent,#ffd34b22,transparent,#ff9f3233,transparent);animation:orbit 12s linear infinite}
-.newyear:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#ffcf48 1px,transparent 2px);background-size:75px 75px,110px 110px;animation:stars 8s linear infinite;opacity:.6}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes stars{to{background-position:75px 150px,-110px 110px}}
-.ny-inner{position:relative;z-index:3}
-.ny-label{color:#f7d46a;letter-spacing:5px;font-size:clamp(10px,2vw,15px);font-weight:bold}
-.ny-title{margin:22px 0 0;font-size:clamp(25px,5vw,43px);color:#fff4c7;text-shadow:0 0 12px #ffcc66,0 0 30px #ffad32;font-weight:900;font-style:italic}
-.ny-year{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1.5vw,17px);font-size:clamp(70px,15vw,125px);font-weight:900;line-height:1.25;margin:10px auto}
-.ny-digit{background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);color:transparent;background-clip:text;-webkit-background-clip:text}
-.ny-clock{width:clamp(85px,17vw,145px);height:clamp(85px,17vw,145px);flex-shrink:0;position:relative;border-radius:50%;background:#111;border:8px solid #d99d20;box-shadow:0 0 0 3px #ffdf6b,0 0 18px 5px #ffc83d;animation:watchGlow 2s ease-in-out infinite alternate}
-@keyframes watchGlow{to{box-shadow:0 0 0 4px #fff0a0,0 0 27px 9px #ffca43}}
-.clock-number{position:absolute;color:#ffe8a0;font-size:11px;font-weight:bold}
-.clock-12{top:8%;left:50%;transform:translateX(-50%)}
-.clock-3{right:8%;top:50%;transform:translateY(-50%)}
-.clock-6{bottom:8%;left:50%;transform:translateX(-50%)}
-.clock-9{left:8%;top:50%;transform:translateY(-50%)}
-.clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:8px}
-.clock-hour{width:4px;height:25%;background:#e6a91c;animation:hourMove 43200s linear infinite}
-.clock-minute{width:3px;height:34%;background:#ffdb65;animation:minuteMove 3600s linear infinite}
-.clock-second{width:2px;height:39%;background:#ff5656;animation:secondMove 60s steps(60) infinite}
-.clock-center{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffe477;left:50%;top:50%;transform:translate(-50%,-50%)}
-@keyframes hourMove{to{transform:translateX(-50%) rotate(360deg)}}
-@keyframes minuteMove{to{transform:translateX(-50%) rotate(360deg)}}
-@keyframes secondMove{to{transform:translateX(-50%) rotate(360deg)}}
-.ny-desc{max-width:700px;margin:12px auto 24px;color:#ffe8bd}
-.countdown{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap;margin:25px auto;max-width:520px}
-.timebox{flex:1;min-width:0;padding:15px 7px;background:#11100d;border:1px solid #d69b42;border-radius:17px}
-.timebox strong{display:block;font-size:clamp(19px,4vw,29px);color:#ffe49a}
-.timebox small{display:block;margin-top:8px;color:#cbbd9d;font-size:10px}
-.ny-footer{color:#ffe09a;letter-spacing:4px;font-size:13px}
-.firework{position:absolute;width:5px;height:5px;border-radius:50%;z-index:2;animation:firework 2.8s ease-out infinite}
-.firework:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 -45px #ffcf4a,32px -32px #ff754a,45px 0 #fff1a0,32px 32px #48dfff,0 45px #ffcf4a,-32px 32px #ff754a,-45px 0 #fff1a0,-32px -32px #48dfff}
-.fw1{left:18%;top:30%}
-.fw2{right:18%;top:35%;animation-delay:1s}
-.fw3{left:50%;top:65%;animation-delay:1.8s}
-@keyframes firework{0%{opacity:0;transform:scale(.05)}15%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
-.spark{position:absolute;color:#ffe18c;z-index:2;animation:twinkle 2s infinite alternate}
-@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
-
-/* PLATFORM CARDS */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:23px;padding:23px}
-.stat strong{display:block;font-size:32px;margin-top:8px}
-.stat span{color:var(--muted);font-size:13px}
-.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.platform{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;text-align:center;transition:.25s;position:relative}
+#stars{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:
+ radial-gradient(2px 2px at 20% 30%,#fff8,transparent),
+ radial-gradient(1px 1px at 70% 20%,#fff9,transparent),
+ radial-gradient(2px 2px at 80% 70%,#69b5ff88,transparent),
+ radial-gradient(1px 1px at 40% 80%,#fff9,transparent);
+ background-size:190px 190px;
+ animation:starMove 35s linear infinite;
+}
+@keyframes starMove{to{background-position:190px 190px}}
+header{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:13px 5%;
+ background:#071329eF;border-bottom:1px solid #69b5ff33;
+ backdrop-filter:blur(15px);
+}
+.logo{font-size:19px;font-weight:900;color:var(--cyan)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.small-btn,.primary,.secondary{
+ border:0;border-radius:12px;padding:11px 16px;font-weight:800;
+}
+.small-btn{background:#1b3153;color:white;border:1px solid #69b5ff55}
+.primary{
+ color:#071329;background:linear-gradient(120deg,var(--cyan),var(--blue));
+ box-shadow:0 5px 22px #36d6ff33;
+}
+.secondary{background:#263a5c;color:white}
+main{width:min(1150px,92%);margin:auto;padding:25px 0 60px}
+.hero{
+ text-align:center;padding:36px 15px 28px;
+}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0;
+ background:linear-gradient(90deg,var(--cyan),#fff,var(--gold));
+ color:transparent;background-clip:text;
+}
+.hero p{color:var(--muted);line-height:1.6}
+.tag{
+ display:inline-block;padding:7px 13px;border-radius:30px;
+ background:#12385a;color:#8fe4ff;font-size:11px;
+ letter-spacing:2px;font-weight:900;
+}
+.section-title{font-size:23px;margin:25px 0 15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:20px;padding:20px;
+ box-shadow:0 10px 35px #0002;
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.platform{
+ position:relative;text-align:center;padding:22px 15px;
+ min-height:220px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:10px;
+ transition:.25s;
+}
 .platform:hover{transform:translateY(-5px);border-color:var(--cyan)}
-.logo{width:72px;height:72px;object-fit:contain;background:white;border-radius:17px;padding:7px;margin:0 auto 14px;display:block}
-.fallback{display:none;width:72px;height:72px;border-radius:17px;background:#1d416c;align-items:center;justify-content:center;margin:0 auto 14px;font-weight:bold;font-size:23px}
-.platform h3{margin-bottom:9px}
-.platform p{font-size:13px;margin-bottom:15px}
-.platform a,.platform .coming-btn{display:inline-block;text-decoration:none;background:linear-gradient(110deg,#168eea,#28cbdc);color:white;padding:11px 17px;border-radius:12px;font-weight:bold;border:0}
-.favorite{background:none;border:0;color:#ffdb56;font-size:23px;margin-left:12px}
-.search{margin:15px 0}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
-.goal-item{display:block;padding:12px;margin-top:9px;background:#1b3153;border-radius:10px;color:white}
+.platform img{
+ width:68px;height:68px;object-fit:contain;
+ border-radius:15px;background:#fff;padding:5px;
+}
+.platform h3{margin:3px 0;font-size:18px}
+.platform p{margin:0;color:var(--muted);font-size:12px}
+.platform-status{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:6px 11px;border-radius:30px;
+ background:#103b2b;color:#8bffc0;
+ font-size:10px;font-weight:900;letter-spacing:1px;
+}
+.live-dot{
+ width:8px;height:8px;border-radius:50%;
+ background:#20f080;
+ box-shadow:0 0 6px #20f080,0 0 13px #20f080;
+ animation:liveBlink 1s infinite alternate;
+}
+@keyframes liveBlink{
+ from{opacity:.35;box-shadow:0 0 3px #20f080}
+ to{opacity:1;box-shadow:0 0 7px #20f080,0 0 17px #20f080}
+}
+.coming-status{background:#44351a;color:#ffdb8a}
+.platform-btn{
+ width:100%;max-width:190px;padding:10px;
+ border:0;border-radius:10px;
+ color:#06172a;background:linear-gradient(110deg,var(--cyan),var(--blue));
+ font-weight:900;
+}
+.platform-btn:active{transform:scale(.97)}
+.coming-btn{background:#35415a;color:#c4cee0}
+.toolbar{
+ display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;
+}
+.toolbar input{
+ flex:1;min-width:190px;background:var(--panel);
+ border:1px solid var(--border);border-radius:12px;
+ color:var(--text);padding:13px;outline:none;
+}
+.filter-btn{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);padding:10px 14px;border-radius:10px;
+}
+.filter-btn.active{background:#17618b;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--cyan);margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.goal-row{display:flex;gap:10px;flex-wrap:wrap}
+.goal-row input{
+ flex:1;min-width:150px;padding:12px;border-radius:10px;
+ border:1px solid var(--border);background:var(--panel2);color:var(--text)
+}
+.goal-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:12px;margin-top:8px;
+ background:var(--panel2);border-radius:10px;
+}
+.goal-item label{display:flex;gap:8px;align-items:center}
+.goal-item.done span{text-decoration:line-through;opacity:.5}
 
-/* GREEN LIVE DOT */
-.live-status{display:flex;align-items:center;justify-content:center;gap:8px;color:#65f59a;font-size:12px;font-weight:bold;letter-spacing:1.5px;margin:0 0 14px}
-.live-dot{width:10px;height:10px;background:#20f477;border-radius:50%;display:inline-block;box-shadow:0 0 7px #20f477,0 0 16px #20f477;animation:liveBlink 1.2s ease-in-out infinite}
-@keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 5px #20f477,0 0 13px #20f477;transform:scale(1)}50%{opacity:.35;box-shadow:0 0 2px #20f477;transform:scale(.75)}}
-.coming-status{display:inline-block;color:#ffc96b;background:#49351a;border:1px solid #8b672d;padding:7px 13px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
-.coming-btn{background:#34415a!important;color:#b9c5d6!important;cursor:not-allowed}
+/* Selection popup */
+.selection-overlay{
+ position:fixed;inset:0;z-index:9999;
+ display:grid;place-items:center;
+ background:rgba(1,7,20,.94);padding:20px;
+ backdrop-filter:blur(12px);
+}
+.selection-box{
+ width:min(480px,100%);text-align:center;
+ padding:35px 23px;border-radius:25px;
+ background:linear-gradient(145deg,#10294b,#071329);
+ border:1px solid var(--cyan);
+ box-shadow:0 0 35px #36d6ff44,0 0 90px #36d6ff19;
+ animation:popupIn .35s ease;
+}
+@keyframes popupIn{
+ from{opacity:0;transform:scale(.85) translateY(15px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+.selection-box h1{
+ font-size:clamp(25px,6vw,36px);
+ color:#fff;margin:20px 0 10px;
+ text-shadow:0 0 18px #36d6ff88;
+}
+.selection-box p{color:#b9cbe5;line-height:1.6}
+.selection-box .primary{width:100%;margin-top:20px;padding:15px}
+.selection-box .secondary{margin-top:12px;width:100%}
+.selection-box .popup-logo{font-size:48px}
 
-/* SELECTION WAY POPUP */
-.mission-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,8,22,.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px}
-.mission-popup{width:min(460px,100%);position:relative;text-align:center;padding:38px 25px;border-radius:28px;border:1px solid #36d6ff;background:radial-gradient(circle at 50% 0%,#174c79,#101c38 65%,#081326);box-shadow:0 0 35px #24caff44,0 20px 80px #0009;animation:missionEnter .35s ease}
-@keyframes missionEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-.mission-close{position:absolute;right:15px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid #45658a;background:#172d4c;color:white;font-size:22px}
-.mission-symbol{font-size:55px;margin:12px 0}
-.mission-kicker{font-size:11px;letter-spacing:4px;color:#65ddff;font-weight:bold}
-.mission-popup h2{font-size:clamp(25px,6vw,34px);color:#fff;margin:15px 0}
-.mission-popup p{font-size:14px;margin:0 auto 25px;max-width:330px}
-.mission-line{height:2px;width:75%;margin:20px auto;background:linear-gradient(90deg,transparent,#36dfff,transparent)}
-.mission-start{width:100%;font-size:16px;letter-spacing:1px;padding:17px!important;box-shadow:0 0 22px #25b9ff55}
-.mission-foot{margin-top:18px;color:#7699c1;font-size:10px;letter-spacing:3px}
-
-@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}.stats{gap:12px}.stat{padding:17px}}
-@media(max-width:430px){.platform-grid{grid-template-columns:1fr}.countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}.timebox strong{font-size:20px}.quiz-card{padding:19px}.ny-year{gap:3px}.ny-clock{width:76px;height:76px}}
+/* Quiz */
+.quiz-wrap{max-width:700px;margin:25px auto}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.progress{height:8px;background:#243653;border-radius:20px;overflow:hidden;margin:15px 0 25px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0;transition:.3s}
+.question{font-size:21px;line-height:1.5;margin:15px 0 20px}
+.option{
+ display:block;width:100%;text-align:left;margin:10px 0;
+ padding:14px;border-radius:12px;
+ border:1px solid var(--border);background:var(--panel2);
+ color:var(--text);
+}
+.option.selected{border:2px solid var(--cyan);background:#16456a}
+.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.quiz-actions button{flex:1}
+.result{text-align:center;padding:20px}
+.result h2{color:var(--cyan)}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.firework{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:var(--gold);box-shadow:0 0 9px var(--gold);
+ animation:explode 1.8s ease-out forwards;
+}
+@keyframes explode{
+ 0%{transform:translate(0,0) scale(.4);opacity:1}
+ 100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+.newyear{
+ position:relative;overflow:hidden;text-align:center;
+ padding:22px;border:1px solid #f5c45c88;
+ background:linear-gradient(120deg,#35264b,#10284b,#392746);
+ border-radius:20px;margin:10px 0 25px;
+}
+.newyear h2{color:#ffe19a;font-size:28px;margin:8px}
+.newyear p{color:#ffdfaa;margin:6px}
+.countdown{font-size:13px;color:#fff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px}
+@media(max-width:760px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+ header{padding:12px 4%}
+ .logo{font-size:15px}
+ .small-btn{padding:9px;font-size:12px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .platform{padding:15px 8px;min-height:205px}
+ .platform img{width:55px;height:55px}
+ .platform h3{font-size:14px}
+ .platform-btn{font-size:11px;padding:9px}
+ .card{padding:15px}
+}
 </style>
 </head>
+
 <body>
+<div id="stars"></div>
+<div id="fireworks"></div>
 
-<section id="ownerPage" class="hidden">
-<main style="max-width:480px;padding-top:50px">
-<div class="panel">
-<div class="tag">PRIVATE OWNER ACCESS</div>
-<h1>👑 Owner Login</h1>
-<p>Enter your secret PIN to access the dashboard.</p>
-<input id="ownerPin" type="password" placeholder="Enter Owner PIN">
-<button class="primary" onclick="ownerLogin()">Unlock Dashboard 🔐</button>
-<p id="ownerError" class="error"></p>
-</div>
-</main>
-</section>
-
-<section id="quizPage" class="hidden">
-<main class="quiz-wrap">
-<div class="quiz-card">
-<div class="tag">MISSION SELECTION • CURRENT AFFAIRS TEST</div>
-<h1 style="font-size:30px">🎯 Welcome, Challenger!</h1>
-<p>BRICS, ISRO, Awards, Sports, Olympics और International Organisations पर आधारित अपना Knowledge Test दो!</p>
-<div id="quizPlaying">
-<div class="quiz-top">
-<span class="quiz-count" id="questionCounter">QUESTION 1 / 10</span>
-<span class="quiz-score">🎯 10 Questions</span>
-</div>
-<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
-<div class="question-number" id="questionNumber">QUESTION 01</div>
-<h2 class="question-text" id="questionText"></h2>
-<div id="optionsArea"></div>
-<div class="quiz-actions">
-<button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
-</div>
-<p id="quizWarning" class="error"></p>
-</div>
-<div id="quizResult" class="quiz-result hidden"></div>
-</div>
-</main>
-</section>
-
-<section id="dashboard" class="hidden">
 <header>
-<div>
-<div class="brand">MISSION SELECTION 🎯</div>
-<div class="sub">MISSION SELECTION / Dashboard</div>
-</div>
-<button class="navbtn" onclick="toggleTheme()">🌙</button>
+ <div class="logo">🎯 MISSION SELECTION</div>
+ <div class="header-actions">
+  <button class="small-btn" onclick="toggleTheme()">🌗 Theme</button>
+ </div>
 </header>
 
 <main>
-<section class="hero">
-<div class="tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
-<h1>MISSION <span style="color:#4bc9ff">SELECTION</span> 🎯</h1>
-<p>Welcome to your learning universe. Explore multiple educational platforms, discover learning opportunities and move closer to your goals.</p>
-<div class="hero-actions">
-<button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">🚀 Explore Platforms</button>
-<button class="secondary" onclick="document.getElementById('goals').scrollIntoView({behavior:'smooth'})">🎯 My Study Goals</button>
-</div>
+
+<!-- Owner Login -->
+<section id="ownerLogin" class="card hidden">
+ <div class="hero">
+  <span class="tag">OWNER ACCESS</span>
+  <h1>OWNER LOGIN 🔐</h1>
+  <p>Enter your owner PIN to open the dashboard.</p>
+  <input id="ownerPin" type="password" placeholder="Enter Owner PIN"
+   style="padding:13px;border-radius:10px;border:1px solid #69b5ff;background:#14294a;color:white;width:100%;max-width:300px">
+  <br><br>
+  <button class="primary" onclick="checkOwner()">LOGIN</button>
+  <p id="ownerError"></p>
+ </div>
 </section>
 
-<section id="newYearBanner" class="newyear">
-<span class="firework fw1"></span><span class="firework fw2"></span><span class="firework fw3"></span>
-<span class="spark" style="top:30px;left:25px;font-size:28px">✦</span>
-<span class="spark" style="top:60px;right:40px;font-size:22px">✧</span>
-<span class="spark" style="bottom:30px;left:45px;font-size:25px">✧</span>
-<span class="spark" style="bottom:30px;right:35px;font-size:28px">✦</span>
-<div class="ny-inner">
-<div class="ny-label">✦ A NEW BEGINNING • A NEW DREAM ✦</div>
-<div class="ny-title">IN ADVANCE</div>
-<div class="ny-year">
-<span class="ny-digit">2</span>
-<div class="ny-clock">
-<span class="clock-number clock-12">XII</span>
-<span class="clock-number clock-3">III</span>
-<span class="clock-number clock-6">VI</span>
-<span class="clock-number clock-9">IX</span>
-<span class="clock-hand clock-hour"></span>
-<span class="clock-hand clock-minute"></span>
-<span class="clock-hand clock-second"></span>
-<span class="clock-center"></span>
-</div>
-<span class="ny-digit">27</span>
-</div>
-<div class="ny-title">HAPPY NEW YEAR</div>
-<p class="ny-desc">May this New Year bring new hopes, bigger dreams and endless opportunities. Keep learning, keep growing and make every moment count!</p>
-<div class="countdown">
-<div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
-<div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
-<div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
-<div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
-</div>
-<div class="ny-footer">✧ DREAM • BELIEVE • ACHIEVE ✧</div>
-</div>
+<!-- Quiz Screen -->
+<section id="quizScreen" class="hidden">
+ <div class="hero">
+  <span class="tag">MISSION ENTRY TEST</span>
+  <h1>YOUR MISSION STARTS HERE 🎯</h1>
+  <p>Dashboard unlock करने के लिए 10 सवालों का जवाब दो।</p>
+ </div>
+ <div class="card quiz-wrap">
+  <div id="quizContent"></div>
+ </div>
 </section>
 
-<section class="stats">
-<div class="stat">📚 <span>AVAILABLE PLATFORMS</span><strong>06</strong></div>
-<div class="stat">⭐ <span>MY FAVORITES</span><strong id="favoriteCount">00</strong></div>
-<div class="stat">🌐 <span>PLATFORM VISITS</span><strong id="visitCount">00</strong></div>
-<div class="stat">🎯 <span>GOALS COMPLETED</span><strong id="goalCount">00</strong></div>
+<!-- Dashboard -->
+<section id="dashboard" class="hidden">
+ <div class="hero">
+  <span class="tag">WELCOME TO YOUR LEARNING UNIVERSE</span>
+  <h1>MISSION SELECTION 🎯</h1>
+  <p>Choose your platform. Focus on your goal. Make your future.</p>
+ </div>
+
+ <section id="newYearBanner" class="newyear">
+  <div class="tag">SPECIAL CELEBRATION</div>
+  <h2>✨ HAPPY NEW YEAR 2027 ✨</h2>
+  <p>New Year • New Goals • New Mission</p>
+  <div class="countdown" id="countdown"></div>
+ </section>
+
+ <h2 class="section-title">🚀 Learning Platforms</h2>
+ <div class="toolbar">
+  <input id="searchInput" placeholder="🔍 Search platform..." oninput="renderPlatforms()">
+  <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn" data-filter="exam" onclick="setFilter('exam',this)">Exam</button>
+  <button class="filter-btn" data-filter="learning" onclick="setFilter('learning',this)">Learning</button>
+  <button class="filter-btn" data-filter="fav" onclick="setFilter('fav',this)">⭐ Favorites</button>
+ </div>
+
+ <div class="grid" id="platformGrid"></div>
+
+ <h2 class="section-title">📊 Your Activity</h2>
+ <div class="stats">
+  <div class="card stat"><strong id="visitCount">0</strong><span>Platform Visits</span></div>
+  <div class="card stat"><strong id="platformCount">6</strong><span>Platforms</span></div>
+  <div class="card stat"><strong id="goalCount">0</strong><span>Goals Done</span></div>
+ </div>
+
+ <h2 class="section-title">🎯 My Study Goals</h2>
+ <div class="card">
+  <div class="goal-row">
+   <input id="goalInput" placeholder="Write your study goal...">
+   <button class="primary" onclick="addGoal()">+ Add Goal</button>
+  </div>
+  <div id="goalList"></div>
+ </div>
 </section>
 
-<section id="platforms">
-<h2>🚀 Explore Learning Platforms</h2>
-<input class="search" id="search" placeholder="🔍 Search platforms..." oninput="renderPlatforms()">
-<div class="filters">
-<button onclick="setFilter('all')">All</button>
-<button onclick="setFilter('exam')">Exam Preparation</button>
-<button onclick="setFilter('learning')">Learning</button>
-<button onclick="setFilter('favorites')">⭐ Favorites</button>
-</div>
-<div class="platform-grid" id="platformGrid"></div>
-</section>
-
-<section class="panel" style="margin-top:30px" id="goals">
-<h2>🎯 My Study Goals</h2>
-<div id="goalText">Your study goals will appear here.</div>
-<button class="primary" onclick="addGoal()" style="margin-top:15px">＋ Add Study Goal</button>
-</section>
 </main>
-</section>
 
-<!-- SELECTION WAY POPUP -->
-<div id="selectionMission" class="mission-overlay hidden" onclick="closeMissionOutside(event)">
-<div class="mission-popup">
-<button class="mission-close" onclick="closeMission()" aria-label="Close">×</button>
-<div class="mission-kicker">MISSION SELECTION PRESENTS</div>
-<div class="mission-symbol">🎯</div>
-<h2>SELECTION WAY</h2>
-<div class="mission-line"></div>
-<p>Your next mission starts here. Get ready to learn, practice and move one step closer to your goal.</p>
-<button class="primary mission-start" onclick="startSelectionWay()">TAP TO START 🚀</button>
-<div class="mission-foot">DREAM • PREPARE • ACHIEVE</div>
-</div>
+<footer>MISSION SELECTION 🎯 | Learn • Practice • Achieve</footer>
+
+<!-- Universal Platform Popup -->
+<div id="selectionPopup" class="selection-overlay hidden">
+ <div class="selection-box">
+  <div class="popup-logo">🎯</div>
+  <div class="tag">YOUR NEXT MISSION</div>
+  <h1>MISSION SELECTION</h1>
+  <p id="popupDescription">Your selected platform is ready.</p>
+  <button class="primary" onclick="startSelectedPlatform()">TAP TO START 🚀</button>
+  <button class="secondary" onclick="closeSelectionPopup()">CLOSE</button>
+ </div>
 </div>
 
 <script>
-const OWNER_PIN="Radha";
-const ownerMode=new URLSearchParams(location.search).get("owner")==="1";
-
-/* QUESTION BANK */
-const questionBank=[
-{q:"BRICS समूह के मूल पाँच सदस्य देशों में कौन-सा देश शामिल नहीं था?",o:["भारत","ब्राजील","जापान","रूस"],a:2},
-{q:"BRICS का पहला औपचारिक शिखर सम्मेलन किस वर्ष हुआ था?",o:["2001","2009","2012","2015"],a:1},
-{q:"New Development Bank का मुख्यालय कहाँ है?",o:["नई दिल्ली","बीजिंग","शंघाई","मॉस्को"],a:2},
-{q:"BRICS में 'S' किस देश को दर्शाता है?",o:["स्पेन","सिंगापुर","दक्षिण अफ्रीका","स्वीडन"],a:2},
-{q:"BRICS का पहला शिखर सम्मेलन किस देश में आयोजित हुआ था?",o:["भारत","रूस","चीन","ब्राजील"],a:1},
-{q:"BRICS में 'B' किस देश को दर्शाता है?",o:["बेल्जियम","ब्राजील","बांग्लादेश","बुल्गारिया"],a:1},
-{q:"BRICS का उद्देश्य मुख्य रूप से किससे जुड़ा है?",o:["उभरती अर्थव्यवस्थाओं के बीच सहयोग","केवल खेल प्रतियोगिता","एकल मुद्रा लागू करना","सैन्य प्रशिक्षण"],a:0},
-{q:"BRICS में 'I' किस देश को दर्शाता है?",o:["इंडोनेशिया","ईरान","भारत","इराक"],a:2},
-{q:"ISRO का पूरा नाम क्या है?",o:["Indian Space Research Organisation","International Satellite Research Office","Indian Science Rocket Organisation","Institute of Space Research Operations"],a:0},
-{q:"ISRO का मुख्यालय कहाँ है?",o:["मुंबई","बेंगलुरु","हैदराबाद","नई दिल्ली"],a:1},
-{q:"Chandrayaan-3 ने चंद्रमा पर सफल सॉफ्ट लैंडिंग किस वर्ष की?",o:["2020","2021","2022","2023"],a:3},
-{q:"भारत के पहले चंद्र मिशन का नाम क्या था?",o:["Mangalyaan","Chandrayaan-1","Aditya-L1","Gaganyaan"],a:1},
-{q:"Aditya-L1 मिशन किसका अध्ययन करने के लिए भेजा गया?",o:["मंगल","सूर्य","शुक्र","बृहस्पति"],a:1},
-{q:"भारत का पहला मंगल मिशन किस नाम से जाना जाता है?",o:["Gaganyaan","Mangalyaan","Astrosat","Chandrayaan"],a:1},
-{q:"भारत के पहले उपग्रह का नाम क्या था?",o:["आर्यभट्ट","रोहिणी","भास्कर","इनसैट-1A"],a:0},
-{q:"Gaganyaan मिशन का मुख्य उद्देश्य क्या है?",o:["मानव अंतरिक्ष उड़ान क्षमता प्रदर्शित करना","समुद्र की गहराई मापना","मंगल पर रोवर भेजना","सूर्य का तापमान घटाना"],a:0},
-{q:"भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?",o:["पद्म श्री","पद्म भूषण","भारत रत्न","परम वीर चक्र"],a:2},
-{q:"नोबेल पुरस्कार की स्थापना किसके नाम पर हुई?",o:["अल्बर्ट आइंस्टीन","अल्फ्रेड नोबेल","आइज़ैक न्यूटन","मैरी क्यूरी"],a:1},
-{q:"ऑस्कर पुरस्कार मुख्य रूप से किस क्षेत्र से संबंधित हैं?",o:["सिनेमा","खेल","विज्ञान","साहित्य"],a:0},
-{q:"ग्रैमी पुरस्कार किस क्षेत्र में दिए जाते हैं?",o:["संगीत","खेल","चिकित्सा","पत्रकारिता"],a:0},
-{q:"पुलित्जर पुरस्कार मुख्य रूप से किससे संबंधित है?",o:["पत्रकारिता और साहित्य","खेल","अंतरिक्ष विज्ञान","कृषि"],a:0},
-{q:"ज्ञानपीठ पुरस्कार किस क्षेत्र में दिया जाता है?",o:["साहित्य","खेल","विज्ञान","संगीत"],a:0},
-{q:"दादासाहेब फाल्के पुरस्कार किस क्षेत्र का प्रमुख सम्मान है?",o:["भारतीय सिनेमा","क्रिकेट","चिकित्सा","पर्यावरण"],a:0},
-{q:"रेमन मैग्सेसे पुरस्कार किस देश के पूर्व राष्ट्रपति के नाम पर है?",o:["फिलीपींस","भारत","जापान","दक्षिण कोरिया"],a:0},
-{q:"क्रिकेट में एक टीम के मैदान पर कितने खिलाड़ी होते हैं?",o:["9","10","11","12"],a:2},
-{q:"फीफा विश्व कप किस खेल से संबंधित है?",o:["हॉकी","फुटबॉल","क्रिकेट","टेनिस"],a:1},
-{q:"थॉमस कप किस खेल की प्रतियोगिता है?",o:["बैडमिंटन","टेनिस","हॉकी","कबड्डी"],a:0},
-{q:"डेविस कप किस खेल से संबंधित है?",o:["फुटबॉल","टेनिस","क्रिकेट","बैडमिंटन"],a:1},
-{q:"रणजी ट्रॉफी किस खेल से संबंधित है?",o:["फुटबॉल","क्रिकेट","हॉकी","कबड्डी"],a:1},
-{q:"संतोष ट्रॉफी किस खेल से संबंधित है?",o:["फुटबॉल","क्रिकेट","बैडमिंटन","टेनिस"],a:0},
-{q:"विंबलडन किस खेल की प्रसिद्ध प्रतियोगिता है?",o:["टेनिस","हॉकी","गोल्फ","क्रिकेट"],a:0},
-{q:"मेजर ध्यानचंद किस खेल से जुड़े थे?",o:["क्रिकेट","हॉकी","फुटबॉल","टेनिस"],a:1},
-{q:"आधुनिक ओलंपिक खेल पहली बार किस वर्ष आयोजित हुए?",o:["1888","1896","1900","1920"],a:1},
-{q:"पहले आधुनिक ओलंपिक खेल किस शहर में हुए?",o:["पेरिस","लंदन","एथेंस","रोम"],a:2},
-{q:"ओलंपिक के प्रतीक में कितने छल्ले होते हैं?",o:["चार","पाँच","छह","सात"],a:1},
-{q:"2024 ग्रीष्मकालीन ओलंपिक किस शहर में आयोजित हुए?",o:["टोक्यो","पेरिस","लॉस एंजिलिस","ब्रिस्बेन"],a:1},
-{q:"2028 ग्रीष्मकालीन ओलंपिक किस शहर में आयोजित होने हैं?",o:["लॉस एंजिलिस","पेरिस","रोम","टोक्यो"],a:0},
-{q:"2032 ग्रीष्मकालीन ओलंपिक की मेजबानी कौन-सा शहर करेगा?",o:["ब्रिस्बेन","सिडनी","मेलबर्न","ऑकलैंड"],a:0},
-{q:"ओलंपिक खेलों का आयोजन सामान्यतः कितने वर्षों में होता है?",o:["2 वर्ष","3 वर्ष","4 वर्ष","5 वर्ष"],a:2},
-{q:"ओलंपिक ध्वज की पृष्ठभूमि का रंग क्या है?",o:["नीला","सफेद","हरा","पीला"],a:1},
-{q:"शीतकालीन ओलंपिक में मुख्य रूप से किस प्रकार के खेल होते हैं?",o:["बर्फ और हिम से जुड़े खेल","केवल तैराकी","केवल क्रिकेट","केवल फुटबॉल"],a:0},
-{q:"संयुक्त राष्ट्र संघ (UN) की स्थापना किस वर्ष हुई?",o:["1919","1945","1950","1960"],a:1},
-{q:"संयुक्त राष्ट्र संघ का मुख्यालय कहाँ है?",o:["लंदन","पेरिस","न्यूयॉर्क","जिनेवा"],a:2},
-{q:"WHO का पूरा नाम क्या है?",o:["World Health Organization","World History Office","World Human Organisation","World Housing Organization"],a:0},
-{q:"UNESCO मुख्य रूप से किन क्षेत्रों में काम करता है?",o:["शिक्षा, विज्ञान और संस्कृति","केवल खेल","केवल व्यापार","केवल रक्षा"],a:0},
-{q:"UNICEF मुख्य रूप से किसके कल्याण के लिए काम करता है?",o:["बच्चों","केवल खिलाड़ियों","केवल किसानों","केवल व्यापारियों"],a:0},
-{q:"अंतरराष्ट्रीय मुद्रा कोष का संक्षिप्त नाम क्या है?",o:["IMF","WHO","WTO","ILO"],a:0},
-{q:"विश्व व्यापार संगठन का संक्षिप्त नाम क्या है?",o:["WTO","WHO","UNHCR","UNDP"],a:0},
-{q:"अंतरराष्ट्रीय न्यायालय कहाँ स्थित है?",o:["हेग","न्यूयॉर्क","टोक्यो","नई दिल्ली"],a:0},
-{q:"FAO का मुख्य कार्य किस क्षेत्र से जुड़ा है?",o:["खाद्य और कृषि","अंतरिक्ष","खेल","सिनेमा"],a:0},
-{q:"ILO किस विषय से संबंधित है?",o:["श्रम और कामगारों के अधिकार","पर्यावरण","अंतरिक्ष","पर्यटन"],a:0},
-{q:"विश्व बैंक का मुख्यालय कहाँ है?",o:["वॉशिंगटन डी.सी.","लंदन","पेरिस","जिनेवा"],a:0},
-{q:"G20 मुख्य रूप से किससे संबंधित मंच है?",o:["वैश्विक आर्थिक सहयोग","केवल खेल आयोजन","केवल सैन्य अभ्यास","केवल शिक्षा परीक्षा"],a:0},
-{q:"COP सम्मेलन मुख्य रूप से किस विषय पर चर्चा करता है?",o:["जलवायु परिवर्तन","अंतरिक्ष यात्रा","क्रिकेट","फिल्म उद्योग"],a:0},
-{q:"विश्व आर्थिक मंच की वार्षिक बैठक सामान्यतः कहाँ आयोजित होती है?",o:["दावोस","टोक्यो","दिल्ली","काहिरा"],a:0},
-{q:"ASEAN का मुख्यालय कहाँ है?",o:["जकार्ता","बीजिंग","नई दिल्ली","सियोल"],a:0},
-{q:"सार्क (SAARC) का सचिवालय कहाँ स्थित है?",o:["काठमांडू","ढाका","नई दिल्ली","कोलंबो"],a:0}
+/* Platform details */
+const platforms=[
+ {name:"Physics Wallah",logo:"pw.png",url:"https://web.pwmarco.xyz/study/batches",type:"exam"},
+ {name:"RWA",logo:"rwa.png",url:"https://rwa.spidyuniverse.in/",type:"exam"},
+ {name:"Vidyagram",logo:"vg.png",url:"",type:"learning"},
+ {name:"Selection Way",logo:"sw.png",url:"https://delta-verse.xyz/selectionway",type:"exam"},
+ {name:"Eduteria",logo:"edu.png",url:"https://eduteria.pages.dev/",type:"learning"},
+ {name:"Futurekul",logo:"fk.png",url:"https://futurekul.pwnexus.eu.cc/#/batch/2071",type:"learning"}
 ];
 
-let quizQuestions=[],currentQuestion=0,answers=[];
+let currentFilter="all";
+let selectedPlatform=null;
+let visits=Number(localStorage.getItem("msVisitCount")||0);
+let favorites=JSON.parse(localStorage.getItem("msFavorites")||"[]");
+let goals=JSON.parse(localStorage.getItem("msGoals")||"[]");
+
+/* Owner access */
+const ownerMode=new URLSearchParams(location.search).has("owner");
+if(ownerMode){
+ document.getElementById("ownerLogin").classList.remove("hidden");
+}else{
+ startVisitorFlow();
+}
+function checkOwner(){
+ const pin=document.getElementById("ownerPin").value;
+ if(pin==="Radha"){
+  document.getElementById("ownerLogin").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  renderAll();
+ }else{
+  document.getElementById("ownerError").textContent="Incorrect PIN. Try again.";
+  document.getElementById("ownerError").style.color="#ff7777";
+ }
+}
+
+/* Quiz bank */
+const questionBank=[
+ {q:"BRICS में 2024 में कौन-सा देश नया सदस्य बना?",o:["Egypt","Japan","Canada","Germany"],a:0},
+ {q:"ISRO का मुख्यालय कहाँ है?",o:["Mumbai","Bengaluru","Delhi","Hyderabad"],a:1},
+ {q:"Chandrayaan-3 ने चंद्रमा पर सफल लैंडिंग कब की?",o:["23 August 2023","15 August 2022","5 May 2023","2 October 2023"],a:0},
+ {q:"भारत का पहला सूर्य मिशन कौन-सा है?",o:["Mangalyaan","Aditya-L1","Chandrayaan-2","Gaganyaan"],a:1},
+ {q:"2024 Summer Olympics किस शहर में हुए?",o:["Tokyo","Paris","London","Rome"],a:1},
+ {q:"संयुक्त राष्ट्र की स्थापना किस वर्ष हुई?",o:["1945","1950","1939","1962"],a:0},
+ {q:"भारत का राष्ट्रीय विज्ञान दिवस कब मनाया जाता है?",o:["28 February","15 August","5 June","14 November"],a:0},
+ {q:"विश्व पर्यावरण दिवस कब मनाया जाता है?",o:["5 June","22 April","1 May","10 December"],a:0},
+ {q:"भारत की राजधानी क्या है?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1},
+ {q:"भारतीय संविधान कब लागू हुआ?",o:["15 August 1947","26 January 1950","2 October 1949","26 November 1949"],a:1},
+ {q:"भारत के पहले राष्ट्रपति कौन थे?",o:["Dr Rajendra Prasad","Jawaharlal Nehru","Sardar Patel","Dr APJ Abdul Kalam"],a:0},
+ {q:"ISRO की स्थापना किस वर्ष हुई?",o:["1969","1975","1982","1956"],a:0},
+ {q:"ओलंपिक के प्रतीक में कितने छल्ले होते हैं?",o:["4","5","6","7"],a:1},
+ {q:"भारत का राष्ट्रीय पशु कौन है?",o:["Lion","Tiger","Elephant","Leopard"],a:1},
+ {q:"विश्व स्वास्थ्य संगठन का मुख्यालय कहाँ है?",o:["Geneva","Paris","New York","London"],a:0},
+ {q:"भारत में शिक्षक दिवस कब मनाया जाता है?",o:["5 September","14 November","2 October","26 January"],a:0},
+ {q:"भारत का सबसे बड़ा राज्य क्षेत्रफल के अनुसार कौन-सा है?",o:["Uttar Pradesh","Rajasthan","Madhya Pradesh","Maharashtra"],a:1},
+ {q:"किस ग्रह को लाल ग्रह कहा जाता है?",o:["Venus","Mars","Jupiter","Saturn"],a:1},
+ {q:"पृथ्वी का प्राकृतिक उपग्रह कौन है?",o:["Sun","Moon","Mars","Venus"],a:1},
+ {q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["Bankim Chandra","Rabindranath Tagore","Premchand","Sarojini Naidu"],a:1},
+ {q:"G20 Summit 2023 की मेजबानी किस देश ने की?",o:["India","Brazil","Japan","Italy"],a:0},
+ {q:"भारत में गणतंत्र दिवस कब मनाया जाता है?",o:["15 August","26 January","2 October","14 April"],a:1},
+ {q:"कंप्यूटर का मस्तिष्क किसे कहा जाता है?",o:["Monitor","CPU","Keyboard","Mouse"],a:1},
+ {q:"जल का रासायनिक सूत्र क्या है?",o:["CO2","H2O","O2","NaCl"],a:1},
+ {q:"भारत का राष्ट्रीय फूल कौन-सा है?",o:["Rose","Lotus","Sunflower","Lily"],a:1},
+ {q:"नोबेल पुरस्कार किसकी स्मृति में दिया जाता है?",o:["Albert Einstein","Alfred Nobel","Isaac Newton","Galileo"],a:1},
+ {q:"संयुक्त राष्ट्र सुरक्षा परिषद के स्थायी सदस्य कितने हैं?",o:["4","5","6","10"],a:1},
+ {q:"भारत की पहली महिला प्रधानमंत्री कौन थीं?",o:["Pratibha Patil","Indira Gandhi","Sarojini Naidu","Sushma Swaraj"],a:1},
+ {q:"मानव शरीर में रक्त को पंप कौन करता है?",o:["Lungs","Heart","Kidney","Liver"],a:1},
+ {q:"किस विटामिन का प्रमुख स्रोत सूर्य का प्रकाश है?",o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],a:3},
+ {q:"भारत का अंतरिक्ष अनुसंधान संगठन कौन-सा है?",o:["NASA","ISRO","ESA","JAXA"],a:1},
+ {q:"विश्व का सबसे बड़ा महासागर कौन-सा है?",o:["Atlantic","Indian","Pacific","Arctic"],a:2},
+ {q:"भारत का राष्ट्रीय खेल आधिकारिक रूप से कौन-सा घोषित है?",o:["Hockey","Cricket","कोई आधिकारिक राष्ट्रीय खेल नहीं","Football"],a:2},
+ {q:"किस गैस को पौधे प्रकाश संश्लेषण में लेते हैं?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1},
+ {q:"भारत का राष्ट्रीय पक्षी कौन है?",o:["Parrot","Peacock","Eagle","Swan"],a:1}
+];
+
+let quizQuestions=[];
+let answers=[];
+let currentQuestion=0;
 
 function shuffle(arr){
  const a=[...arr];
@@ -354,314 +414,243 @@ function shuffle(arr){
  }
  return a;
 }
-
-function startQuiz(){
- quizQuestions=shuffle(questionBank).slice(0,10).map(q=>{
-  const mixed=shuffle(q.o.map((text,index)=>({text,correct:index===q.a})));
-  return {q:q.q,o:mixed.map(x=>x.text),a:mixed.findIndex(x=>x.correct)};
+function startVisitorFlow(){
+ document.getElementById("quizScreen").classList.remove("hidden");
+ beginQuiz();
+}
+function beginQuiz(){
+ quizQuestions=shuffle(questionBank).slice(0,10).map(item=>{
+  const options=shuffle(item.o.map((text,index)=>({text,index})));
+  return {q:item.q,o:options.map(x=>x.text),a:options.findIndex(x=>x.index===item.a)};
  });
  answers=Array(10).fill(null);
  currentQuestion=0;
- document.getElementById("quizPlaying").classList.remove("hidden");
- document.getElementById("quizResult").classList.add("hidden");
  renderQuestion();
 }
-
 function renderQuestion(){
  const q=quizQuestions[currentQuestion];
- document.getElementById("questionCounter").textContent=`QUESTION ${currentQuestion+1} / 10`;
- document.getElementById("questionNumber").textContent=`QUESTION ${String(currentQuestion+1).padStart(2,"0")}`;
- document.getElementById("questionText").textContent=q.q;
- document.getElementById("progressFill").style.width=`${(currentQuestion+1)*10}%`;
- const area=document.getElementById("optionsArea");
- area.innerHTML="";
- q.o.forEach((option,index)=>{
-  const label=document.createElement("label");
-  label.className="quiz-option";
-  const letter=document.createElement("span");
-  letter.className="option-letter";
-  letter.textContent=String.fromCharCode(65+index);
-  const radio=document.createElement("input");
-  radio.type="radio";
-  radio.name="quizAnswer";
-  radio.checked=answers[currentQuestion]===index;
-  const text=document.createElement("span");
-  text.textContent=option;
-  if(answers[currentQuestion]===index)label.classList.add("selected");
-  label.append(radio,letter,text);
-  label.onclick=()=>{answers[currentQuestion]=index;renderQuestion()};
-  area.appendChild(label);
- });
- document.getElementById("nextBtn").textContent=currentQuestion===9?"Submit ✓":"Next →";
- document.getElementById("quizWarning").textContent="";
+ const selected=answers[currentQuestion];
+ const progress=(currentQuestion+1)*10;
+ document.getElementById("quizContent").innerHTML=`
+  <div class="quiz-top">
+   <b>QUESTION ${currentQuestion+1} / 10</b>
+   <span>${answers.filter(x=>x!==null).length} Answered</span>
+  </div>
+  <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+  <div class="question">${q.q}</div>
+  <div id="options">
+   ${q.o.map((option,i)=>`
+    <button class="option ${selected===i?'selected':''}" onclick="selectAnswer(${i})">
+     <b>${String.fromCharCode(65+i)}.</b> ${option}
+    </button>`).join("")}
+  </div>
+  <div class="quiz-actions">
+   <button class="secondary" onclick="previousQuestion()" ${currentQuestion===0?'disabled':''}>← Previous</button>
+   ${currentQuestion===9
+    ?'<button class="primary" onclick="submitQuiz()">SUBMIT ✓</button>'
+    :'<button class="primary" onclick="nextQuestion()">NEXT →</button>'}
+  </div>`;
 }
-
-function nextQuestion(){
- if(answers[currentQuestion]===null){
-  document.getElementById("quizWarning").textContent="पहले एक जवाब चुनो!";
-  return;
- }
- if(currentQuestion===9){finishQuiz();return}
- currentQuestion++;
+function selectAnswer(i){
+ answers[currentQuestion]=i;
  renderQuestion();
 }
-
-function finishQuiz(){
- let score=0;
- quizQuestions.forEach((q,i)=>{if(answers[i]===q.a)score++});
- document.getElementById("quizPlaying").classList.add("hidden");
- const result=document.getElementById("quizResult");
- result.classList.remove("hidden");
- if(score>=5){
-  result.innerHTML=`<div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
-  <div class="result-score">${score}/10</div>
-  <h2 class="result-pass">MISSION UNLOCKED 🚀</h2>
-  <p>मिशन सिलेक्शन में आपका स्वागत है!</p>
-  <button class="primary" onclick="visitorSuccess()" style="margin-top:20px">Enter Dashboard →</button>`;
- }else{
-  result.innerHTML=`<div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
-  <div class="result-score">${score}/10</div>
-  <h2 class="result-fail">MISSION NOT CLEARED</h2>
-  <p>Dashboard खोलने के लिए कम-से-कम 5 सही जवाब चाहिए।</p>
-  <button class="primary" onclick="startQuiz()" style="margin-top:20px">Retry with New Questions ↻</button>`;
- }
+function previousQuestion(){
+ if(currentQuestion>0){currentQuestion--;renderQuestion()}
+}
+function nextQuestion(){
+ if(currentQuestion<9){currentQuestion++;renderQuestion()}
+}
+function submitQuiz(){
+ const score=answers.reduce((sum,answer,i)=>sum+(answer===quizQuestions[i].a?1:0),0);
+ const passed=score>=5;
+ document.getElementById("quizContent").innerHTML=`
+  <div class="result">
+   <div style="font-size:48px">${passed?'🏆':'📚'}</div>
+   <h2>${passed?'MISSION UNLOCKED!':'TRY AGAIN!'}</h2>
+   <h1>${score} / 10</h1>
+   <p>${passed?'Congratulations! You can enter your dashboard.':'You need at least 5 correct answers. Try a fresh set of questions.'}</p>
+   ${passed
+    ?'<button class="primary" onclick="unlockDashboard()">ENTER DASHBOARD 🚀</button>'
+    :'<button class="primary" onclick="beginQuiz()">RETRY WITH NEW QUESTIONS</button>'}
+  </div>`;
+}
+function unlockDashboard(){
+ document.getElementById("quizScreen").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ renderAll();
 }
 
-function visitorSuccess(){
- sessionStorage.setItem("missionQuizPassed","1");
- show("dashboard");
- initializeDashboard();
-}
-
-function show(id){
- ["ownerPage","quizPage","dashboard"].forEach(x=>document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-
-function ownerLogin(){
- if(document.getElementById("ownerPin").value===OWNER_PIN){
-  sessionStorage.setItem("missionOwnerPassed","1");
-  show("dashboard");
-  initializeDashboard();
- }else{
-  document.getElementById("ownerError").textContent="Incorrect PIN. Try again.";
- }
-}
-
-/* PLATFORM LINKS */
-const platforms=[
- {name:"Physics Wallah",logo:"pw.png",url:"https://web.pwmarco.xyz/study/batches",type:"exam",live:true},
- {name:"RWA",logo:"rwa.png",url:"https://rwa.spidyuniverse.in/",type:"exam",live:true},
- {name:"Vidyagram",logo:"vg.png",url:"",type:"learning",live:false},
- {name:"Selection Way",logo:"sw.png",url:"https://delta-verse.xyz/selectionway",type:"exam",live:true,popup:true},
- {name:"Eduteria",logo:"edu.png",url:"https://eduteria.pages.dev/",type:"learning",live:true},
- {name:"Futurekul",logo:"fk.png",url:"https://futurekul.pwnexus.eu.cc/#/batch/2071",type:"learning",live:true}
-];
-
-let filter="all";
-let favorites=JSON.parse(localStorage.getItem("msFavorites")||"[]");
-let visits=Number(localStorage.getItem("msVisitCount")||0);
-let goals=JSON.parse(localStorage.getItem("msGoals")||"[]");
-
+/* Platform rendering */
 function renderPlatforms(){
+ const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
  const grid=document.getElementById("platformGrid");
- const search=document.getElementById("search").value.toLowerCase();
- grid.innerHTML="";
- platforms.forEach((p,i)=>{
-  if(!p.name.toLowerCase().includes(search))return;
-  if(filter==="exam"&&p.type!=="exam")return;
-  if(filter==="learning"&&p.type!=="learning")return;
-  if(filter==="favorites"&&!favorites.includes(i))return;
-
-  const card=document.createElement("div");
-  card.className="platform";
-
-  const img=document.createElement("img");
-  img.className="logo";
-  img.src="./"+p.logo;
-  img.alt=p.name;
-
-  const fallback=document.createElement("div");
-  fallback.className="fallback";
-  fallback.textContent=p.name.slice(0,2).toUpperCase();
-  img.onerror=()=>{img.style.display="none";fallback.style.display="flex"};
-  card.append(img,fallback);
-
-  const h=document.createElement("h3");
-  h.textContent=p.name;
-  card.appendChild(h);
-
-  if(p.live){
-   const status=document.createElement("div");
-   status.className="live-status";
-   const dot=document.createElement("span");
-   dot.className="live-dot";
-   const label=document.createElement("span");
-   label.textContent="LIVE NOW";
-   status.append(dot,label);
-   card.appendChild(status);
-  }else{
-   const status=document.createElement("div");
-   status.className="coming-status";
-   status.textContent="COMING SOON";
-   card.appendChild(status);
-  }
-
-  const desc=document.createElement("p");
-  desc.textContent=p.type==="exam"?"Exam Preparation":"Learning Platform";
-  card.appendChild(desc);
-
-  if(p.live){
-   const a=document.createElement("a");
-   a.href=p.url;
-   a.target="_blank";
-   a.rel="noopener noreferrer";
-   a.textContent=p.popup?"Start Mission":"Explore Platform";
-   a.onclick=(event)=>{
-    if(p.popup){
-     event.preventDefault();
-     openSelectionMission();
-    }else{
-     visits++;
-     localStorage.setItem("msVisitCount",visits);
-     updateStats();
-    }
-   };
-   card.appendChild(a);
-  }else{
-   const coming=document.createElement("span");
-   coming.className="coming-btn";
-   coming.textContent="Coming Soon";
-   card.appendChild(coming);
-  }
-
-  const fav=document.createElement("button");
-  fav.className="favorite";
-  fav.textContent=favorites.includes(i)?"★":"☆";
-  fav.onclick=()=>{
-   if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
-   else favorites.push(i);
-   localStorage.setItem("msFavorites",JSON.stringify(favorites));
-   renderPlatforms();
-   updateStats();
-  };
-  card.appendChild(fav);
-  grid.appendChild(card);
+ const filtered=platforms.filter(p=>{
+  const matches=p.name.toLowerCase().includes(search);
+  const type=currentFilter==="all"||currentFilter==="fav"||p.type===currentFilter;
+  const fav=currentFilter!=="fav"||favorites.includes(p.name);
+  return matches&&type&&fav;
  });
+ grid.innerHTML=filtered.map(p=>{
+  const isLive=Boolean(p.url);
+  const isFav=favorites.includes(p.name);
+  return `
+   <div class="card platform">
+    <button onclick="toggleFavorite('${p.name}')" title="Favorite"
+     style="position:absolute;right:10px;top:10px;border:0;background:none;color:${isFav?'#ffd45c':'#8b9bb5'};font-size:20px">★</button>
+    <img src="${p.logo}" alt="${p.name}" onerror="this.style.display='none'">
+    <h3>${p.name}</h3>
+    ${isLive
+     ?'<span class="platform-status"><span class="live-dot"></span> LIVE</span>'
+     :'<span class="platform-status coming-status">COMING SOON</span>'}
+    <button class="platform-btn ${isLive?'':'coming-btn'}" onclick="openSelectionPopup('${p.name}')">
+     ${isLive?'Explore Platform':'Coming Soon'}
+    </button>
+   </div>`;
+ }).join("")||'<div class="card">No platforms found.</div>';
+}
+function setFilter(filter,button){
+ currentFilter=filter;
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderPlatforms();
+}
+function toggleFavorite(name){
+ if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);
+ else favorites.push(name);
+ localStorage.setItem("msFavorites",JSON.stringify(favorites));
+ renderPlatforms();
 }
 
-/* SELECTION WAY POPUP */
-function openSelectionMission(){
- document.getElementById("selectionMission").classList.remove("hidden");
- document.body.style.overflow="hidden";
+/* Universal popup for every platform */
+function openSelectionPopup(name){
+ selectedPlatform=platforms.find(p=>p.name===name);
+ if(!selectedPlatform)return;
+ document.getElementById("popupDescription").textContent=
+  selectedPlatform.name+" mission is ready. Tap below to continue.";
+ document.getElementById("selectionPopup").classList.remove("hidden");
 }
-
-function closeMission(){
- document.getElementById("selectionMission").classList.add("hidden");
- document.body.style.overflow="";
+function closeSelectionPopup(){
+ document.getElementById("selectionPopup").classList.add("hidden");
+ selectedPlatform=null;
 }
-
-function closeMissionOutside(event){
- if(event.target.id==="selectionMission")closeMission();
-}
-
-function startSelectionWay(){
+function startSelectedPlatform(){
+ if(!selectedPlatform)return;
+ const platform=selectedPlatform;
+ closeSelectionPopup();
+ if(!platform.url){
+  alert(platform.name+" — COMING SOON! 🚀");
+  return;
+ }
  visits++;
  localStorage.setItem("msVisitCount",visits);
  updateStats();
- window.open("https://delta-verse.xyz/selectionway","_blank","noopener,noreferrer");
- closeMission();
+ window.open(platform.url,"_blank","noopener,noreferrer");
 }
 
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeMission();
-});
-
-function setFilter(f){filter=f;renderPlatforms()}
-
-function updateStats(){
- document.getElementById("favoriteCount").textContent=String(favorites.length).padStart(2,"0");
- document.getElementById("visitCount").textContent=String(visits).padStart(2,"0");
- document.getElementById("goalCount").textContent=String(goals.filter(g=>g.done).length).padStart(2,"0");
-}
-
+/* Goals */
 function addGoal(){
- const value=prompt("अपना Study Goal लिखें:");
+ const input=document.getElementById("goalInput");
+ const value=input.value.trim();
  if(!value)return;
  goals.push({text:value,done:false});
- localStorage.setItem("msGoals",JSON.stringify(goals));
+ input.value="";
+ saveGoals();
  renderGoals();
- updateStats();
 }
-
+function toggleGoal(index){
+ goals[index].done=!goals[index].done;
+ saveGoals();
+ renderGoals();
+}
+function deleteGoal(index){
+ goals.splice(index,1);
+ saveGoals();
+ renderGoals();
+}
+function saveGoals(){
+ localStorage.setItem("msGoals",JSON.stringify(goals));
+}
 function renderGoals(){
- const box=document.getElementById("goalText");
- box.innerHTML="";
- if(!goals.length){box.textContent="Your study goals will appear here.";return}
- goals.forEach((g,i)=>{
-  const label=document.createElement("label");
-  label.className="goal-item";
-  const cb=document.createElement("input");
-  cb.type="checkbox";
-  cb.checked=g.done;
-  cb.style.width="auto";
-  cb.onchange=()=>{
-   goals[i].done=cb.checked;
-   localStorage.setItem("msGoals",JSON.stringify(goals));
-   updateStats();
-  };
-  label.append(cb,document.createTextNode(" "+g.text));
-  box.appendChild(label);
- });
+ document.getElementById("goalList").innerHTML=goals.map((g,i)=>`
+  <div class="goal-item ${g.done?'done':''}">
+   <label><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal(${i})">
+    <span>${escapeHTML(g.text)}</span></label>
+   <button class="small-btn" onclick="deleteGoal(${i})">✕</button>
+  </div>`).join("")||'<p style="color:var(--muted)">Your study goals will appear here.</p>';
 }
 
-function toggleTheme(){document.body.classList.toggle("light")}
-
-/* NEW YEAR COUNTDOWN */
-function updateCountdown(){
- const banner=document.getElementById("newYearBanner");
- const now=new Date();
- const hideDate=new Date(2027,0,2,0,0,0);
- if(now>=hideDate){banner.classList.add("hidden");return}
- banner.classList.remove("hidden");
- const target=new Date(2027,0,1,0,0,0);
- let diff=Math.max(0,target-now);
- const d=Math.floor(diff/86400000);
- const h=Math.floor(diff%86400000/3600000);
- const m=Math.floor(diff%3600000/60000);
- const s=Math.floor(diff%60000/1000);
- document.getElementById("days").textContent=String(d).padStart(2,"0");
- document.getElementById("hours").textContent=String(h).padStart(2,"0");
- document.getElementById("minutes").textContent=String(m).padStart(2,"0");
- document.getElementById("seconds").textContent=String(s).padStart(2,"0");
- if(diff===0){
-  document.querySelector(".ny-desc").textContent="Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
- }
+/* Stats */
+function updateStats(){
+ document.getElementById("visitCount").textContent=visits;
+ document.getElementById("platformCount").textContent=platforms.length.toString().padStart(2,"0");
+ document.getElementById("goalCount").textContent=goals.filter(g=>g.done).length;
 }
-
-setInterval(updateCountdown,1000);
-
-function initializeDashboard(){
+function renderAll(){
  renderPlatforms();
  renderGoals();
  updateStats();
- updateCountdown();
 }
 
-/* START */
-if(ownerMode){
- if(sessionStorage.getItem("missionOwnerPassed")==="1"){
-  show("dashboard");
-  initializeDashboard();
- }else{show("ownerPage")}
-}else{
- if(sessionStorage.getItem("missionQuizPassed")==="1"){
-  show("dashboard");
-  initializeDashboard();
- }else{
-  show("quizPage");
-  startQuiz();
+/* Theme */
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("msTheme",document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("msTheme")==="light")document.body.classList.add("light");
+
+/* New Year banner and countdown */
+function updateCountdown(){
+ const now=new Date();
+ const target=new Date("2027-01-01T00:00:00");
+ const diff=target-now;
+ const banner=document.getElementById("newYearBanner");
+ if(now>=new Date("2027-01-03T00:00:00")){
+  banner.classList.add("hidden");
+  return;
  }
+ if(diff>0){
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor(diff%86400000/3600000);
+  const mins=Math.floor(diff%3600000/60000);
+  const secs=Math.floor(diff%60000/1000);
+  document.getElementById("countdown").textContent=
+   `Countdown: ${days}d ${hours}h ${mins}m ${secs}s`;
+ }else{
+  document.getElementById("countdown").textContent="🎉 Welcome to 2027! 🎉";
+ }
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Fireworks animation */
+function launchFirework(){
+ const container=document.getElementById("fireworks");
+ const x=Math.random()*100;
+ const y=10+Math.random()*55;
+ for(let i=0;i<24;i++){
+  const dot=document.createElement("i");
+  const angle=(Math.PI*2*i)/24;
+  const distance=35+Math.random()*65;
+  dot.className="firework";
+  dot.style.left=x+"%";
+  dot.style.top=y+"%";
+  dot.style.setProperty("--x",Math.cos(angle)*distance+"px");
+  dot.style.setProperty("--y",Math.sin(angle)*distance+"px");
+  dot.style.background=["#f5c45c","#36d6ff","#ff6b9d","#ffffff"][Math.floor(Math.random()*4)];
+  container.appendChild(dot);
+  setTimeout(()=>dot.remove(),1900);
+ }
+}
+setInterval(()=>{
+ if(new Date()<new Date("2027-01-03T00:00:00"))launchFirework();
+},900);
+
+/* Helpers */
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
 }
 </script>
 </body>
