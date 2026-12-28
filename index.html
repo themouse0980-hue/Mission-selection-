@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -9,19 +10,13 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --bg:#071329;
- --card:#122342;
- --text:#edf4ff;
- --muted:#9db0ce;
- --blue:#32b9ff;
- --cyan:#36e5ff;
- --gold:#ffd477;
+ --bg:#071329;--card:#122342;--text:#edf4ff;
+ --muted:#9db0ce;--blue:#32b9ff;--cyan:#36e5ff;
  --border:#29456d;
 }
 body{
  background:var(--bg);color:var(--text);
  font-family:Arial,sans-serif;min-height:100vh;
- transition:.3s;
 }
 body.light{
  --bg:#edf4ff;--card:#fff;--text:#122342;
@@ -29,6 +24,8 @@ body.light{
 }
 button,input{font:inherit}
 button{cursor:pointer}
+.hidden{display:none!important}
+
 header{
  position:sticky;top:0;z-index:10;
  display:flex;align-items:center;justify-content:space-between;
@@ -43,7 +40,6 @@ header{
  font-size:22px;
 }
 main{width:min(1150px,94%);margin:32px auto}
-.hidden{display:none!important}
 .panel{
  background:var(--card);border:1px solid var(--border);
  border-radius:25px;padding:28px;margin-bottom:24px;
@@ -65,7 +61,80 @@ input{
  border:1px solid var(--border);background:var(--bg);
  color:var(--text);margin:12px 0;
 }
+.tag{
+ display:inline-block;background:#123e60;color:#6be3ff;
+ border:1px solid #27648d;padding:12px 18px;
+ border-radius:30px;letter-spacing:3px;font-size:12px;
+}
 .error{color:#ff7373;margin-top:12px}
+
+/* QUIZ DESIGN */
+.quiz-wrap{max-width:760px;margin:35px auto}
+.quiz-card{
+ background:linear-gradient(145deg,#12284b,#101b39);
+ border:1px solid #31527d;border-radius:27px;
+ padding:26px;box-shadow:0 15px 50px #0004;
+}
+.quiz-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+}
+.quiz-count{color:#6ee3ff;font-weight:bold}
+.quiz-score{
+ background:#19365d;padding:9px 14px;
+ border-radius:20px;color:#ffdf86;
+}
+.progress-bg{
+ height:9px;background:#263a5b;border-radius:20px;
+ overflow:hidden;margin:23px 0;
+}
+.progress-fill{
+ height:100%;width:10%;
+ background:linear-gradient(90deg,#168eea,#42e4ff);
+ border-radius:20px;transition:.3s;
+}
+.question-number{
+ color:#64dfff;font-size:14px;letter-spacing:2px;
+ margin-bottom:14px;
+}
+.question-text{
+ font-size:clamp(20px,4vw,27px);
+ line-height:1.5;margin-bottom:22px;
+}
+.quiz-option{
+ display:flex;align-items:center;gap:12px;
+ background:#192f52;border:1px solid #34547c;
+ border-radius:14px;padding:15px;margin:12px 0;
+ cursor:pointer;transition:.2s;
+}
+.quiz-option:hover{border-color:#43d9ff;background:#203d66}
+.quiz-option.selected{
+ border:2px solid #36d6ff;
+ background:#174568;
+}
+.option-letter{
+ width:32px;height:32px;flex-shrink:0;
+ display:grid;place-items:center;border-radius:10px;
+ background:#29466d;color:#8ceaff;font-weight:bold;
+}
+.quiz-option.selected .option-letter{
+ background:#24bce8;color:#071329;
+}
+.quiz-option input{display:none}
+.quiz-actions{
+ display:flex;justify-content:space-between;
+ gap:12px;margin-top:25px;
+}
+.quiz-actions button{min-width:110px}
+.quiz-result{text-align:center;padding:15px 0}
+.result-score{
+ font-size:55px;font-weight:900;color:#6ce4ff;
+ margin:15px;
+}
+.result-pass{color:#63e6a2}
+.result-fail{color:#ff8585}
+
+/* DASHBOARD */
 .hero{
  background:linear-gradient(130deg,#132b52,#192b50);
  border:1px solid #285187;border-radius:32px;
@@ -75,20 +144,13 @@ input{
  content:"🎯";position:absolute;right:35px;top:40px;
  font-size:95px;opacity:.12;
 }
-.tag{
- display:inline-block;background:#123e60;
- color:#6be3ff;border:1px solid #27648d;
- padding:12px 18px;border-radius:30px;
- letter-spacing:3px;font-size:12px;
-}
 .hero p{font-size:18px;max-width:750px;margin-bottom:22px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* FUTURISTIC NEW YEAR BANNER */
+/* FUTURISTIC NEW YEAR */
 .newyear{
- position:relative;overflow:hidden;
- padding:35px 20px;margin:30px 0;
- border-radius:32px;text-align:center;
+ position:relative;overflow:hidden;padding:35px 20px;
+ margin:30px 0;border-radius:32px;text-align:center;
  background:
  radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),
  radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),
@@ -104,8 +166,7 @@ input{
 }
 .newyear:after{
  content:"";position:absolute;inset:0;pointer-events:none;
- background-image:
- radial-gradient(#fff 1px,transparent 2px),
+ background-image:radial-gradient(#fff 1px,transparent 2px),
  radial-gradient(#4eeaff 1px,transparent 2px);
  background-size:75px 75px,110px 110px;
  animation:stars 8s linear infinite;opacity:.6;
@@ -119,13 +180,11 @@ input{
 }
 .ny-title{
  margin:22px 0 0;font-size:clamp(24px,5vw,42px);
- color:#fff4c7;text-shadow:0 0 12px #ffcc66,
- 0 0 30px #ffad32;
+ color:#fff4c7;text-shadow:0 0 12px #ffcc66,0 0 30px #ffad32;
 }
 .ny-year{
- font-size:clamp(70px,15vw,125px);
- font-weight:900;letter-spacing:12px;
- line-height:1.2;
+ font-size:clamp(70px,15vw,125px);font-weight:900;
+ letter-spacing:12px;line-height:1.2;
  background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);
  color:transparent;background-clip:text;
  -webkit-background-clip:text;
@@ -149,15 +208,11 @@ input{
 .timebox strong{display:block;font-size:29px;color:#ffe49a}
 .timebox small{display:block;margin-top:8px;color:#cbbd9d;letter-spacing:2px}
 .ny-footer{color:#ffe09a;letter-spacing:4px;font-size:13px}
-.spark{
- position:absolute;color:#ffe18c;z-index:1;
- animation:twinkle 2s infinite alternate;
-}
+.spark{position:absolute;color:#ffe18c;z-index:1;animation:twinkle 2s infinite alternate}
 @keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
 
 .stats{
- display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
- margin:25px 0;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0;
 }
 .stat{
  background:var(--card);border:1px solid var(--border);
@@ -170,14 +225,12 @@ input{
 }
 .platform{
  background:var(--card);border:1px solid var(--border);
- border-radius:22px;padding:22px;text-align:center;
- transition:.25s;
+ border-radius:22px;padding:22px;text-align:center;transition:.25s;
 }
 .platform:hover{transform:translateY(-5px);border-color:var(--cyan)}
 .logo{
- width:72px;height:72px;object-fit:contain;
- background:white;border-radius:17px;padding:7px;
- margin:0 auto 14px;display:block;
+ width:72px;height:72px;object-fit:contain;background:white;
+ border-radius:17px;padding:7px;margin:0 auto 14px;display:block;
 }
 .fallback{
  display:none;width:72px;height:72px;border-radius:17px;
@@ -194,29 +247,23 @@ input{
 .favorite{background:none;border:0;color:#ffdb56;font-size:23px;margin-left:12px}
 .search{margin:15px 0}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
-.question{
- padding:18px;margin:15px 0;background:var(--card);
- border:1px solid var(--border);border-radius:17px;
+.filters button{
+ padding:10px 14px;border-radius:20px;border:1px solid var(--border);
+ background:var(--card);color:var(--text);
 }
-.option{
+.goal-item{
  display:block;padding:12px;margin-top:9px;
  background:#1b3153;border-radius:10px;color:white;
- cursor:pointer;
 }
-.option:has(input:checked){outline:2px solid var(--cyan)}
-.option input{width:auto;margin:0 8px 0 0}
 @media(max-width:700px){
  .platform-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:25px}
- .stats{gap:12px}
- .stat{padding:17px}
+ .hero{padding:25px}.stats{gap:12px}.stat{padding:17px}
 }
 @media(max-width:430px){
  .platform-grid{grid-template-columns:1fr}
- .countdown{gap:7px}
- .timebox{min-width:68px}
+ .countdown{gap:7px}.timebox{min-width:68px}
  .timebox strong{font-size:23px}
+ .quiz-card{padding:19px}
 }
 </style>
 </head>
@@ -239,14 +286,31 @@ input{
 
 <!-- VISITOR QUIZ -->
 <section id="quizPage" class="hidden">
- <main style="max-width:750px">
-  <div class="panel">
+ <main class="quiz-wrap">
+  <div class="quiz-card">
    <div class="tag">MISSION SELECTION • ENTRY TEST</div>
-   <h1>🎯 Welcome, Challenger!</h1>
-   <p>Dashboard खोलने के लिए 10 सवालों का जवाब दो। कम-से-कम 5 सही होने चाहिए।</p>
-   <div id="quizQuestions"></div>
-   <button class="primary" onclick="submitQuiz()">Submit Answers 🚀</button>
-   <p id="quizResult" class="error"></p>
+   <h1 style="font-size:30px">🎯 Welcome, Challenger!</h1>
+   <p>अपनी Knowledge चेक करो और Dashboard में प्रवेश पाओ!</p>
+
+   <div id="quizPlaying">
+    <div class="quiz-top">
+     <span class="quiz-count" id="questionCounter">QUESTION 1 / 10</span>
+     <span class="quiz-score">🎯 10 Questions</span>
+    </div>
+    <div class="progress-bg">
+     <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="question-number" id="questionNumber">QUESTION 01</div>
+    <h2 class="question-text" id="questionText"></h2>
+    <div id="optionsArea"></div>
+    <div class="quiz-actions">
+     <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+     <button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+    </div>
+    <p id="quizWarning" class="error"></p>
+   </div>
+
+   <div id="quizResult" class="quiz-result hidden"></div>
   </div>
  </main>
 </section>
@@ -268,11 +332,10 @@ input{
   <p>Welcome to your learning universe. Explore multiple educational platforms, discover learning opportunities and move closer to your goals.</p>
   <div class="hero-actions">
    <button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">🚀 Explore Platforms</button>
-   <button class="secondary" onclick="addGoal()">🎯 My Study Goals</button>
+   <button class="secondary" onclick="document.getElementById('goals').scrollIntoView({behavior:'smooth'})">🎯 My Study Goals</button>
   </div>
  </section>
 
- <!-- NEW YEAR 2027 -->
  <section id="newYearBanner" class="newyear">
   <span class="spark" style="top:30px;left:25px;font-size:28px">✦</span>
   <span class="spark" style="top:60px;right:40px;font-size:22px">✧</span>
@@ -314,17 +377,18 @@ input{
 
  <section class="panel" style="margin-top:30px" id="goals">
   <h2>🎯 My Study Goals</h2>
-  <p id="goalText">Your study goals will appear here.</p>
-  <button class="primary" onclick="addGoal()">＋ Add Study Goal</button>
+  <div id="goalText">Your study goals will appear here.</div>
+  <button class="primary" onclick="addGoal()" style="margin-top:15px">＋ Add Study Goal</button>
  </section>
 </main>
 </section>
 
 <script>
-const OWNER_PIN = "Radha";
-const ownerMode = new URLSearchParams(location.search).get("owner")==="1";
+const OWNER_PIN="Radha";
+const ownerMode=new URLSearchParams(location.search).get("owner")==="1";
 
-const questions = [
+/* 35 QUESTIONS */
+const questionBank=[
  {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","जयपुर","कोलकाता"],a:1},
  {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","चीता"],a:2},
  {q:"सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",o:["पृथ्वी","बृहस्पति","मंगल","शुक्र"],a:1},
@@ -334,15 +398,148 @@ const questions = [
  {q:"भारत का राष्ट्रीय फूल कौन सा है?",o:["गुलाब","कमल","सूरजमुखी","चमेली"],a:1},
  {q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2},
  {q:"पृथ्वी का प्राकृतिक उपग्रह कौन है?",o:["सूर्य","चंद्रमा","मंगल","शुक्र"],a:1},
- {q:"ताजमहल किस शहर में है?",o:["दिल्ली","आगरा","लखनऊ","भोपाल"],a:1}
+ {q:"ताजमहल किस शहर में है?",o:["दिल्ली","आगरा","लखनऊ","भोपाल"],a:1},
+ {q:"ISRO का मुख्यालय कहाँ है?",o:["नई दिल्ली","बेंगलुरु","मुंबई","चेन्नई"],a:1},
+ {q:"Chandrayaan-3 ने चंद्रमा पर सफल लैंडिंग किस वर्ष की?",o:["2020","2021","2023","2024"],a:2},
+ {q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],a:1},
+ {q:"भारत के पहले प्रधानमंत्री कौन थे?",o:["महात्मा गांधी","जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"],a:1},
+ {q:"लाल किला कहाँ स्थित है?",o:["आगरा","दिल्ली","जयपुर","पटना"],a:1},
+ {q:"किस ग्रह को लाल ग्रह कहा जाता है?",o:["शुक्र","बुध","मंगल","शनि"],a:2},
+ {q:"प्रकाश संश्लेषण में पौधे कौन सी गैस लेते हैं?",o:["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],a:1},
+ {q:"मानव शरीर में रक्त पंप करने वाला अंग कौन सा है?",o:["फेफड़ा","मस्तिष्क","हृदय","गुर्दा"],a:2},
+ {q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["बंकिम चंद्र","रवींद्रनाथ टैगोर","प्रेमचंद","सरोजिनी नायडू"],a:1},
+ {q:"ओलंपिक खेल सामान्यतः कितने साल में होते हैं?",o:["2","3","4","5"],a:2},
+ {q:"विश्व पर्यावरण दिवस कब मनाया जाता है?",o:["5 जून","15 अगस्त","22 अप्रैल","1 मई"],a:0},
+ {q:"पृथ्वी सूर्य का एक चक्कर लगभग कितने समय में लगाती है?",o:["24 घंटे","30 दिन","365 दिन","7 दिन"],a:2},
+ {q:"भारत की मुद्रा क्या है?",o:["डॉलर","रुपया","येन","पाउंड"],a:1},
+ {q:"किस विटामिन को धूप से प्राप्त करने में मदद मिलती है?",o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],a:3},
+ {q:"कंप्यूटर में डेटा की सबसे छोटी इकाई क्या है?",o:["Byte","Bit","Kilobyte","Megabyte"],a:1},
+ {q:"गंगा नदी का उद्गम किस हिमनद से जुड़ा है?",o:["सियाचिन","गंगोत्री","पिंडारी","जेमू"],a:1},
+ {q:"भारत का राष्ट्रीय पक्षी कौन है?",o:["तोता","मोर","कबूतर","हंस"],a:1},
+ {q:"सूर्य के सबसे निकट ग्रह कौन सा है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2},
+ {q:"विश्व का सबसे बड़ा महासागर कौन सा है?",o:["हिंद महासागर","अटलांटिक","प्रशांत","आर्कटिक"],a:2},
+ {q:"भारतीय संविधान दिवस कब मनाया जाता है?",o:["26 नवंबर","26 जनवरी","15 अगस्त","2 अक्टूबर"],a:0},
+ {q:"भारत का पहला उपग्रह कौन सा था?",o:["रोहिणी","आर्यभट्ट","भास्कर","इनसैट"],a:1},
+ {q:"बल की SI इकाई क्या है?",o:["जूल","वाट","न्यूटन","पास्कल"],a:2},
+ {q:"किस धातु को सामान्य तापमान पर तरल पाया जाता है?",o:["लोहा","पारा","तांबा","सोना"],a:1},
+ {q:"विश्व स्वास्थ्य संगठन का संक्षिप्त नाम क्या है?",o:["WHO","UNESCO","UNICEF","ISRO"],a:0},
+ {q:"भारत का राष्ट्रीय जलीय जीव कौन है?",o:["शार्क","गंगा डॉल्फिन","कछुआ","व्हेल"],a:1}
 ];
 
+let quizQuestions=[];
+let currentQuestion=0;
+let answers=[];
+
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function startQuiz(){
+ quizQuestions=shuffle(questionBank).slice(0,10).map(q=>{
+  const choices=q.o.map((text,index)=>({text,correct:index===q.a}));
+  const mixed=shuffle(choices);
+  return {q:q.q,o:mixed.map(x=>x.text),a:mixed.findIndex(x=>x.correct)};
+ });
+ answers=Array(10).fill(null);
+ currentQuestion=0;
+ document.getElementById("quizPlaying").classList.remove("hidden");
+ document.getElementById("quizResult").classList.add("hidden");
+ renderQuestion();
+}
+
+function renderQuestion(){
+ const q=quizQuestions[currentQuestion];
+ document.getElementById("questionCounter").textContent=
+  `QUESTION ${currentQuestion+1} / 10`;
+ document.getElementById("questionNumber").textContent=
+  `QUESTION ${String(currentQuestion+1).padStart(2,"0")}`;
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("progressFill").style.width=
+  `${(currentQuestion+1)*10}%`;
+
+ const area=document.getElementById("optionsArea");
+ area.innerHTML="";
+ q.o.forEach((option,index)=>{
+  const label=document.createElement("label");
+  label.className="quiz-option"+(answers[currentQuestion]===index?" selected":"");
+  const letter=document.createElement("span");
+  letter.className="option-letter";
+  letter.textContent=String.fromCharCode(65+index);
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="quizAnswer";
+  radio.checked=answers[currentQuestion]===index;
+  const text=document.createElement("span");
+  text.textContent=option;
+  label.append(radio,letter,text);
+  label.onclick=()=>{
+   answers[currentQuestion]=index;
+   renderQuestion();
+  };
+  area.appendChild(label);
+ });
+
+ document.getElementById("prevBtn").disabled=currentQuestion===0;
+ document.getElementById("prevBtn").style.opacity=currentQuestion===0?".4":"1";
+ document.getElementById("nextBtn").textContent=
+  currentQuestion===9?"Submit ✓":"Next →";
+ document.getElementById("quizWarning").textContent="";
+}
+
+function nextQuestion(){
+ if(answers[currentQuestion]===null){
+  document.getElementById("quizWarning").textContent="पहले एक जवाब चुनो!";
+  return;
+ }
+ if(currentQuestion===9){finishQuiz();return}
+ currentQuestion++;
+ renderQuestion();
+}
+function previousQuestion(){
+ if(currentQuestion>0){currentQuestion--;renderQuestion()}
+}
+
+function finishQuiz(){
+ let score=0;
+ quizQuestions.forEach((q,i)=>{if(answers[i]===q.a)score++});
+ document.getElementById("quizPlaying").classList.add("hidden");
+ const result=document.getElementById("quizResult");
+ result.classList.remove("hidden");
+
+ if(score>=5){
+  result.innerHTML=`
+   <div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
+   <div class="result-score">${score}/10</div>
+   <h2 class="result-pass">MISSION UNLOCKED 🚀</h2>
+   <p>तुमने Quiz पास कर लिया है। अब Dashboard में स्वागत है!</p>
+   <button class="primary" onclick="visitorSuccess()" style="margin-top:20px">Enter Dashboard →</button>`;
+ }else{
+  result.innerHTML=`
+   <div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
+   <div class="result-score">${score}/10</div>
+   <h2 class="result-fail">MISSION NOT CLEARED</h2>
+   <p>Dashboard खोलने के लिए कम-से-कम 5 सही जवाब चाहिए।</p>
+   <button class="primary" onclick="startQuiz()" style="margin-top:20px">Retry with New Questions ↻</button>`;
+ }
+}
+
+function visitorSuccess(){
+ sessionStorage.setItem("missionQuizPassed","1");
+ show("dashboard");
+ initializeDashboard();
+}
+
+/* PAGE ACCESS */
 function show(id){
  ["ownerPage","quizPage","dashboard"].forEach(x=>
   document.getElementById(x).classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
 }
-
 function ownerLogin(){
  if(document.getElementById("ownerPin").value===OWNER_PIN){
   sessionStorage.setItem("missionOwnerPassed","1");
@@ -352,35 +549,7 @@ function ownerLogin(){
  }
 }
 
-function loadQuiz(){
- const box=document.getElementById("quizQuestions");
- box.innerHTML="";
- questions.forEach((q,i)=>{
-  let html=`<div class="question"><b>${i+1}. ${q.q}</b>`;
-  q.o.forEach((o,j)=>{
-   html+=`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`;
-  });
-  html+="</div>";
-  box.innerHTML+=html;
- });
-}
-
-function submitQuiz(){
- let score=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(selected && Number(selected.value)===q.a)score++;
- });
- const result=document.getElementById("quizResult");
- if(score>=5){
-  sessionStorage.setItem("missionQuizPassed","1");
-  result.textContent=`Great! You scored ${score}/10. Dashboard unlocked!`;
-  show("dashboard");initializeDashboard();
- }else{
-  result.textContent=`You scored ${score}/10. कम-से-कम 5 सही चाहिए। दोबारा कोशिश करो।`;
- }
-}
-
+/* PLATFORMS */
 const platforms=[
  {name:"Physics Wallah",logo:"pw.png",url:"https://www.pw.live/",type:"exam"},
  {name:"RWA",logo:"rwa.png",url:"https://www.google.com/search?q=RWA+education+official+website",type:"exam"},
@@ -412,7 +581,7 @@ function renderPlatforms(){
   const fallback=document.createElement("div");
   fallback.className="fallback";fallback.textContent=p.name.slice(0,2).toUpperCase();
   img.onerror=()=>{img.style.display="none";fallback.style.display="flex"};
-  card.appendChild(img);card.appendChild(fallback);
+  card.append(img,fallback);
 
   const h=document.createElement("h3");h.textContent=p.name;
   card.appendChild(h);
@@ -446,7 +615,6 @@ function updateStats(){
  document.getElementById("visitCount").textContent=String(visits).padStart(2,"0");
  document.getElementById("goalCount").textContent=String(goals.filter(g=>g.done).length).padStart(2,"0");
 }
-
 function addGoal(){
  const value=prompt("अपना Study Goal लिखें:");
  if(!value)return;
@@ -460,31 +628,27 @@ function renderGoals(){
  if(!goals.length){box.textContent="Your study goals will appear here.";return}
  goals.forEach((g,i)=>{
   const label=document.createElement("label");
-  label.className="option";
+  label.className="goal-item";
   const cb=document.createElement("input");
-  cb.type="checkbox";cb.checked=g.done;
+  cb.type="checkbox";cb.checked=g.done;cb.style.width="auto";
   cb.onchange=()=>{
    goals[i].done=cb.checked;
    localStorage.setItem("msGoals",JSON.stringify(goals));
    updateStats();
   };
-  label.appendChild(cb);
-  label.appendChild(document.createTextNode(g.text));
+  label.append(cb,document.createTextNode(" "+g.text));
   box.appendChild(label);
  });
 }
 function toggleTheme(){document.body.classList.toggle("light")}
-function initializeDashboard(){
- renderPlatforms();renderGoals();updateStats();updateCountdown();
-}
 
+/* NEW YEAR COUNTDOWN */
 function updateCountdown(){
  const banner=document.getElementById("newYearBanner");
  const now=new Date();
  const hideDate=new Date(2027,0,2,0,0,0);
  if(now>=hideDate){banner.classList.add("hidden");return}
  banner.classList.remove("hidden");
-
  const target=new Date(2027,0,1,0,0,0);
  let diff=Math.max(0,target-now);
  const d=Math.floor(diff/86400000);
@@ -497,11 +661,17 @@ function updateCountdown(){
  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
  if(diff===0){
   document.querySelector(".ny-title").textContent="HAPPY NEW YEAR";
-  document.querySelector(".ny-desc").textContent="Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
+  document.querySelector(".ny-desc").textContent=
+   "Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
  }
 }
 setInterval(updateCountdown,1000);
 
+function initializeDashboard(){
+ renderPlatforms();renderGoals();updateStats();updateCountdown();
+}
+
+/* START */
 if(ownerMode){
  if(sessionStorage.getItem("missionOwnerPassed")==="1"){
   show("dashboard");initializeDashboard();
@@ -510,7 +680,7 @@ if(ownerMode){
  if(sessionStorage.getItem("missionQuizPassed")==="1"){
   show("dashboard");initializeDashboard();
  }else{
-  show("quizPage");loadQuiz();
+  show("quizPage");startQuiz();
  }
 }
 </script>
