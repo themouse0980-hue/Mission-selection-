@@ -6,26 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071329">
 <title>MISSION SELECTION 🎯</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
- --bg:#071329;--card:#122342;--text:#edf4ff;
- --muted:#9db0ce;--blue:#32b9ff;--cyan:#36e5ff;
- --border:#29456d;
-}
+:root{--bg:#071329;--card:#122342;--text:#edf4ff;--muted:#9db0ce;--blue:#32b9ff;--cyan:#36e5ff;--border:#29456d}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 body.light{--bg:#edf4ff;--card:#fff;--text:#122342;--muted:#526783;--border:#cad8ed}
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-header{
- position:sticky;top:0;z-index:10;
- display:flex;align-items:center;justify-content:space-between;
- padding:17px 4%;background:#071329ed;
- border-bottom:1px solid var(--border)
-}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:17px 4%;background:#071329ed;border-bottom:1px solid var(--border)}
 .brand{font-size:19px;font-weight:bold}
 .sub{font-size:13px;color:var(--muted);margin-top:5px}
 .navbtn{border:1px solid var(--border);border-radius:15px;padding:12px 17px;background:var(--card);color:var(--text);font-size:22px}
@@ -34,8 +23,8 @@ main{width:min(1150px,94%);margin:32px auto}
 h1{font-size:clamp(27px,5vw,43px);margin:20px 0}
 h2{margin-bottom:16px}
 p{line-height:1.8;color:var(--muted)}
-.primary{background:linear-gradient(110deg,#168eea,#28d5e8);color:white;border:0;border-radius:14px;padding:14px 20px;font-weight:bold}
-.secondary{background:#263d62;color:white;border:1px solid #49668d;border-radius:14px;padding:14px 20px}
+button.primary{background:linear-gradient(110deg,#168eea,#28d5e8);color:white;border:0;border-radius:14px;padding:14px 20px;font-weight:bold}
+button.secondary{background:#263d62;color:white;border:1px solid #49668d;border-radius:14px;padding:14px 20px}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin:12px 0}
 .tag{display:inline-block;background:#123e60;color:#6be3ff;border:1px solid #27648d;padding:12px 18px;border-radius:30px;letter-spacing:3px;font-size:12px}
 .error{color:#ff7373;margin-top:12px}
@@ -69,33 +58,18 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .hero p{font-size:18px;max-width:750px;margin-bottom:22px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* NEW YEAR */
-.newyear{
- position:relative;overflow:hidden;padding:35px 20px;margin:30px 0;
- border-radius:32px;text-align:center;
- background:radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),linear-gradient(135deg,#070707,#15100a 55%,#211606);
- border:2px solid #d6a72d;
- box-shadow:0 0 15px #e9b52c66,0 0 40px #ffb52c33,inset 0 0 35px #ffbd3022
-}
+/* NEW YEAR BANNER */
+.newyear{position:relative;overflow:hidden;padding:35px 20px;margin:30px 0;border-radius:32px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#164b83 0%,transparent 55%),radial-gradient(ellipse at 85% 5%,#672c82 0%,transparent 45%),linear-gradient(135deg,#070707,#15100a 55%,#211606);border:2px solid #d6a72d;box-shadow:0 0 15px #e9b52c66,0 0 40px #ffb52c33,inset 0 0 35px #ffbd3022}
 .newyear:before{content:"";position:absolute;inset:-100%;background:conic-gradient(transparent,#ffd34b22,transparent,#ff9f3233,transparent);animation:orbit 12s linear infinite}
 .newyear:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#ffcf48 1px,transparent 2px);background-size:75px 75px,110px 110px;animation:stars 8s linear infinite;opacity:.6}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes stars{to{background-position:75px 150px,-110px 110px}}
 .ny-inner{position:relative;z-index:3}
-.ny-label{color:#f7d46a;letter-spacing:5px;font-size:clamp(10px,2vw,15px);font-weight:bold;text-shadow:0 0 12px #ffcc32}
+.ny-label{color:#f7d46a;letter-spacing:5px;font-size:clamp(10px,2vw,15px);font-weight:bold}
 .ny-title{margin:22px 0 0;font-size:clamp(25px,5vw,43px);color:#fff4c7;text-shadow:0 0 12px #ffcc66,0 0 30px #ffad32;font-weight:900;font-style:italic}
-.ny-year{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1.5vw,17px);font-size:clamp(70px,15vw,125px);font-weight:900;letter-spacing:2px;line-height:1.25;margin:10px auto}
+.ny-year{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1.5vw,17px);font-size:clamp(70px,15vw,125px);font-weight:900;line-height:1.25;margin:10px auto}
 .ny-digit{background:linear-gradient(#fff9d9,#ffe18a,#ff9f32);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 15px #ffb43d99)}
-
-/* WATCH */
-.ny-clock{
- width:clamp(85px,17vw,145px);height:clamp(85px,17vw,145px);
- flex-shrink:0;position:relative;border-radius:50%;
- background:radial-gradient(circle at 50% 50%,#252525 0%,#080808 72%);
- border:clamp(5px,1vw,9px) solid #d99d20;
- box-shadow:0 0 0 3px #ffdf6b,0 0 12px 5px #ffc83d,inset 0 0 15px #e8aa2b,0 0 30px #ffbd36;
- animation:watchGlow 2s ease-in-out infinite alternate
-}
+.ny-clock{width:clamp(85px,17vw,145px);height:clamp(85px,17vw,145px);flex-shrink:0;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 50%,#252525 0%,#080808 72%);border:clamp(5px,1vw,9px) solid #d99d20;box-shadow:0 0 0 3px #ffdf6b,0 0 12px 5px #ffc83d,inset 0 0 15px #e8aa2b;animation:watchGlow 2s ease-in-out infinite alternate}
 @keyframes watchGlow{to{box-shadow:0 0 0 4px #fff0a0,0 0 27px 9px #ffca43,inset 0 0 22px #e8aa2b}}
 .ny-clock:before{content:"";position:absolute;inset:8%;border:2px solid #d9a832;border-radius:50%}
 .clock-number{position:absolute;color:#ffe8a0;font-size:clamp(8px,2vw,15px);font-weight:bold;line-height:1}
@@ -108,34 +82,30 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .clock-7{bottom:11%;left:34%}.clock-8{bottom:20%;left:22%}
 .clock-10{top:34%;left:11%}.clock-11{top:19%;left:22%}
 .clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:8px;z-index:3}
-.clock-hour{width:4px;height:25%;background:linear-gradient(#fff3ae,#e6a91c);transform:translateX(-50%) rotate(0deg);animation:hourMove 43200s linear infinite}
+.clock-hour{width:4px;height:25%;background:#e6a91c;transform:translateX(-50%) rotate(0deg);animation:hourMove 43200s linear infinite}
 .clock-minute{width:3px;height:34%;background:#ffdb65;transform:translateX(-50%) rotate(0deg);animation:minuteMove 3600s linear infinite}
 .clock-second{width:2px;height:39%;background:#ff5656;transform:translateX(-50%) rotate(0deg);animation:secondMove 60s steps(60) infinite}
-.clock-center{position:absolute;z-index:5;width:12px;height:12px;border-radius:50%;background:#ffe477;border:2px solid #d69c23;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px #ffdc65}
+.clock-center{position:absolute;z-index:5;width:12px;height:12px;border-radius:50%;background:#ffe477;border:2px solid #d69c23;left:50%;top:50%;transform:translate(-50%,-50%)}
 @keyframes hourMove{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes minuteMove{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes secondMove{to{transform:translateX(-50%) rotate(360deg)}}
 .ny-desc{max-width:700px;margin:12px auto 24px;color:#ffe8bd}
-
-/* COUNTDOWN - ONE ROW */
 .countdown{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap;margin:25px auto;max-width:520px}
 .timebox{flex:1;min-width:0;padding:15px 7px;background:#11100d;border:1px solid #d69b42;border-radius:17px;box-shadow:0 0 15px #f8b84922}
 .timebox strong{display:block;font-size:clamp(19px,4vw,29px);color:#ffe49a}
 .timebox small{display:block;margin-top:8px;color:#cbbd9d;letter-spacing:1px;font-size:clamp(8px,2vw,11px)}
 .ny-footer{color:#ffe09a;letter-spacing:4px;font-size:13px}
-
-/* FIREWORKS */
 .firework{position:absolute;width:5px;height:5px;border-radius:50%;z-index:2;pointer-events:none;animation:firework 2.8s ease-out infinite}
 .firework:before,.firework:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 -45px #ffcf4a,32px -32px #ff754a,45px 0 #fff1a0,32px 32px #48dfff,0 45px #ffcf4a,-32px 32px #ff754a,-45px 0 #fff1a0,-32px -32px #48dfff,0 -65px #ff9c37,46px -46px #ffe58b,65px 0 #ff9c37,46px 46px #ffe58b,0 65px #ff9c37,-46px 46px #ffe58b,-65px 0 #ff9c37,-46px -46px #ffe58b}
 .firework:after{transform:rotate(22deg) scale(.65)}
 .fw1{left:18%;top:30%;animation-delay:0s}
-.fw2{right:18%;top:35%;animation-delay:1s;transform:scale(.7)}
-.fw3{left:50%;top:65%;animation-delay:1.8s;transform:scale(.55)}
+.fw2{right:18%;top:35%;animation-delay:1s}
+.fw3{left:50%;top:65%;animation-delay:1.8s}
 @keyframes firework{0%{opacity:0;transform:scale(.05)}15%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:scale(1.2)}}
 .spark{position:absolute;color:#ffe18c;z-index:2;animation:twinkle 2s infinite alternate}
 @keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
 
-/* DASHBOARD CARDS */
+/* PLATFORM CARDS */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:23px;padding:23px}
 .stat strong{display:block;font-size:32px;margin-top:8px}
@@ -153,161 +123,122 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
 .filters button{padding:10px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .goal-item{display:block;padding:12px;margin-top:9px;background:#1b3153;border-radius:10px;color:white}
-
-@media(max-width:700px){
- .platform-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:25px}.stats{gap:12px}.stat{padding:17px}
-}
-@media(max-width:430px){
- .platform-grid{grid-template-columns:1fr}
- .countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}
- .timebox strong{font-size:20px}
- .quiz-card{padding:19px}
- .ny-year{gap:3px;letter-spacing:0}
- .ny-clock{width:clamp(76px,19vw,105px);height:clamp(76px,19vw,105px)}
-}
+@media(max-width:700px){.platform-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}.stats{gap:12px}.stat{padding:17px}}
+@media(max-width:430px){.platform-grid{grid-template-columns:1fr}.countdown{gap:5px}.timebox{padding:12px 3px;border-radius:12px}.timebox strong{font-size:20px}.quiz-card{padding:19px}.ny-year{gap:3px;letter-spacing:0}.ny-clock{width:clamp(76px,19vw,105px);height:clamp(76px,19vw,105px)}}
 </style>
 </head>
-
 <body>
 
-<!-- OWNER LOGIN -->
 <section id="ownerPage" class="hidden">
- <main style="max-width:480px;padding-top:50px">
-  <div class="panel">
-   <div class="tag">PRIVATE OWNER ACCESS</div>
-   <h1>👑 Owner Login</h1>
-   <p>Enter your secret PIN to access the dashboard.</p>
-   <input id="ownerPin" type="password" placeholder="Enter Owner PIN">
-   <button class="primary" onclick="ownerLogin()">Unlock Dashboard 🔐</button>
-   <p id="ownerError" class="error"></p>
-  </div>
- </main>
+<main style="max-width:480px;padding-top:50px">
+<div class="panel">
+<div class="tag">PRIVATE OWNER ACCESS</div>
+<h1>👑 Owner Login</h1>
+<p>Enter your secret PIN to access the dashboard.</p>
+<input id="ownerPin" type="password" placeholder="Enter Owner PIN">
+<button class="primary" onclick="ownerLogin()">Unlock Dashboard 🔐</button>
+<p id="ownerError" class="error"></p>
+</div>
+</main>
 </section>
 
-<!-- VISITOR QUIZ -->
 <section id="quizPage" class="hidden">
- <main class="quiz-wrap">
-  <div class="quiz-card">
-   <div class="tag">MISSION SELECTION • ENTRY TEST</div>
-   <h1 style="font-size:30px">🎯 Welcome, Challenger!</h1>
-   <p>अपनी Knowledge चेक करो और Dashboard में प्रवेश पाओ!</p>
-
-   <div id="quizPlaying">
-    <div class="quiz-top">
-     <span class="quiz-count" id="questionCounter">QUESTION 1 / 10</span>
-     <span class="quiz-score">🎯 10 Questions</span>
-    </div>
-    <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="question-number" id="questionNumber">QUESTION 01</div>
-    <h2 class="question-text" id="questionText"></h2>
-    <div id="optionsArea"></div>
-    <div class="quiz-actions">
-     <button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
-    </div>
-    <p id="quizWarning" class="error"></p>
-   </div>
-
-   <div id="quizResult" class="quiz-result hidden"></div>
-  </div>
- </main>
+<main class="quiz-wrap">
+<div class="quiz-card">
+<div class="tag">MISSION SELECTION • CURRENT AFFAIRS TEST</div>
+<h1 style="font-size:30px">🎯 Welcome, Challenger!</h1>
+<p>BRICS, Awards, Sports, Olympics और International Organisations पर आधारित अपना Knowledge Test दो!</p>
+<div id="quizPlaying">
+<div class="quiz-top">
+<span class="quiz-count" id="questionCounter">QUESTION 1 / 10</span>
+<span class="quiz-score">🎯 10 Questions</span>
+</div>
+<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+<div class="question-number" id="questionNumber">QUESTION 01</div>
+<h2 class="question-text" id="questionText"></h2>
+<div id="optionsArea"></div>
+<div class="quiz-actions">
+<button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+</div>
+<p id="quizWarning" class="error"></p>
+</div>
+<div id="quizResult" class="quiz-result hidden"></div>
+</div>
+</main>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 <header>
- <div>
-  <div class="brand">MISSION SELECTION 🎯</div>
-  <div class="sub">MISSION SELECTION / Dashboard</div>
- </div>
- <button class="navbtn" onclick="toggleTheme()">🌙</button>
+<div>
+<div class="brand">MISSION SELECTION 🎯</div>
+<div class="sub">MISSION SELECTION / Dashboard</div>
+</div>
+<button class="navbtn" onclick="toggleTheme()">🌙</button>
 </header>
-
 <main>
- <section class="hero">
-  <div class="tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
-  <h1>MISSION <span style="color:#4bc9ff">SELECTION</span> 🎯</h1>
-  <p>Welcome to your learning universe. Explore multiple educational platforms, discover learning opportunities and move closer to your goals.</p>
-  <div class="hero-actions">
-   <button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">🚀 Explore Platforms</button>
-   <button class="secondary" onclick="document.getElementById('goals').scrollIntoView({behavior:'smooth'})">🎯 My Study Goals</button>
-  </div>
- </section>
+<section class="hero">
+<div class="tag">✦ YOUR SUCCESS JOURNEY STARTS HERE</div>
+<h1>MISSION <span style="color:#4bc9ff">SELECTION</span> 🎯</h1>
+<p>Welcome to your learning universe. Explore multiple educational platforms, discover learning opportunities and move closer to your goals.</p>
+<div class="hero-actions">
+<button class="primary" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">🚀 Explore Platforms</button>
+<button class="secondary" onclick="document.getElementById('goals').scrollIntoView({behavior:'smooth'})">🎯 My Study Goals</button>
+</div>
+</section>
 
- <!-- NEW YEAR 2027 -->
- <section id="newYearBanner" class="newyear">
-  <span class="firework fw1"></span>
-  <span class="firework fw2"></span>
-  <span class="firework fw3"></span>
-  <span class="spark" style="top:30px;left:25px;font-size:28px">✦</span>
-  <span class="spark" style="top:60px;right:40px;font-size:22px">✧</span>
-  <span class="spark" style="bottom:30px;left:45px;font-size:25px">✧</span>
-  <span class="spark" style="bottom:30px;right:35px;font-size:28px">✦</span>
+<section id="newYearBanner" class="newyear">
+<span class="firework fw1"></span><span class="firework fw2"></span><span class="firework fw3"></span>
+<span class="spark" style="top:30px;left:25px;font-size:28px">✦</span>
+<span class="spark" style="top:60px;right:40px;font-size:22px">✧</span>
+<span class="spark" style="bottom:30px;left:45px;font-size:25px">✧</span>
+<span class="spark" style="bottom:30px;right:35px;font-size:28px">✦</span>
+<div class="ny-inner">
+<div class="ny-label">✦ A NEW BEGINNING • A NEW DREAM ✦</div>
+<div class="ny-title">IN ADVANCE</div>
+<div class="ny-year">
+<span class="ny-digit">2</span>
+<div class="ny-clock">
+<span class="clock-number clock-12">XII</span><span class="clock-number clock-1">I</span><span class="clock-number clock-2">II</span><span class="clock-number clock-3">III</span><span class="clock-number clock-4">IV</span><span class="clock-number clock-5">V</span><span class="clock-number clock-6">VI</span><span class="clock-number clock-7">VII</span><span class="clock-number clock-8">VIII</span><span class="clock-number clock-9">IX</span><span class="clock-number clock-10">X</span><span class="clock-number clock-11">XI</span>
+<span class="clock-hand clock-hour"></span><span class="clock-hand clock-minute"></span><span class="clock-hand clock-second"></span><span class="clock-center"></span>
+</div>
+<span class="ny-digit">27</span>
+</div>
+<div class="ny-title">HAPPY NEW YEAR</div>
+<p class="ny-desc">May this New Year bring new hopes, bigger dreams and endless opportunities. Keep learning, keep growing and make every moment count!</p>
+<div class="countdown">
+<div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
+<div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
+<div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+<div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+</div>
+<div class="ny-footer">✧ DREAM • BELIEVE • ACHIEVE ✧</div>
+</div>
+</section>
 
-  <div class="ny-inner">
-   <div class="ny-label">✦ A NEW BEGINNING • A NEW DREAM ✦</div>
-   <div class="ny-title">IN ADVANCE</div>
+<section class="stats">
+<div class="stat">📚 <span>AVAILABLE PLATFORMS</span><strong>06</strong></div>
+<div class="stat">⭐ <span>MY FAVORITES</span><strong id="favoriteCount">00</strong></div>
+<div class="stat">🌐 <span>PLATFORM VISITS</span><strong id="visitCount">00</strong></div>
+<div class="stat">🎯 <span>GOALS COMPLETED</span><strong id="goalCount">00</strong></div>
+</section>
 
-   <div class="ny-year">
-    <span class="ny-digit">2</span>
-    <div class="ny-clock" aria-label="Golden clock">
-     <span class="clock-number clock-12">XII</span>
-     <span class="clock-number clock-1">I</span>
-     <span class="clock-number clock-2">II</span>
-     <span class="clock-number clock-3">III</span>
-     <span class="clock-number clock-4">IV</span>
-     <span class="clock-number clock-5">V</span>
-     <span class="clock-number clock-6">VI</span>
-     <span class="clock-number clock-7">VII</span>
-     <span class="clock-number clock-8">VIII</span>
-     <span class="clock-number clock-9">IX</span>
-     <span class="clock-number clock-10">X</span>
-     <span class="clock-number clock-11">XI</span>
-     <span class="clock-hand clock-hour"></span>
-     <span class="clock-hand clock-minute"></span>
-     <span class="clock-hand clock-second"></span>
-     <span class="clock-center"></span>
-    </div>
-    <span class="ny-digit">27</span>
-   </div>
+<section id="platforms">
+<h2>🚀 Explore Learning Platforms</h2>
+<input class="search" id="search" placeholder="🔍 Search platforms..." oninput="renderPlatforms()">
+<div class="filters">
+<button onclick="setFilter('all')">All</button>
+<button onclick="setFilter('exam')">Exam Preparation</button>
+<button onclick="setFilter('learning')">Learning</button>
+<button onclick="setFilter('favorites')">⭐ Favorites</button>
+</div>
+<div class="platform-grid" id="platformGrid"></div>
+</section>
 
-   <div class="ny-title">HAPPY NEW YEAR</div>
-   <p class="ny-desc">May this New Year bring new hopes, bigger dreams and endless opportunities. Keep learning, keep growing and make every moment count!</p>
-
-   <div class="countdown" id="countdown">
-    <div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
-    <div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
-    <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
-    <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
-   </div>
-   <div class="ny-footer">✧ DREAM • BELIEVE • ACHIEVE ✧</div>
-  </div>
- </section>
-
- <section class="stats">
-  <div class="stat">📚 <span>AVAILABLE PLATFORMS</span><strong>06</strong></div>
-  <div class="stat">⭐ <span>MY FAVORITES</span><strong id="favoriteCount">00</strong></div>
-  <div class="stat">🌐 <span>PLATFORM VISITS</span><strong id="visitCount">00</strong></div>
-  <div class="stat">🎯 <span>GOALS COMPLETED</span><strong id="goalCount">00</strong></div>
- </section>
-
- <section id="platforms">
-  <h2>🚀 Explore Learning Platforms</h2>
-  <input class="search" id="search" placeholder="🔍 Search platforms..." oninput="renderPlatforms()">
-  <div class="filters">
-   <button onclick="setFilter('all')">All</button>
-   <button onclick="setFilter('exam')">Exam Preparation</button>
-   <button onclick="setFilter('learning')">Learning</button>
-   <button onclick="setFilter('favorites')">⭐ Favorites</button>
-  </div>
-  <div class="platform-grid" id="platformGrid"></div>
- </section>
-
- <section class="panel" style="margin-top:30px" id="goals">
-  <h2>🎯 My Study Goals</h2>
-  <div id="goalText">Your study goals will appear here.</div>
-  <button class="primary" onclick="addGoal()" style="margin-top:15px">＋ Add Study Goal</button>
- </section>
+<section class="panel" style="margin-top:30px" id="goals">
+<h2>🎯 My Study Goals</h2>
+<div id="goalText">Your study goals will appear here.</div>
+<button class="primary" onclick="addGoal()" style="margin-top:15px">＋ Add Study Goal</button>
+</section>
 </main>
 </section>
 
@@ -315,50 +246,88 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);
 const OWNER_PIN="Radha";
 const ownerMode=new URLSearchParams(location.search).get("owner")==="1";
 
-/* QUESTION BANK: 35 UNIQUE QUESTIONS */
+/* QUESTION BANK: BRICS, AWARDS, SPORTS, OLYMPICS,
+   INTERNATIONAL ORGANISATIONS, ISRO AND GLOBAL EVENTS */
+
 const questionBank=[
- {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","जयपुर","कोलकाता"],a:1},
- {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","चीता"],a:2},
- {q:"सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",o:["पृथ्वी","बृहस्पति","मंगल","शुक्र"],a:1},
- {q:"भारत का स्वतंत्रता दिवस कब मनाया जाता है?",o:["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],a:1},
- {q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2},
- {q:"कंप्यूटर का मस्तिष्क किसे कहते हैं?",o:["CPU","Mouse","Monitor","Keyboard"],a:0},
- {q:"भारत का राष्ट्रीय फूल कौन सा है?",o:["गुलाब","कमल","सूरजमुखी","चमेली"],a:1},
- {q:"एक सप्ताह में कितने दिन होते हैं?",o:["5","6","7","8"],a:2},
- {q:"पृथ्वी का प्राकृतिक उपग्रह कौन है?",o:["सूर्य","चंद्रमा","मंगल","शुक्र"],a:1},
- {q:"ताजमहल किस शहर में है?",o:["दिल्ली","आगरा","लखनऊ","भोपाल"],a:1},
- {q:"ISRO का मुख्यालय कहाँ है?",o:["नई दिल्ली","बेंगलुरु","मुंबई","चेन्नई"],a:1},
- {q:"Chandrayaan-3 ने चंद्रमा पर सफल लैंडिंग किस वर्ष की?",o:["2020","2021","2023","2024"],a:2},
- {q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],a:1},
- {q:"भारत के पहले प्रधानमंत्री कौन थे?",o:["महात्मा गांधी","जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"],a:1},
- {q:"लाल किला कहाँ स्थित है?",o:["आगरा","दिल्ली","जयपुर","पटना"],a:1},
- {q:"किस ग्रह को लाल ग्रह कहा जाता है?",o:["शुक्र","बुध","मंगल","शनि"],a:2},
- {q:"प्रकाश संश्लेषण में पौधे कौन सी गैस लेते हैं?",o:["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],a:1},
- {q:"मानव शरीर में रक्त पंप करने वाला अंग कौन सा है?",o:["फेफड़ा","मस्तिष्क","हृदय","गुर्दा"],a:2},
- {q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["बंकिम चंद्र","रवींद्रनाथ टैगोर","प्रेमचंद","सरोजिनी नायडू"],a:1},
- {q:"ओलंपिक खेल सामान्यतः कितने साल में होते हैं?",o:["2","3","4","5"],a:2},
- {q:"विश्व पर्यावरण दिवस कब मनाया जाता है?",o:["5 जून","15 अगस्त","22 अप्रैल","1 मई"],a:0},
- {q:"पृथ्वी सूर्य का एक चक्कर लगभग कितने समय में लगाती है?",o:["24 घंटे","30 दिन","365 दिन","7 दिन"],a:2},
- {q:"भारत की मुद्रा क्या है?",o:["डॉलर","रुपया","येन","पाउंड"],a:1},
- {q:"किस विटामिन को धूप से प्राप्त करने में मदद मिलती है?",o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],a:3},
- {q:"कंप्यूटर में डेटा की सबसे छोटी इकाई क्या है?",o:["Byte","Bit","Kilobyte","Megabyte"],a:1},
- {q:"गंगा नदी का उद्गम किस हिमनद से जुड़ा है?",o:["सियाचिन","गंगोत्री","पिंडारी","जेमू"],a:1},
- {q:"भारत का राष्ट्रीय पक्षी कौन है?",o:["तोता","मोर","कबूतर","हंस"],a:1},
- {q:"सूर्य के सबसे निकट ग्रह कौन सा है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2},
- {q:"विश्व का सबसे बड़ा महासागर कौन सा है?",o:["हिंद महासागर","अटलांटिक","प्रशांत","आर्कटिक"],a:2},
- {q:"भारतीय संविधान दिवस कब मनाया जाता है?",o:["26 नवंबर","26 जनवरी","15 अगस्त","2 अक्टूबर"],a:0},
- {q:"भारत का पहला उपग्रह कौन सा था?",o:["रोहिणी","आर्यभट्ट","भास्कर","इनसैट"],a:1},
- {q:"बल की SI इकाई क्या है?",o:["जूल","वाट","न्यूटन","पास्कल"],a:2},
- {q:"किस धातु को सामान्य तापमान पर तरल पाया जाता है?",o:["लोहा","पारा","तांबा","सोना"],a:1},
- {q:"विश्व स्वास्थ्य संगठन का संक्षिप्त नाम क्या है?",o:["WHO","UNESCO","UNICEF","ISRO"],a:0},
- {q:"भारत का राष्ट्रीय जलीय जीव कौन है?",o:["शार्क","गंगा डॉल्फिन","कछुआ","व्हेल"],a:1}
+/* BRICS */
+{q:"BRICS समूह के मूल पाँच सदस्य देशों में कौन-सा देश शामिल नहीं था?",o:["भारत","ब्राजील","जापान","रूस"],a:2},
+{q:"BRICS का पहला औपचारिक शिखर सम्मेलन किस वर्ष हुआ था?",o:["2001","2009","2012","2015"],a:1},
+{q:"BRICS का New Development Bank मुख्य रूप से किस उद्देश्य से स्थापित किया गया?",o:["विकास परियोजनाओं को वित्त देना","खेल आयोजन करना","सैन्य गठबंधन बनाना","पर्यटन बढ़ाना"],a:0},
+{q:"New Development Bank का मुख्यालय कहाँ है?",o:["नई दिल्ली","बीजिंग","शंघाई","मॉस्को"],a:2},
+{q:"BRICS में 'S' किस देश को दर्शाता है?",o:["स्पेन","सिंगापुर","दक्षिण अफ्रीका","स्वीडन"],a:2},
+{q:"BRICS का पहला शिखर सम्मेलन किस देश में आयोजित हुआ था?",o:["भारत","रूस","चीन","ब्राजील"],a:1},
+{q:"BRICS में 'B' किस देश को दर्शाता है?",o:["बेल्जियम","ब्राजील","बांग्लादेश","बुल्गारिया"],a:1},
+{q:"BRICS का उद्देश्य मुख्य रूप से किससे जुड़ा है?",o:["उभरती अर्थव्यवस्थाओं के बीच सहयोग","केवल खेल प्रतियोगिता","एकल मुद्रा लागू करना","सैन्य प्रशिक्षण"],a:0},
+{q:"BRICS में 'I' किस देश को दर्शाता है?",o:["इंडोनेशिया","ईरान","भारत","इराक"],a:2},
+{q:"BRICS शिखर सम्मेलन में सामान्यतः किस प्रकार के मुद्दों पर चर्चा होती है?",o:["वैश्विक अर्थव्यवस्था और सहयोग","केवल स्कूल परीक्षाएँ","केवल फिल्म पुरस्कार","केवल स्थानीय चुनाव"],a:0},
+
+/* ISRO AND SPACE */
+{q:"ISRO का पूरा नाम क्या है?",o:["Indian Space Research Organisation","International Satellite Research Office","Indian Science Rocket Organisation","Institute of Space Research Operations"],a:0},
+{q:"ISRO का मुख्यालय कहाँ है?",o:["मुंबई","बेंगलुरु","हैदराबाद","नई दिल्ली"],a:1},
+{q:"Chandrayaan-3 ने चंद्रमा पर सफल सॉफ्ट लैंडिंग किस वर्ष की?",o:["2020","2021","2022","2023"],a:3},
+{q:"भारत के पहले चंद्र मिशन का नाम क्या था?",o:["Mangalyaan","Chandrayaan-1","Aditya-L1","Gaganyaan"],a:1},
+{q:"Aditya-L1 मिशन किसका अध्ययन करने के लिए भेजा गया?",o:["मंगल","सूर्य","शुक्र","बृहस्पति"],a:1},
+{q:"भारत का पहला मंगल मिशन किस नाम से जाना जाता है?",o:["Gaganyaan","Mangalyaan","Astrosat","Chandrayaan"],a:1},
+{q:"भारत के पहले उपग्रह का नाम क्या था?",o:["आर्यभट्ट","रोहिणी","भास्कर","इनसैट-1A"],a:0},
+{q:"Gaganyaan मिशन का मुख्य उद्देश्य क्या है?",o:["मानव अंतरिक्ष उड़ान क्षमता प्रदर्शित करना","समुद्र की गहराई मापना","मंगल पर रोवर भेजना","सूर्य का तापमान घटाना"],a:0},
+
+/* AWARDS */
+{q:"भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?",o:["पद्म श्री","पद्म भूषण","भारत रत्न","परम वीर चक्र"],a:2},
+{q:"नोबेल पुरस्कार की स्थापना किसके नाम पर हुई?",o:["अल्बर्ट आइंस्टीन","अल्फ्रेड नोबेल","आइज़ैक न्यूटन","मैरी क्यूरी"],a:1},
+{q:"ऑस्कर पुरस्कार मुख्य रूप से किस क्षेत्र से संबंधित हैं?",o:["सिनेमा","खेल","विज्ञान","साहित्य"],a:0},
+{q:"ग्रैमी पुरस्कार किस क्षेत्र में दिए जाते हैं?",o:["संगीत","खेल","चिकित्सा","पत्रकारिता"],a:0},
+{q:"पुलित्जर पुरस्कार मुख्य रूप से किससे संबंधित है?",o:["पत्रकारिता और साहित्य","खेल","अंतरिक्ष विज्ञान","कृषि"],a:0},
+{q:"ज्ञानपीठ पुरस्कार किस क्षेत्र में दिया जाता है?",o:["साहित्य","खेल","विज्ञान","संगीत"],a:0},
+{q:"दादासाहेब फाल्के पुरस्कार किस क्षेत्र का प्रमुख सम्मान है?",o:["भारतीय सिनेमा","क्रिकेट","चिकित्सा","पर्यावरण"],a:0},
+{q:"रेमन मैग्सेसे पुरस्कार किस देश के पूर्व राष्ट्रपति के नाम पर है?",o:["फिलीपींस","भारत","जापान","दक्षिण कोरिया"],a:0},
+
+/* SPORTS */
+{q:"क्रिकेट में एक टीम के मैदान पर कितने खिलाड़ी होते हैं?",o:["9","10","11","12"],a:2},
+{q:"फीफा विश्व कप किस खेल से संबंधित है?",o:["हॉकी","फुटबॉल","क्रिकेट","टेनिस"],a:1},
+{q:"थॉमस कप किस खेल की प्रतियोगिता है?",o:["बैडमिंटन","टेनिस","हॉकी","कबड्डी"],a:0},
+{q:"डेविस कप किस खेल से संबंधित है?",o:["फुटबॉल","टेनिस","क्रिकेट","बैडमिंटन"],a:1},
+{q:"रणजी ट्रॉफी किस खेल से संबंधित है?",o:["फुटबॉल","क्रिकेट","हॉकी","कबड्डी"],a:1},
+{q:"संतोष ट्रॉफी किस खेल से संबंधित है?",o:["फुटबॉल","क्रिकेट","बैडमिंटन","टेनिस"],a:0},
+{q:"विंबलडन किस खेल की प्रसिद्ध प्रतियोगिता है?",o:["टेनिस","हॉकी","गोल्फ","क्रिकेट"],a:0},
+{q:"मेजर ध्यानचंद किस खेल से जुड़े थे?",o:["क्रिकेट","हॉकी","फुटबॉल","टेनिस"],a:1},
+
+/* OLYMPICS */
+{q:"आधुनिक ओलंपिक खेल पहली बार किस वर्ष आयोजित हुए?",o:["1888","1896","1900","1920"],a:1},
+{q:"पहले आधुनिक ओलंपिक खेल किस शहर में हुए?",o:["पेरिस","लंदन","एथेंस","रोम"],a:2},
+{q:"ओलंपिक के प्रतीक में कितने छल्ले होते हैं?",o:["चार","पाँच","छह","सात"],a:1},
+{q:"2024 ग्रीष्मकालीन ओलंपिक किस शहर में आयोजित हुए?",o:["टोक्यो","पेरिस","लॉस एंजिलिस","ब्रिस्बेन"],a:1},
+{q:"2028 ग्रीष्मकालीन ओलंपिक किस शहर में आयोजित होने हैं?",o:["लॉस एंजिलिस","पेरिस","रोम","टोक्यो"],a:0},
+{q:"2032 ग्रीष्मकालीन ओलंपिक की मेजबानी कौन-सा शहर करेगा?",o:["ब्रिस्बेन","सिडनी","मेलबर्न","ऑकलैंड"],a:0},
+{q:"ओलंपिक खेलों का आयोजन सामान्यतः कितने वर्षों में होता है?",o:["2 वर्ष","3 वर्ष","4 वर्ष","5 वर्ष"],a:2},
+{q:"ओलंपिक ध्वज की पृष्ठभूमि का रंग क्या है?",o:["नीला","सफेद","हरा","पीला"],a:1},
+{q:"शीतकालीन ओलंपिक में मुख्य रूप से किस प्रकार के खेल होते हैं?",o:["बर्फ और हिम से जुड़े खेल","केवल तैराकी","केवल क्रिकेट","केवल फुटबॉल"],a:0},
+
+/* INTERNATIONAL ORGANISATIONS */
+{q:"संयुक्त राष्ट्र संघ (UN) की स्थापना किस वर्ष हुई?",o:["1919","1945","1950","1960"],a:1},
+{q:"संयुक्त राष्ट्र संघ का मुख्यालय कहाँ है?",o:["लंदन","पेरिस","न्यूयॉर्क","जिनेवा"],a:2},
+{q:"WHO का पूरा नाम क्या है?",o:["World Health Organization","World History Office","World Human Organisation","World Housing Organization"],a:0},
+{q:"UNESCO मुख्य रूप से किन क्षेत्रों में काम करता है?",o:["शिक्षा, विज्ञान और संस्कृति","केवल खेल","केवल व्यापार","केवल रक्षा"],a:0},
+{q:"UNICEF मुख्य रूप से किसके कल्याण के लिए काम करता है?",o:["बच्चों","केवल खिलाड़ियों","केवल किसानों","केवल व्यापारियों"],a:0},
+{q:"अंतरराष्ट्रीय मुद्रा कोष का संक्षिप्त नाम क्या है?",o:["IMF","WHO","WTO","ILO"],a:0},
+{q:"विश्व व्यापार संगठन का संक्षिप्त नाम क्या है?",o:["WTO","WHO","UNHCR","UNDP"],a:0},
+{q:"अंतरराष्ट्रीय न्यायालय कहाँ स्थित है?",o:["हेग","न्यूयॉर्क","टोक्यो","नई दिल्ली"],a:0},
+{q:"FAO का मुख्य कार्य किस क्षेत्र से जुड़ा है?",o:["खाद्य और कृषि","अंतरिक्ष","खेल","सिनेमा"],a:0},
+{q:"ILO किस विषय से संबंधित है?",o:["श्रम और कामगारों के अधिकार","पर्यावरण","अंतरिक्ष","पर्यटन"],a:0},
+{q:"विश्व बैंक का मुख्यालय कहाँ है?",o:["वॉशिंगटन डी.सी.","लंदन","पेरिस","जिनेवा"],a:0},
+
+/* GLOBAL EVENTS AND SUMMITS */
+{q:"G20 मुख्य रूप से किससे संबंधित मंच है?",o:["वैश्विक आर्थिक सहयोग","केवल खेल आयोजन","केवल सैन्य अभ्यास","केवल शिक्षा परीक्षा"],a:0},
+{q:"COP सम्मेलन मुख्य रूप से किस विषय पर चर्चा करता है?",o:["जलवायु परिवर्तन","अंतरिक्ष यात्रा","क्रिकेट","फिल्म उद्योग"],a:0},
+{q:"विश्व आर्थिक मंच की वार्षिक बैठक सामान्यतः कहाँ आयोजित होती है?",o:["दावोस","टोक्यो","दिल्ली","काहिरा"],a:0},
+{q:"ASEAN का मुख्यालय कहाँ है?",o:["जकार्ता","बीजिंग","नई दिल्ली","सियोल"],a:0},
+{q:"सार्क (SAARC) का सचिवालय कहाँ स्थित है?",o:["काठमांडू","ढाका","नई दिल्ली","कोलंबो"],a:0}
 ];
 
 let quizQuestions=[];
 let currentQuestion=0;
 let answers=[];
 
-/* SHUFFLE: हर बार अलग क्रम, कोई डुप्लीकेट नहीं */
 function shuffle(arr){
  const a=[...arr];
  for(let i=a.length-1;i>0;i--){
@@ -368,20 +337,14 @@ function shuffle(arr){
  return a;
 }
 
+/* प्रत्येक प्रयास में 10 अलग प्रश्न */
 function startQuiz(){
- // पहले 35 में से 10 अलग-अलग प्रश्न चुनना
  const selected=shuffle(questionBank).slice(0,10);
-
  quizQuestions=selected.map(q=>{
   const choices=q.o.map((text,index)=>({text,correct:index===q.a}));
   const mixed=shuffle(choices);
-  return {
-   q:q.q,
-   o:mixed.map(x=>x.text),
-   a:mixed.findIndex(x=>x.correct)
-  };
+  return {q:q.q,o:mixed.map(x=>x.text),a:mixed.findIndex(x=>x.correct)};
  });
-
  answers=Array(10).fill(null);
  currentQuestion=0;
  document.getElementById("quizPlaying").classList.remove("hidden");
@@ -391,35 +354,25 @@ function startQuiz(){
 
 function renderQuestion(){
  const q=quizQuestions[currentQuestion];
-
- document.getElementById("questionCounter").textContent=
-  `QUESTION ${currentQuestion+1} / 10`;
- document.getElementById("questionNumber").textContent=
-  `QUESTION ${String(currentQuestion+1).padStart(2,"0")}`;
+ document.getElementById("questionCounter").textContent=`QUESTION ${currentQuestion+1} / 10`;
+ document.getElementById("questionNumber").textContent=`QUESTION ${String(currentQuestion+1).padStart(2,"0")}`;
  document.getElementById("questionText").textContent=q.q;
- document.getElementById("progressFill").style.width=
-  `${(currentQuestion+1)*10}%`;
-
+ document.getElementById("progressFill").style.width=`${(currentQuestion+1)*10}%`;
  const area=document.getElementById("optionsArea");
  area.innerHTML="";
-
  q.o.forEach((option,index)=>{
   const label=document.createElement("label");
   label.className="quiz-option";
   const letter=document.createElement("span");
   letter.className="option-letter";
   letter.textContent=String.fromCharCode(65+index);
-
   const radio=document.createElement("input");
   radio.type="radio";
   radio.name="quizAnswer";
   radio.checked=answers[currentQuestion]===index;
-
   const text=document.createElement("span");
   text.textContent=option;
-
   if(answers[currentQuestion]===index)label.classList.add("selected");
-
   label.append(radio,letter,text);
   label.onclick=()=>{
    answers[currentQuestion]=index;
@@ -427,9 +380,7 @@ function renderQuestion(){
   };
   area.appendChild(label);
  });
-
- document.getElementById("nextBtn").textContent=
-  currentQuestion===9?"Submit ✓":"Next →";
+ document.getElementById("nextBtn").textContent=currentQuestion===9?"Submit ✓":"Next →";
  document.getElementById("quizWarning").textContent="";
 }
 
@@ -438,41 +389,31 @@ function nextQuestion(){
   document.getElementById("quizWarning").textContent="पहले एक जवाब चुनो!";
   return;
  }
-
- if(currentQuestion===9){
-  finishQuiz();
-  return;
- }
-
- // आगे बढ़ने के बाद पुराना प्रश्न वापस नहीं दिखेगा
+ if(currentQuestion===9){finishQuiz();return}
  currentQuestion++;
  renderQuestion();
 }
 
 function finishQuiz(){
  let score=0;
- quizQuestions.forEach((q,i)=>{
-  if(answers[i]===q.a)score++;
- });
-
+ quizQuestions.forEach((q,i)=>{if(answers[i]===q.a)score++});
  document.getElementById("quizPlaying").classList.add("hidden");
  const result=document.getElementById("quizResult");
  result.classList.remove("hidden");
-
  if(score>=5){
   result.innerHTML=`
-   <div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
-   <div class="result-score">${score}/10</div>
-   <h2 class="result-pass">MISSION UNLOCKED 🚀</h2>
-   <p>तुमने Quiz पास कर लिया है। अब Dashboard में स्वागत है!</p>
-   <button class="primary" onclick="visitorSuccess()" style="margin-top:20px">Enter Dashboard →</button>`;
+  <div class="result-pass" style="font-size:26px;font-weight:bold">🎉 Congratulations!</div>
+  <div class="result-score">${score}/10</div>
+  <h2 class="result-pass">MISSION UNLOCKED 🚀</h2>
+  <p>मिशन सिलेक्शन में आपका स्वागत है!</p>
+  <button class="primary" onclick="visitorSuccess()" style="margin-top:20px">Enter Dashboard →</button>`;
  }else{
   result.innerHTML=`
-   <div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
-   <div class="result-score">${score}/10</div>
-   <h2 class="result-fail">MISSION NOT CLEARED</h2>
-   <p>Dashboard खोलने के लिए कम-से-कम 5 सही जवाब चाहिए।</p>
-   <button class="primary" onclick="startQuiz()" style="margin-top:20px">Retry with New Questions ↻</button>`;
+  <div class="result-fail" style="font-size:26px;font-weight:bold">Keep Trying! 💪</div>
+  <div class="result-score">${score}/10</div>
+  <h2 class="result-fail">MISSION NOT CLEARED</h2>
+  <p>Dashboard खोलने के लिए कम-से-कम 5 सही जवाब चाहिए।</p>
+  <button class="primary" onclick="startQuiz()" style="margin-top:20px">Retry with New Questions ↻</button>`;
  }
 }
 
@@ -482,10 +423,8 @@ function visitorSuccess(){
  initializeDashboard();
 }
 
-/* PAGE ACCESS */
 function show(id){
- ["ownerPage","quizPage","dashboard"].forEach(x=>
-  document.getElementById(x).classList.add("hidden"));
+ ["ownerPage","quizPage","dashboard"].forEach(x=>document.getElementById(x).classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
 }
 
@@ -518,38 +457,28 @@ function renderPlatforms(){
  const grid=document.getElementById("platformGrid");
  const search=document.getElementById("search").value.toLowerCase();
  grid.innerHTML="";
-
  platforms.forEach((p,i)=>{
   if(!p.name.toLowerCase().includes(search))return;
   if(filter==="exam"&&p.type!=="exam")return;
   if(filter==="learning"&&p.type!=="learning")return;
   if(filter==="favorites"&&!favorites.includes(i))return;
-
   const card=document.createElement("div");
   card.className="platform";
-
   const img=document.createElement("img");
   img.className="logo";
   img.src="./"+p.logo;
   img.alt=p.name;
-
   const fallback=document.createElement("div");
   fallback.className="fallback";
   fallback.textContent=p.name.slice(0,2).toUpperCase();
-  img.onerror=()=>{
-   img.style.display="none";
-   fallback.style.display="flex";
-  };
+  img.onerror=()=>{img.style.display="none";fallback.style.display="flex"};
   card.append(img,fallback);
-
   const h=document.createElement("h3");
   h.textContent=p.name;
   card.appendChild(h);
-
   const desc=document.createElement("p");
   desc.textContent=p.type==="exam"?"Exam Preparation":"Learning Platform";
   card.appendChild(desc);
-
   const a=document.createElement("a");
   a.href=p.url;
   a.target="_blank";
@@ -561,7 +490,6 @@ function renderPlatforms(){
    updateStats();
   };
   card.appendChild(a);
-
   const fav=document.createElement("button");
   fav.className="favorite";
   fav.textContent=favorites.includes(i)?"★":"☆";
@@ -578,7 +506,6 @@ function renderPlatforms(){
 }
 
 function setFilter(f){filter=f;renderPlatforms()}
-
 function updateStats(){
  document.getElementById("favoriteCount").textContent=String(favorites.length).padStart(2,"0");
  document.getElementById("visitCount").textContent=String(visits).padStart(2,"0");
@@ -597,15 +524,10 @@ function addGoal(){
 function renderGoals(){
  const box=document.getElementById("goalText");
  box.innerHTML="";
- if(!goals.length){
-  box.textContent="Your study goals will appear here.";
-  return;
- }
-
+ if(!goals.length){box.textContent="Your study goals will appear here.";return}
  goals.forEach((g,i)=>{
   const label=document.createElement("label");
   label.className="goal-item";
-
   const cb=document.createElement("input");
   cb.type="checkbox";
   cb.checked=g.done;
@@ -615,49 +537,36 @@ function renderGoals(){
    localStorage.setItem("msGoals",JSON.stringify(goals));
    updateStats();
   };
-
   label.append(cb,document.createTextNode(" "+g.text));
   box.appendChild(label);
  });
 }
 
-function toggleTheme(){
- document.body.classList.toggle("light");
-}
+function toggleTheme(){document.body.classList.toggle("light")}
 
 /* NEW YEAR COUNTDOWN */
 function updateCountdown(){
  const banner=document.getElementById("newYearBanner");
  const now=new Date();
  const hideDate=new Date(2027,0,2,0,0,0);
-
- if(now>=hideDate){
-  banner.classList.add("hidden");
-  return;
- }
-
+ if(now>=hideDate){banner.classList.add("hidden");return}
  banner.classList.remove("hidden");
  const target=new Date(2027,0,1,0,0,0);
  let diff=Math.max(0,target-now);
-
  const d=Math.floor(diff/86400000);
  const h=Math.floor(diff%86400000/3600000);
  const m=Math.floor(diff%3600000/60000);
  const s=Math.floor(diff%60000/1000);
-
  document.getElementById("days").textContent=String(d).padStart(2,"0");
  document.getElementById("hours").textContent=String(h).padStart(2,"0");
  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
-
  if(diff===0){
-  document.querySelector(".ny-desc").textContent=
-   "Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
+  document.querySelector(".ny-desc").textContent="Welcome to 2027! A new year, new dreams and new achievements. Keep learning and keep growing!";
  }
 }
 
 setInterval(updateCountdown,1000);
-
 function initializeDashboard(){
  renderPlatforms();
  renderGoals();
@@ -670,9 +579,7 @@ if(ownerMode){
  if(sessionStorage.getItem("missionOwnerPassed")==="1"){
   show("dashboard");
   initializeDashboard();
- }else{
-  show("ownerPage");
- }
+ }else{show("ownerPage")}
 }else{
  if(sessionStorage.getItem("missionQuizPassed")==="1"){
   show("dashboard");
